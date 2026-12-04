@@ -1,0 +1,22 @@
+[
+ {
+  "code": "600882.SH",
+  "name": "妙可蓝多",
+  "pos60": 28.13,
+  "pos20": 34.7,
+  "rsi_jump": 18.3,
+  "rsi6": 56.2,
+  "vr": 1.71,
+  "pct_chg": 3.12,
+  "close": 18.82,
+  "ma5_up": true,
+  "red": true,
+  "streak": 2,
+  "r250": -26.7,
+  "rot_theme": "乳品",
+  "rot_cluster": "乳业",
+  "industry": "乳品",
+  "board": "主板",
+  "source": "market_scan"
+ }
+]
