@@ -1,0 +1,22 @@
+[
+ {
+  "code": "002358.SZ",
+  "name": "森源电气",
+  "pos60": 33.05,
+  "pos20": 58.21,
+  "rsi_jump": 19.6,
+  "rsi6": 62.4,
+  "vr": 3.91,
+  "pct_chg": 5.18,
+  "close": 4.67,
+  "ma5_up": true,
+  "red": true,
+  "streak": 2,
+  "r250": -11.0,
+  "rot_theme": "输变电设备",
+  "rot_cluster": "输变电设备",
+  "industry": "输变电设备",
+  "board": "主板",
+  "source": "market_scan"
+ }
+]
