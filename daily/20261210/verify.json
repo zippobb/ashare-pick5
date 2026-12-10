@@ -1,0 +1,1642 @@
+{
+ "300750": {
+  "name": "宁德时代",
+  "mkt": "sz",
+  "seg": "-",
+  "tx": {
+   "name_tx": "宁德时代",
+   "close": 202.12,
+   "prev_close": 199.58,
+   "open": 201.58,
+   "amount_yi": 91.731,
+   "time": "20261210161445",
+   "chg_pct": 1.27,
+   "high": 204.98,
+   "low": 200.0,
+   "turnover_pct": 1.06,
+   "pe_tx": "10.66",
+   "amplitude": "2.50",
+   "floatcap_yi": 8611.56,
+   "totalcap_yi": 9352.6,
+   "pb": "2.42",
+   "is_st": false
+  },
+  "listing": {
+   "LISTING_DATE": "2018-06-11",
+   "industry": "电气设备-电源设备-储能设备"
+  },
+  "fin": {
+   "report": "2026-09-30",
+   "revenue_yi": 4421.37,
+   "netprofit_yi": 645.3,
+   "roe": 17.64,
+   "eps": 14.13,
+   "gross_margin": 22.7174641973
+  },
+  "kf": {
+   "kf_yi": 578.7578,
+   "kf_yoy": 32.684113484364,
+   "roe_kf": null,
+   "report": "2026-09-30"
+  }
+ },
+ "000980": {
+  "name": "众泰汽车",
+  "mkt": "sz",
+  "seg": "-",
+  "tx": {
+   "name_tx": "众泰汽车",
+   "close": 1.46,
+   "prev_close": 1.45,
+   "open": 1.45,
+   "amount_yi": 1.371,
+   "time": "20261210161445",
+   "chg_pct": 0.69,
+   "high": 1.47,
+   "low": 1.43,
+   "turnover_pct": 1.87,
+   "pe_tx": "-57.62",
+   "amplitude": "2.76",
+   "floatcap_yi": 73.62,
+   "totalcap_yi": 73.62,
+   "pb": "55.98",
+   "is_st": false
+  },
+  "listing": {
+   "LISTING_DATE": "2000-06-16",
+   "industry": "交运设备-汽车-乘用车"
+  },
+  "fin": {
+   "report": "2026-09-30",
+   "revenue_yi": 2.96,
+   "netprofit_yi": 0.17,
+   "roe": 13.68,
+   "eps": 0.003,
+   "gross_margin": 20.7236954047
+  },
+  "kf": {
+   "kf_yi": -2.4607,
+   "kf_yoy": -41.675404877021,
+   "roe_kf": null,
+   "report": "2026-09-30"
+  }
+ },
+ "300308": {
+  "name": "中际旭创",
+  "mkt": "sz",
+  "seg": "-",
+  "tx": {
+   "name_tx": "中际旭创",
+   "close": 413.55,
+   "prev_close": 404.52,
+   "open": 410.3,
+   "amount_yi": 161.735,
+   "time": "20261210161430",
+   "chg_pct": 2.23,
+   "high": 428.08,
+   "low": 408.1,
+   "turnover_pct": 3.52,
+   "pe_tx": "18.72",
+   "amplitude": "4.94",
+   "floatcap_yi": 4566.77,
+   "totalcap_yi": 4847.87,
+   "pb": "5.42",
+   "is_st": false
+  },
+  "listing": {
+   "LISTING_DATE": "2012-04-10",
+   "industry": "信息技术-通信设备-通信传输设备"
+  },
+  "fin": {
+   "report": "2026-09-30",
+   "revenue_yi": 695.47,
+   "netprofit_yi": 222.38,
+   "roe": 44.26,
+   "eps": 19.78,
+   "gross_margin": 46.3947247726
+  },
+  "kf": {
+   "kf_yi": 221.0967,
+   "kf_yoy": 212.120376982039,
+   "roe_kf": null,
+   "report": "2026-09-30"
+  }
+ },
+ "600403": {
+  "name": "大有能源",
+  "mkt": "sh",
+  "seg": "-",
+  "tx": {
+   "name_tx": "大有能源",
+   "close": 5.15,
+   "prev_close": 5.08,
+   "open": 5.08,
+   "amount_yi": 1.155,
+   "time": "20261210161447",
+   "chg_pct": 1.38,
+   "high": 5.16,
+   "low": 5.05,
+   "turnover_pct": 0.94,
+   "pe_tx": "-6.24",
+   "amplitude": "2.17",
+   "floatcap_yi": 123.13,
+   "totalcap_yi": 123.13,
+   "pb": "4.63",
+   "is_st": false
+  },
+  "listing": {
+   "LISTING_DATE": "2003-10-09",
+   "industry": "化石能源-煤炭-煤炭开采洗选"
+  },
+  "fin": {
+   "report": "2026-09-30",
+   "revenue_yi": 33.23,
+   "netprofit_yi": -10.79,
+   "roe": -33.85,
+   "eps": -0.4515,
+   "gross_margin": 9.4522912534
+  },
+  "kf": {
+   "kf_yi": -10.0349,
+   "kf_yoy": 12.855855093921,
+   "roe_kf": null,
+   "report": "2026-09-30"
+  }
+ },
+ "600160": {
+  "name": "巨化股份",
+  "mkt": "sh",
+  "seg": "-",
+  "tx": {
+   "name_tx": "巨化股份",
+   "close": 23.89,
+   "prev_close": 23.85,
+   "open": 24.0,
+   "amount_yi": 5.132,
+   "time": "20261210161453",
+   "chg_pct": 0.17,
+   "high": 24.29,
+   "low": 23.75,
+   "turnover_pct": 0.79,
+   "pe_tx": "16.30",
+   "amplitude": "2.26",
+   "floatcap_yi": 644.97,
+   "totalcap_yi": 644.97,
+   "pb": "2.90",
+   "is_st": false
+  },
+  "listing": {
+   "LISTING_DATE": "1998-06-26",
+   "industry": "基础化工-化学原料-氟化工"
+  },
+  "fin": {
+   "report": "2026-09-30",
+   "revenue_yi": 190.86,
+   "netprofit_yi": 34.22,
+   "roe": 15.69,
+   "eps": 1.267,
+   "gross_margin": 31.4653076408
+  },
+  "kf": {
+   "kf_yi": 33.7659,
+   "kf_yoy": 5.547134458838,
+   "roe_kf": null,
+   "report": "2026-09-30"
+  }
+ },
+ "300763": {
+  "name": "锦浪科技",
+  "mkt": "sz",
+  "seg": "-",
+  "tx": {
+   "name_tx": "锦浪科技",
+   "close": 40.56,
+   "prev_close": 40.1,
+   "open": 40.33,
+   "amount_yi": 2.514,
+   "time": "20261210161421",
+   "chg_pct": 1.15,
+   "high": 41.41,
+   "low": 40.06,
+   "turnover_pct": 1.92,
+   "pe_tx": "36.84",
+   "amplitude": "3.37",
+   "floatcap_yi": 130.44,
+   "totalcap_yi": 160.9,
+   "pb": "1.69",
+   "is_st": false
+  },
+  "listing": {
+   "LISTING_DATE": "2019-03-19",
+   "industry": "电气设备-输变电设备-其他输变电设备"
+  },
+  "fin": {
+   "report": "2026-09-30",
+   "revenue_yi": 60.19,
+   "netprofit_yi": 5.59,
+   "roe": 5.99,
+   "eps": 1.41,
+   "gross_margin": 33.7174102113
+  },
+  "kf": {
+   "kf_yi": 5.5376,
+   "kf_yoy": -30.970920665436,
+   "roe_kf": null,
+   "report": "2026-09-30"
+  }
+ },
+ "002647": {
+  "name": "仁东控股",
+  "mkt": "sz",
+  "seg": "-",
+  "tx": {
+   "name_tx": "仁东控股",
+   "close": 6.17,
+   "prev_close": 6.15,
+   "open": 6.2,
+   "amount_yi": 2.146,
+   "time": "20261210161418",
+   "chg_pct": 0.33,
+   "high": 6.27,
+   "low": 5.99,
+   "turnover_pct": 3.45,
+   "pe_tx": "136.07",
+   "amplitude": "4.55",
+   "floatcap_yi": 62.64,
+   "totalcap_yi": 70.2,
+   "pb": "11.01",
+   "is_st": false
+  },
+  "listing": {
+   "LISTING_DATE": "2011-12-28",
+   "industry": "互联网-互联网金融-第三方支付"
+  },
+  "fin": {
+   "report": "2026-09-30",
+   "revenue_yi": 6.47,
+   "netprofit_yi": 0.59,
+   "roe": 9.75,
+   "eps": 0.05,
+   "gross_margin": 28.321980899
+  },
+  "kf": {
+   "kf_yi": 0.3962,
+   "kf_yoy": -4.964104292222,
+   "roe_kf": null,
+   "report": "2026-09-30"
+  }
+ },
+ "301080": {
+  "name": "百普赛斯",
+  "mkt": "sz",
+  "seg": "-",
+  "tx": {
+   "name_tx": "百普赛斯",
+   "close": 71.54,
+   "prev_close": 70.92,
+   "open": 71.36,
+   "amount_yi": 4.442,
+   "time": "20261210161454",
+   "chg_pct": 0.87,
+   "high": 74.18,
+   "low": 70.4,
+   "turnover_pct": 4.86,
+   "pe_tx": "61.60",
+   "amplitude": "5.33",
+   "floatcap_yi": 90.74,
+   "totalcap_yi": 119.96,
+   "pb": "4.45",
+   "is_st": false
+  },
+  "listing": {
+   "LISTING_DATE": "2021-10-18",
+   "industry": "医药生物-生物医药-生物医药"
+  },
+  "fin": {
+   "report": "2026-09-30",
+   "revenue_yi": 8.01,
+   "netprofit_yi": 1.62,
+   "roe": 5.96,
+   "eps": 0.9657,
+   "gross_margin": 90.2781767354
+  },
+  "kf": {
+   "kf_yi": 1.5069,
+   "kf_yoy": 13.614921382283,
+   "roe_kf": null,
+   "report": "2026-09-30"
+  }
+ },
+ "301047": {
+  "name": "义翘神州",
+  "mkt": "sz",
+  "seg": "-",
+  "tx": {
+   "name_tx": "义翘神州",
+   "close": 85.05,
+   "prev_close": 84.1,
+   "open": 85.0,
+   "amount_yi": 2.475,
+   "time": "20261210161445",
+   "chg_pct": 1.13,
+   "high": 87.3,
+   "low": 83.81,
+   "turnover_pct": 2.42,
+   "pe_tx": "57.77",
+   "amplitude": "4.15",
+   "floatcap_yi": 101.7,
+   "totalcap_yi": 103.45,
+   "pb": "2.00",
+   "is_st": false
+  },
+  "listing": {
+   "LISTING_DATE": "2021-08-16",
+   "industry": "医药生物-生物医药-生物医药"
+  },
+  "fin": {
+   "report": "2026-09-30",
+   "revenue_yi": 6.04,
+   "netprofit_yi": 1.42,
+   "roe": 2.65,
+   "eps": 1.1634,
+   "gross_margin": 74.595624616
+  },
+  "kf": {
+   "kf_yi": 0.8664,
+   "kf_yoy": 39.169290244449,
+   "roe_kf": null,
+   "report": "2026-09-30"
+  }
+ },
+ "688813": {
+  "name": "泰金新能",
+  "mkt": "sh",
+  "seg": "-",
+  "tx": {
+   "name_tx": "泰金新能",
+   "close": 73.02,
+   "prev_close": 71.15,
+   "open": 72.29,
+   "amount_yi": 2.116,
+   "time": "20261210161447",
+   "chg_pct": 2.63,
+   "high": 77.14,
+   "low": 70.88,
+   "turnover_pct": 8.99,
+   "pe_tx": "51.77",
+   "amplitude": "8.80",
+   "floatcap_yi": 23.37,
+   "totalcap_yi": 116.83,
+   "pb": "6.48",
+   "is_st": false
+  },
+  "listing": {
+   "LISTING_DATE": "2026-03-31",
+   "industry": "机械设备-专用设备-其他专用机械"
+  },
+  "fin": {
+   "report": "2026-09-30",
+   "revenue_yi": 16.48,
+   "netprofit_yi": 1.62,
+   "roe": 11.02,
+   "eps": 1.11,
+   "gross_margin": 23.8166943388
+  },
+  "kf": {
+   "kf_yi": 1.516,
+   "kf_yoy": 10.594677022943,
+   "roe_kf": null,
+   "report": "2026-09-30"
+  }
+ },
+ "603115": {
+  "name": "海星股份",
+  "mkt": "sh",
+  "seg": "-",
+  "tx": {
+   "name_tx": "海星股份",
+   "close": 38.8,
+   "prev_close": 37.83,
+   "open": 38.6,
+   "amount_yi": 2.662,
+   "time": "20261210161444",
+   "chg_pct": 2.56,
+   "high": 40.56,
+   "low": 38.22,
+   "turnover_pct": 2.78,
+   "pe_tx": "43.56",
+   "amplitude": "6.19",
+   "floatcap_yi": 94.9,
+   "totalcap_yi": 94.9,
+   "pb": "4.36",
+   "is_st": false
+  },
+  "listing": {
+   "LISTING_DATE": "2019-08-09",
+   "industry": "电子设备-电子元件-电子元件"
+  },
+  "fin": {
+   "report": "2026-09-30",
+   "revenue_yi": 21.1,
+   "netprofit_yi": 1.59,
+   "roe": 7.32,
+   "eps": 0.65,
+   "gross_margin": 22.1909292044
+  },
+  "kf": {
+   "kf_yi": 1.663,
+   "kf_yoy": 30.016010580711,
+   "roe_kf": null,
+   "report": "2026-09-30"
+  }
+ },
+ "301373": {
+  "name": "凌玮科技",
+  "mkt": "sz",
+  "seg": "-",
+  "tx": {
+   "name_tx": "凌玮科技",
+   "close": 62.8,
+   "prev_close": 61.73,
+   "open": 62.93,
+   "amount_yi": 2.337,
+   "time": "20261210161427",
+   "chg_pct": 1.73,
+   "high": 65.58,
+   "low": 61.31,
+   "turnover_pct": 5.32,
+   "pe_tx": "50.50",
+   "amplitude": "6.92",
+   "floatcap_yi": 43.74,
+   "totalcap_yi": 68.12,
+   "pb": "3.99",
+   "is_st": false
+  },
+  "listing": {
+   "LISTING_DATE": "2023-02-08",
+   "industry": "基础化工-化学制品-其他化学制品"
+  },
+  "fin": {
+   "report": "2026-09-30",
+   "revenue_yi": 4.45,
+   "netprofit_yi": 1.01,
+   "roe": 5.94,
+   "eps": 0.93,
+   "gross_margin": 45.046380129
+  },
+  "kf": {
+   "kf_yi": 0.9468,
+   "kf_yoy": 5.241778113296,
+   "roe_kf": null,
+   "report": "2026-09-30"
+  }
+ },
+ "000019": {
+  "name": "深粮控股",
+  "mkt": "sz",
+  "seg": "-",
+  "tx": {
+   "name_tx": "深粮控股",
+   "close": 5.7,
+   "prev_close": 5.64,
+   "open": 5.65,
+   "amount_yi": 0.363,
+   "time": "20261210161445",
+   "chg_pct": 1.06,
+   "high": 5.72,
+   "low": 5.62,
+   "turnover_pct": 0.6,
+   "pe_tx": "40.07",
+   "amplitude": "1.77",
+   "floatcap_yi": 61.1,
+   "totalcap_yi": 65.69,
+   "pb": "1.31",
+   "is_st": false
+  },
+  "listing": {
+   "LISTING_DATE": "1992-10-12",
+   "industry": "商贸零售-贸易-贸易"
+  },
+  "fin": {
+   "report": "2026-09-30",
+   "revenue_yi": 39.52,
+   "netprofit_yi": 1.64,
+   "roe": 3.27,
+   "eps": 0.1425,
+   "gross_margin": 14.4918941141
+  },
+  "kf": {
+   "kf_yi": 1.2467,
+   "kf_yoy": -44.392498016311,
+   "roe_kf": null,
+   "report": "2026-09-30"
+  }
+ },
+ "002349": {
+  "name": "精华制药",
+  "mkt": "sz",
+  "seg": "-",
+  "tx": {
+   "name_tx": "精华制药",
+   "close": 6.43,
+   "prev_close": 6.35,
+   "open": 6.35,
+   "amount_yi": 0.673,
+   "time": "20261210161427",
+   "chg_pct": 1.26,
+   "high": 6.44,
+   "low": 6.34,
+   "turnover_pct": 1.29,
+   "pe_tx": "22.97",
+   "amplitude": "1.57",
+   "floatcap_yi": 52.35,
+   "totalcap_yi": 53.44,
+   "pb": "1.85",
+   "is_st": false
+  },
+  "listing": {
+   "LISTING_DATE": "2010-02-03",
+   "industry": "医药生物-中药生产-中药生产"
+  },
+  "fin": {
+   "report": "2026-09-30",
+   "revenue_yi": 11.1,
+   "netprofit_yi": 1.9,
+   "roe": 6.67,
+   "eps": 0.233,
+   "gross_margin": 53.1889484514
+  },
+  "kf": {
+   "kf_yi": 1.8215,
+   "kf_yoy": 7.076077782712,
+   "roe_kf": null,
+   "report": "2026-09-30"
+  }
+ },
+ "301127": {
+  "name": "武汉天源",
+  "mkt": "sz",
+  "seg": "-",
+  "tx": {
+   "name_tx": "武汉天源",
+   "close": 10.45,
+   "prev_close": 10.34,
+   "open": 10.44,
+   "amount_yi": 1.086,
+   "time": "20261210161445",
+   "chg_pct": 1.06,
+   "high": 10.68,
+   "low": 10.3,
+   "turnover_pct": 1.58,
+   "pe_tx": "30.20",
+   "amplitude": "3.68",
+   "floatcap_yi": 68.39,
+   "totalcap_yi": 70.43,
+   "pb": "2.01",
+   "is_st": false
+  },
+  "listing": {
+   "LISTING_DATE": "2021-12-30",
+   "industry": "公用事业-环保-环保"
+  },
+  "fin": {
+   "report": "2026-09-30",
+   "revenue_yi": 14.63,
+   "netprofit_yi": 1.51,
+   "roe": 4.34,
+   "eps": 0.23,
+   "gross_margin": 30.6650969239
+  },
+  "kf": {
+   "kf_yi": 1.3355,
+   "kf_yoy": -0.227296586436,
+   "roe_kf": null,
+   "report": "2026-09-30"
+  }
+ },
+ "688807": {
+  "name": "优迅股份",
+  "mkt": "sh",
+  "seg": "-",
+  "tx": {
+   "name_tx": "优迅股份",
+   "close": 157.11,
+   "prev_close": 155.61,
+   "open": 159.0,
+   "amount_yi": 2.509,
+   "time": "20261210161447",
+   "chg_pct": 0.96,
+   "high": 165.58,
+   "low": 154.15,
+   "turnover_pct": 9.86,
+   "pe_tx": "114.97",
+   "amplitude": "7.35",
+   "floatcap_yi": 25.14,
+   "totalcap_yi": 125.69,
+   "pb": "6.80",
+   "is_st": false
+  },
+  "listing": {
+   "LISTING_DATE": "2025-12-19",
+   "industry": "电子设备-半导体-集成电路"
+  },
+  "fin": {
+   "report": "2026-09-30",
+   "revenue_yi": 4.56,
+   "netprofit_yi": 0.94,
+   "roe": 5.2,
+   "eps": 1.18,
+   "gross_margin": 42.6967698157
+  },
+  "kf": {
+   "kf_yi": 0.8164,
+   "kf_yoy": 31.515952658642,
+   "roe_kf": null,
+   "report": "2026-09-30"
+  }
+ },
+ "000703": {
+  "name": "恒逸石化",
+  "mkt": "sz",
+  "seg": "-",
+  "tx": {
+   "name_tx": "恒逸石化",
+   "close": 11.07,
+   "prev_close": 11.09,
+   "open": 11.08,
+   "amount_yi": 3.634,
+   "time": "20261210161500",
+   "chg_pct": -0.18,
+   "high": 11.24,
+   "low": 10.99,
+   "turnover_pct": 0.8,
+   "pe_tx": "5.66",
+   "amplitude": "2.25",
+   "floatcap_yi": 452.86,
+   "totalcap_yi": 455.15,
+   "pb": "1.36",
+   "is_st": false
+  },
+  "listing": {
+   "LISTING_DATE": "1997-03-28",
+   "industry": "基础化工-合成纤维及树脂-涤纶"
+  },
+  "fin": {
+   "report": "2026-09-30",
+   "revenue_yi": 1083.06,
+   "netprofit_yi": 80.11,
+   "roe": 27.66,
+   "eps": 2.33,
+   "gross_margin": 12.883646954
+  },
+  "kf": {
+   "kf_yi": 79.4116,
+   "kf_yoy": 9977.90737937551,
+   "roe_kf": null,
+   "report": "2026-09-30"
+  }
+ },
+ "002824": {
+  "name": "和胜股份",
+  "mkt": "sz",
+  "seg": "-",
+  "tx": {
+   "name_tx": "和胜股份",
+   "close": 15.67,
+   "prev_close": 15.36,
+   "open": 15.42,
+   "amount_yi": 1.037,
+   "time": "20261210161445",
+   "chg_pct": 2.02,
+   "high": 15.92,
+   "low": 15.34,
+   "turnover_pct": 2.93,
+   "pe_tx": "27.35",
+   "amplitude": "3.78",
+   "floatcap_yi": 35.5,
+   "totalcap_yi": 48.79,
+   "pb": "2.04",
+   "is_st": false
+  },
+  "listing": {
+   "LISTING_DATE": "2017-01-12",
+   "industry": "交运设备-汽车-汽车零部件"
+  },
+  "fin": {
+   "report": "2026-09-30",
+   "revenue_yi": 37.62,
+   "netprofit_yi": 1.24,
+   "roe": 5.15,
+   "eps": 0.4,
+   "gross_margin": 13.8293838035
+  },
+  "kf": {
+   "kf_yi": 1.1595,
+   "kf_yoy": 26.92924058502,
+   "roe_kf": null,
+   "report": "2026-09-30"
+  }
+ },
+ "600227": {
+  "name": "赤天化",
+  "mkt": "sh",
+  "seg": "-",
+  "tx": {
+   "name_tx": "赤天化",
+   "close": 3.0,
+   "prev_close": 3.0,
+   "open": 3.0,
+   "amount_yi": 2.4,
+   "time": "20261210161458",
+   "chg_pct": 0.0,
+   "high": 3.02,
+   "low": 2.93,
+   "turnover_pct": 6.29,
+   "pe_tx": "-53.09",
+   "amplitude": "3.00",
+   "floatcap_yi": 38.33,
+   "totalcap_yi": 50.66,
+   "pb": "2.20",
+   "is_st": false
+  },
+  "listing": {
+   "LISTING_DATE": "2000-02-21",
+   "industry": "基础化工-化肥农药-氮肥"
+  },
+  "fin": {
+   "report": "2026-09-30",
+   "revenue_yi": 19.95,
+   "netprofit_yi": 0.28,
+   "roe": 1.23,
+   "eps": 0.0166,
+   "gross_margin": 12.9230283253
+  },
+  "kf": {
+   "kf_yi": 0.2563,
+   "kf_yoy": 116.688213432823,
+   "roe_kf": null,
+   "report": "2026-09-30"
+  }
+ },
+ "600726": {
+  "name": "华电能源",
+  "mkt": "sh",
+  "seg": "-",
+  "tx": {
+   "name_tx": "华电能源",
+   "close": 3.95,
+   "prev_close": 3.92,
+   "open": 3.93,
+   "amount_yi": 1.254,
+   "time": "20261210161448",
+   "chg_pct": 0.77,
+   "high": 3.98,
+   "low": 3.89,
+   "turnover_pct": 0.43,
+   "pe_tx": "86.96",
+   "amplitude": "2.30",
+   "floatcap_yi": 295.28,
+   "totalcap_yi": 312.34,
+   "pb": "6.57",
+   "is_st": false
+  },
+  "listing": {
+   "LISTING_DATE": "1996-07-01",
+   "industry": "公用事业-电力-火电"
+  },
+  "fin": {
+   "report": "2026-09-30",
+   "revenue_yi": 106.84,
+   "netprofit_yi": 4.26,
+   "roe": 9.6,
+   "eps": 0.05,
+   "gross_margin": 18.5312341356
+  },
+  "kf": {
+   "kf_yi": 1.7526,
+   "kf_yoy": -1.454531923493,
+   "roe_kf": null,
+   "report": "2026-09-30"
+  }
+ },
+ "300981": {
+  "name": "中红医疗",
+  "mkt": "sz",
+  "seg": "-",
+  "tx": {
+   "name_tx": "中红医疗",
+   "close": 13.6,
+   "prev_close": 13.36,
+   "open": 13.36,
+   "amount_yi": 0.761,
+   "time": "20261210161454",
+   "chg_pct": 1.8,
+   "high": 13.8,
+   "low": 13.35,
+   "turnover_pct": 1.42,
+   "pe_tx": "39.41",
+   "amplitude": "3.37",
+   "floatcap_yi": 53.45,
+   "totalcap_yi": 58.33,
+   "pb": "1.09",
+   "is_st": false
+  },
+  "listing": {
+   "LISTING_DATE": "2021-04-27",
+   "industry": "医药生物-医疗器械-医疗器械"
+  },
+  "fin": {
+   "report": "2026-09-30",
+   "revenue_yi": 22.45,
+   "netprofit_yi": 2.53,
+   "roe": 4.71,
+   "eps": 0.5923,
+   "gross_margin": 24.7771731263
+  },
+  "kf": {
+   "kf_yi": 2.1989,
+   "kf_yoy": 688.816284676987,
+   "roe_kf": null,
+   "report": "2026-09-30"
+  }
+ },
+ "600127": {
+  "name": "金健米业",
+  "mkt": "sh",
+  "seg": "-",
+  "tx": {
+   "name_tx": "金健米业",
+   "close": 8.7,
+   "prev_close": 8.56,
+   "open": 8.57,
+   "amount_yi": 8.684,
+   "time": "20261210161443",
+   "chg_pct": 1.64,
+   "high": 8.77,
+   "low": 8.47,
+   "turnover_pct": 15.59,
+   "pe_tx": "-217.78",
+   "amplitude": "3.50",
+   "floatcap_yi": 55.84,
+   "totalcap_yi": 55.84,
+   "pb": "8.53",
+   "is_st": false
+  },
+  "listing": {
+   "LISTING_DATE": "1998-05-06",
+   "industry": "农林牧渔-农业-农产品加工"
+  },
+  "fin": {
+   "report": "2026-09-30",
+   "revenue_yi": 30.54,
+   "netprofit_yi": -0.17,
+   "roe": -2.54,
+   "eps": -0.0263,
+   "gross_margin": 5.4867938625
+  },
+  "kf": {
+   "kf_yi": -0.2073,
+   "kf_yoy": -454.31516695843,
+   "roe_kf": null,
+   "report": "2026-09-30"
+  }
+ },
+ "001258": {
+  "name": "立新能源",
+  "mkt": "sz",
+  "seg": "-",
+  "tx": {
+   "name_tx": "立新能源",
+   "close": 7.99,
+   "prev_close": 7.89,
+   "open": 7.93,
+   "amount_yi": 1.378,
+   "time": "20261210161445",
+   "chg_pct": 1.27,
+   "high": 8.04,
+   "low": 7.88,
+   "turnover_pct": 1.85,
+   "pe_tx": "39.06",
+   "amplitude": "2.03",
+   "floatcap_yi": 74.57,
+   "totalcap_yi": 74.57,
+   "pb": "2.29",
+   "is_st": false
+  },
+  "listing": {
+   "LISTING_DATE": "2022-07-27",
+   "industry": "公用事业-电力-其他发电"
+  },
+  "fin": {
+   "report": "2026-09-30",
+   "revenue_yi": 10.38,
+   "netprofit_yi": 2.39,
+   "roe": 7.56,
+   "eps": 0.2556,
+   "gross_margin": 39.8138869647
+  },
+  "kf": {
+   "kf_yi": 2.3627,
+   "kf_yoy": 84.34625925543,
+   "roe_kf": null,
+   "report": "2026-09-30"
+  }
+ },
+ "603773": {
+  "name": "沃格光电",
+  "mkt": "sh",
+  "seg": "-",
+  "tx": {
+   "name_tx": "沃格光电",
+   "close": 50.1,
+   "prev_close": 49.71,
+   "open": 51.45,
+   "amount_yi": 5.817,
+   "time": "20261210161433",
+   "chg_pct": 0.78,
+   "high": 52.01,
+   "low": 48.94,
+   "turnover_pct": 5.14,
+   "pe_tx": "-40.40",
+   "amplitude": "6.18",
+   "floatcap_yi": 112.56,
+   "totalcap_yi": 112.56,
+   "pb": "11.69",
+   "is_st": false
+  },
+  "listing": {
+   "LISTING_DATE": "2018-04-17",
+   "industry": "电子设备-电子器件-显示器件"
+  },
+  "fin": {
+   "report": "2026-09-30",
+   "revenue_yi": 18.66,
+   "netprofit_yi": -1.87,
+   "roe": -18.13,
+   "eps": -0.8332,
+   "gross_margin": 16.1108523925
+  },
+  "kf": {
+   "kf_yi": -2.036,
+   "kf_yoy": -160.466039945646,
+   "roe_kf": null,
+   "report": "2026-09-30"
+  }
+ },
+ "000338": {
+  "name": "潍柴动力",
+  "mkt": "sz",
+  "seg": "-",
+  "tx": {
+   "name_tx": "潍柴动力",
+   "close": 18.87,
+   "prev_close": 18.63,
+   "open": 18.84,
+   "amount_yi": 12.977,
+   "time": "20261210161430",
+   "chg_pct": 1.29,
+   "high": 19.1,
+   "low": 18.55,
+   "turnover_pct": 1.39,
+   "pe_tx": "12.83",
+   "amplitude": "2.95",
+   "floatcap_yi": 935.1,
+   "totalcap_yi": 1630.41,
+   "pb": "1.73",
+   "is_st": false
+  },
+  "listing": {
+   "LISTING_DATE": "2007-04-30",
+   "industry": "交运设备-汽车-汽车零部件"
+  },
+  "fin": {
+   "report": "2026-09-30",
+   "revenue_yi": 1811.71,
+   "netprofit_yi": 106.59,
+   "roe": 11.39,
+   "eps": 1.24,
+   "gross_margin": 21.9188872714
+  },
+  "kf": {
+   "kf_yi": 93.3859,
+   "kf_yoy": 17.100694077423,
+   "roe_kf": null,
+   "report": "2026-09-30"
+  }
+ },
+ "603533": {
+  "name": "掌阅科技",
+  "mkt": "sh",
+  "seg": "-",
+  "tx": {
+   "name_tx": "掌阅科技",
+   "close": 22.55,
+   "prev_close": 22.4,
+   "open": 22.8,
+   "amount_yi": 5.998,
+   "time": "20261210161454",
+   "chg_pct": 0.67,
+   "high": 22.95,
+   "low": 22.3,
+   "turnover_pct": 6.04,
+   "pe_tx": "-350.92",
+   "amplitude": "2.90",
+   "floatcap_yi": 98.97,
+   "totalcap_yi": 98.97,
+   "pb": "4.38",
+   "is_st": false
+  },
+  "listing": {
+   "LISTING_DATE": "2017-09-21",
+   "industry": "互联网-互联网服务-其他互联网服务"
+  },
+  "fin": {
+   "report": "2026-09-30",
+   "revenue_yi": 27.75,
+   "netprofit_yi": -0.68,
+   "roe": -2.98,
+   "eps": -0.16,
+   "gross_margin": 68.5100860001
+  },
+  "kf": {
+   "kf_yi": -0.9448,
+   "kf_yoy": 59.39431798044,
+   "roe_kf": null,
+   "report": "2026-09-30"
+  }
+ },
+ "002475": {
+  "name": "立讯精密",
+  "mkt": "sz",
+  "seg": "-",
+  "tx": {
+   "name_tx": "立讯精密",
+   "close": 45.66,
+   "prev_close": 46.19,
+   "open": 46.5,
+   "amount_yi": 38.972,
+   "time": "20261210161433",
+   "chg_pct": -1.15,
+   "high": 47.08,
+   "low": 45.28,
+   "turnover_pct": 1.16,
+   "pe_tx": "19.50",
+   "amplitude": "3.90",
+   "floatcap_yi": 3348.6,
+   "totalcap_yi": 3537.08,
+   "pb": "2.95",
+   "is_st": false
+  },
+  "listing": {
+   "LISTING_DATE": "2010-09-15",
+   "industry": "电子设备-消费电子设备-消费电子设备"
+  },
+  "fin": {
+   "report": "2026-09-30",
+   "revenue_yi": 2850.12,
+   "netprofit_yi": 130.57,
+   "roe": 13.86,
+   "eps": 1.7704,
+   "gross_margin": 11.9074848379
+  },
+  "kf": {
+   "kf_yi": 103.7412,
+   "kf_yoy": 8.720305106463,
+   "roe_kf": null,
+   "report": "2026-09-30"
+  }
+ },
+ "688655": {
+  "name": "迅捷兴",
+  "mkt": "sh",
+  "seg": "-",
+  "tx": {
+   "name_tx": "迅捷兴",
+   "close": 37.23,
+   "prev_close": 35.98,
+   "open": 37.0,
+   "amount_yi": 4.047,
+   "time": "20261210161455",
+   "chg_pct": 3.47,
+   "high": 38.77,
+   "low": 36.27,
+   "turnover_pct": 8.11,
+   "pe_tx": "69.69",
+   "amplitude": "6.95",
+   "floatcap_yi": 49.66,
+   "totalcap_yi": 50.95,
+   "pb": "5.89",
+   "is_st": false
+  },
+  "listing": {
+   "LISTING_DATE": "2021-05-11",
+   "industry": "电子设备-电子器件-其他电子器件"
+  },
+  "fin": {
+   "report": "2026-09-30",
+   "revenue_yi": 9.63,
+   "netprofit_yi": 0.79,
+   "roe": 11.37,
+   "eps": 0.59,
+   "gross_margin": 21.7932244319
+  },
+  "kf": {
+   "kf_yi": 0.762,
+   "kf_yoy": 498.855562033292,
+   "roe_kf": null,
+   "report": "2026-09-30"
+  }
+ },
+ "603979": {
+  "name": "金诚信",
+  "mkt": "sh",
+  "seg": "-",
+  "tx": {
+   "name_tx": "金诚信",
+   "close": 47.52,
+   "prev_close": 46.3,
+   "open": 46.67,
+   "amount_yi": 3.671,
+   "time": "20261210161446",
+   "chg_pct": 2.63,
+   "high": 48.0,
+   "low": 46.01,
+   "turnover_pct": 1.21,
+   "pe_tx": "9.97",
+   "amplitude": "4.30",
+   "floatcap_yi": 306.21,
+   "totalcap_yi": 306.21,
+   "pb": "2.43",
+   "is_st": false
+  },
+  "listing": {
+   "LISTING_DATE": "2015-06-30",
+   "industry": "建筑-建筑施工-专业工程"
+  },
+  "fin": {
+   "report": "2026-09-30",
+   "revenue_yi": 119.16,
+   "netprofit_yi": 24.86,
+   "roe": 20.66,
+   "eps": 3.99,
+   "gross_margin": 38.9740398247
+  },
+  "kf": {
+   "kf_yi": 24.6561,
+   "kf_yoy": 41.692264370102,
+   "roe_kf": null,
+   "report": "2026-09-30"
+  }
+ },
+ "300725": {
+  "name": "药石科技",
+  "mkt": "sz",
+  "seg": "-",
+  "tx": {
+   "name_tx": "药石科技",
+   "close": 38.67,
+   "prev_close": 38.57,
+   "open": 38.59,
+   "amount_yi": 3.484,
+   "time": "20261210161445",
+   "chg_pct": 0.26,
+   "high": 39.49,
+   "low": 38.36,
+   "turnover_pct": 4.42,
+   "pe_tx": "40.81",
+   "amplitude": "2.93",
+   "floatcap_yi": 78.39,
+   "totalcap_yi": 90.41,
+   "pb": "1.97",
+   "is_st": false
+  },
+  "listing": {
+   "LISTING_DATE": "2017-11-10",
+   "industry": "医药生物-生物医药-生物医药"
+  },
+  "fin": {
+   "report": "2026-09-30",
+   "revenue_yi": 16.34,
+   "netprofit_yi": 1.51,
+   "roe": 2.77,
+   "eps": 0.6491,
+   "gross_margin": 32.9309841412
+  },
+  "kf": {
+   "kf_yi": 1.2771,
+   "kf_yoy": 44.86747586003,
+   "roe_kf": null,
+   "report": "2026-09-30"
+  }
+ },
+ "002980": {
+  "name": "华盛昌",
+  "mkt": "sz",
+  "seg": "-",
+  "tx": {
+   "name_tx": "华盛昌",
+   "close": 65.42,
+   "prev_close": 67.0,
+   "open": 68.47,
+   "amount_yi": 8.842,
+   "time": "20261210161439",
+   "chg_pct": -2.36,
+   "high": 68.71,
+   "low": 62.99,
+   "turnover_pct": 13.26,
+   "pe_tx": "47.48",
+   "amplitude": "8.54",
+   "floatcap_yi": 66.26,
+   "totalcap_yi": 123.26,
+   "pb": "9.16",
+   "is_st": false
+  },
+  "listing": {
+   "LISTING_DATE": "2020-04-15",
+   "industry": "机械设备-通用设备-仪器仪表"
+  },
+  "fin": {
+   "report": "2026-09-30",
+   "revenue_yi": 9.98,
+   "netprofit_yi": 2.35,
+   "roe": 19.05,
+   "eps": 1.31,
+   "gross_margin": 48.4611726458
+  },
+  "kf": {
+   "kf_yi": 2.2858,
+   "kf_yoy": 268.620569147031,
+   "roe_kf": null,
+   "report": "2026-09-30"
+  }
+ },
+ "600032": {
+  "name": "浙江新能",
+  "mkt": "sh",
+  "seg": "-",
+  "tx": {
+   "name_tx": "浙江新能",
+   "close": 6.26,
+   "prev_close": 6.23,
+   "open": 6.24,
+   "amount_yi": 0.607,
+   "time": "20261210161448",
+   "chg_pct": 0.48,
+   "high": 6.29,
+   "low": 6.2,
+   "turnover_pct": 0.4,
+   "pe_tx": "49.60",
+   "amplitude": "1.44",
+   "floatcap_yi": 150.53,
+   "totalcap_yi": 150.53,
+   "pb": "1.14",
+   "is_st": false
+  },
+  "listing": {
+   "LISTING_DATE": "2021-05-25",
+   "industry": "公用事业-电力-新能源发电"
+  },
+  "fin": {
+   "report": "2026-09-30",
+   "revenue_yi": 36.05,
+   "netprofit_yi": 4.11,
+   "roe": 3.15,
+   "eps": 0.1708,
+   "gross_margin": 37.9538410576
+  },
+  "kf": {
+   "kf_yi": 3.7584,
+   "kf_yoy": -36.077967891443,
+   "roe_kf": null,
+   "report": "2026-09-30"
+  }
+ },
+ "002734": {
+  "name": "利民股份",
+  "mkt": "sz",
+  "seg": "-",
+  "tx": {
+   "name_tx": "利民股份",
+   "close": 9.86,
+   "prev_close": 9.73,
+   "open": 9.91,
+   "amount_yi": 0.906,
+   "time": "20261210161445",
+   "chg_pct": 1.34,
+   "high": 9.91,
+   "low": 9.71,
+   "turnover_pct": 2.14,
+   "pe_tx": "15.20",
+   "amplitude": "2.06",
+   "floatcap_yi": 42.56,
+   "totalcap_yi": 46.5,
+   "pb": "1.17",
+   "is_st": false
+  },
+  "listing": {
+   "LISTING_DATE": "2015-01-27",
+   "industry": "基础化工-化肥农药-农药"
+  },
+  "fin": {
+   "report": "2026-09-30",
+   "revenue_yi": 32.59,
+   "netprofit_yi": 2.16,
+   "roe": 5.46,
+   "eps": 0.46,
+   "gross_margin": 23.9442217869
+  },
+  "kf": {
+   "kf_yi": 2.2567,
+   "kf_yoy": -40.108013080268,
+   "roe_kf": null,
+   "report": "2026-09-30"
+  }
+ },
+ "001309": {
+  "name": "德明利",
+  "mkt": "sz",
+  "seg": "-",
+  "tx": {
+   "name_tx": "德明利",
+   "close": 184.54,
+   "prev_close": 178.39,
+   "open": 181.02,
+   "amount_yi": 30.057,
+   "time": "20261210161442",
+   "chg_pct": 3.45,
+   "high": 189.7,
+   "low": 178.44,
+   "turnover_pct": 7.03,
+   "pe_tx": "6.19",
+   "amplitude": "6.31",
+   "floatcap_yi": 428.9,
+   "totalcap_yi": 586.06,
+   "pb": "4.95",
+   "is_st": false
+  },
+  "listing": {
+   "LISTING_DATE": "2022-07-01",
+   "industry": "电子设备-半导体-集成电路"
+  },
+  "fin": {
+   "report": "2026-09-30",
+   "revenue_yi": 285.55,
+   "netprofit_yi": 87.46,
+   "roe": 112.09,
+   "eps": 27.77,
+   "gross_margin": 41.3203406398
+  },
+  "kf": {
+   "kf_yi": 86.9151,
+   "kf_yoy": 17317.1932920429,
+   "roe_kf": null,
+   "report": "2026-09-30"
+  }
+ },
+ "688628": {
+  "name": "优利德",
+  "mkt": "sh",
+  "seg": "-",
+  "tx": {
+   "name_tx": "优利德",
+   "close": 56.93,
+   "prev_close": 56.57,
+   "open": 57.17,
+   "amount_yi": 1.663,
+   "time": "20261210161443",
+   "chg_pct": 0.64,
+   "high": 59.13,
+   "low": 55.74,
+   "turnover_pct": 2.59,
+   "pe_tx": "28.29",
+   "amplitude": "5.99",
+   "floatcap_yi": 63.99,
+   "totalcap_yi": 63.99,
+   "pb": "4.54",
+   "is_st": false
+  },
+  "listing": {
+   "LISTING_DATE": "2021-02-01",
+   "industry": "机械设备-通用设备-仪器仪表"
+  },
+  "fin": {
+   "report": "2026-09-30",
+   "revenue_yi": 12.93,
+   "netprofit_yi": 2.1,
+   "roe": 15.72,
+   "eps": 1.88,
+   "gross_margin": 44.3678871938
+  },
+  "kf": {
+   "kf_yi": 2.0758,
+   "kf_yoy": 59.920264654963,
+   "roe_kf": null,
+   "report": "2026-09-30"
+  }
+ },
+ "002515": {
+  "name": "金字火腿",
+  "mkt": "sz",
+  "seg": "-",
+  "tx": {
+   "name_tx": "金字火腿",
+   "close": 4.79,
+   "prev_close": 4.66,
+   "open": 4.7,
+   "amount_yi": 1.41,
+   "time": "20261210161445",
+   "chg_pct": 2.79,
+   "high": 4.84,
+   "low": 4.67,
+   "turnover_pct": 2.68,
+   "pe_tx": "-215.49",
+   "amplitude": "3.65",
+   "floatcap_yi": 52.78,
+   "totalcap_yi": 57.99,
+   "pb": "2.25",
+   "is_st": false
+  },
+  "listing": {
+   "LISTING_DATE": "2010-12-03",
+   "industry": "食品饮料-食品-肉制品"
+  },
+  "fin": {
+   "report": "2026-09-30",
+   "revenue_yi": 2.08,
+   "netprofit_yi": -0.3,
+   "roe": -1.16,
+   "eps": -0.025,
+   "gross_margin": 22.7401010345
+  },
+  "kf": {
+   "kf_yi": -0.2488,
+   "kf_yoy": -215.509062996146,
+   "roe_kf": null,
+   "report": "2026-09-30"
+  }
+ },
+ "600664": {
+  "name": "哈药股份",
+  "mkt": "sh",
+  "seg": "-",
+  "tx": {
+   "name_tx": "哈药股份",
+   "close": 4.99,
+   "prev_close": 4.84,
+   "open": 4.85,
+   "amount_yi": 19.529,
+   "time": "20261210161500",
+   "chg_pct": 3.1,
+   "high": 5.22,
+   "low": 4.81,
+   "turnover_pct": 15.4,
+   "pe_tx": "19.85",
+   "amplitude": "8.47",
+   "floatcap_yi": 125.67,
+   "totalcap_yi": 125.67,
+   "pb": "2.00",
+   "is_st": false
+  },
+  "listing": {
+   "LISTING_DATE": "1993-06-29",
+   "industry": "医药生物-化学制药-化学制剂"
+  },
+  "fin": {
+   "report": "2026-09-30",
+   "revenue_yi": 123.52,
+   "netprofit_yi": 6.0,
+   "roe": 10.02,
+   "eps": 0.24,
+   "gross_margin": 26.2106350795
+  },
+  "kf": {
+   "kf_yi": 5.2914,
+   "kf_yoy": 83.178611312815,
+   "roe_kf": null,
+   "report": "2026-09-30"
+  }
+ },
+ "002636": {
+  "name": "金安国纪",
+  "mkt": "sz",
+  "seg": "-",
+  "tx": {
+   "name_tx": "金安国纪",
+   "close": 50.4,
+   "prev_close": 49.47,
+   "open": 50.18,
+   "amount_yi": 13.064,
+   "time": "20261210161430",
+   "chg_pct": 1.88,
+   "high": 51.93,
+   "low": 49.31,
+   "turnover_pct": 3.57,
+   "pe_tx": "17.88",
+   "amplitude": "5.30",
+   "floatcap_yi": 365.52,
+   "totalcap_yi": 366.91,
+   "pb": "6.74",
+   "is_st": false
+  },
+  "listing": {
+   "LISTING_DATE": "2011-11-25",
+   "industry": "电子设备-电子元件-电子元件"
+  },
+  "fin": {
+   "report": "2026-09-30",
+   "revenue_yi": 65.43,
+   "netprofit_yi": 19.24,
+   "roe": 42.48,
+   "eps": 2.643,
+   "gross_margin": 41.6907759374
+  },
+  "kf": {
+   "kf_yi": 19.3316,
+   "kf_yoy": 1179.19376666003,
+   "roe_kf": null,
+   "report": "2026-09-30"
+  }
+ },
+ "002074": {
+  "name": "国轩高科",
+  "mkt": "sz",
+  "seg": "-",
+  "tx": {
+   "name_tx": "国轩高科",
+   "close": 21.51,
+   "prev_close": 21.21,
+   "open": 21.4,
+   "amount_yi": 3.473,
+   "time": "20261210161457",
+   "chg_pct": 1.41,
+   "high": 21.78,
+   "low": 21.33,
+   "turnover_pct": 0.93,
+   "pe_tx": "55.84",
+   "amplitude": "2.12",
+   "floatcap_yi": 373.56,
+   "totalcap_yi": 390.35,
+   "pb": "1.34",
+   "is_st": false
+  },
+  "listing": {
+   "LISTING_DATE": "2006-10-18",
+   "industry": "电气设备-电源设备-储能设备"
+  },
+  "fin": {
+   "report": "2026-09-30",
+   "revenue_yi": 454.37,
+   "netprofit_yi": 8.49,
+   "roe": 2.91,
+   "eps": 0.47,
+   "gross_margin": 15.4825963901
+  },
+  "kf": {
+   "kf_yi": 2.5233,
+   "kf_yoy": 195.540841868275,
+   "roe_kf": null,
+   "report": "2026-09-30"
+  }
+ },
+ "603124": {
+  "name": "江南新材",
+  "mkt": "sh",
+  "seg": "-",
+  "tx": {
+   "name_tx": "江南新材",
+   "close": 69.82,
+   "prev_close": 68.18,
+   "open": 69.58,
+   "amount_yi": 1.686,
+   "time": "20261210161443",
+   "chg_pct": 2.41,
+   "high": 72.06,
+   "low": 68.01,
+   "turnover_pct": 3.11,
+   "pe_tx": "32.33",
+   "amplitude": "5.94",
+   "floatcap_yi": 54.19,
+   "totalcap_yi": 101.76,
+   "pb": "4.96",
+   "is_st": false
+  },
+  "listing": {
+   "LISTING_DATE": "2025-03-20",
+   "industry": "有色金属-金属非金属新材料-其他金属新材料"
+  },
+  "fin": {
+   "report": "2026-09-30",
+   "revenue_yi": 111.8,
+   "netprofit_yi": 2.61,
+   "roe": 13.37,
+   "eps": 1.79,
+   "gross_margin": 4.0793261579
+  },
+  "kf": {
+   "kf_yi": 2.5275,
+   "kf_yoy": 68.076333542475,
+   "roe_kf": null,
+   "report": "2026-09-30"
+  }
+ }
+}
