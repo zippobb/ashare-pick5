@@ -19,11 +19,12 @@ BASE = os.path.dirname(os.path.abspath(__file__))
 WEEK = ['周一', '周二', '周三', '周四', '周五', '周六', '周日']
 
 # 2026-11-07 用户裁决：池内腿 / 全市场腿 Top5 均先从看板隐藏。
-# 数据（picks.json / picks_market.json）照常产出，core 逻辑留待优化，仅关闭展示。
-# 恢复展示时把对应开关改回 True 即可，不需要改其它代码。
-SHOW_POOL_TOP5 = False
-SHOW_MARKET_TOP5 = False
-# 2026-11-17 用户指令：不再做池内选股，池内只做策略命中标记（见 render_pool_hits）。
+# 2026-12-13 用户指令：恢复显示池内 Top5 与全市场 Top5，并隐藏 KHunter 区块。
+# 数据（picks.json / picks_market.json）一直照常产出，仅开关展示。
+SHOW_POOL_TOP5 = True
+SHOW_MARKET_TOP5 = True
+# 2026-12-13 用户指令：隐藏「六、KHunter 全市场选股」区块（数据仍照常产出）。
+SHOW_KHUNTER = False
 # 破底翻候选区块最多列多少只（暴跌次日会成百上千只同时命中，全列会拖垮手机端）。
 LBC_SHOW_MAX = 40
 
@@ -1018,7 +1019,7 @@ def render_market_picks(picks_market):
                      pct_cls(r.get('pct_chg')), pct_txt(r.get('pct_chg')),
                      fnum(r.get('rsi6'), 1),
                      fnum(r.get('pos20'), 0)))
-    note = ('<h2>四之二、全市场 Top5（新选股）</h2>'
+    note = ('<h2>五之二、全市场 Top5（新选股）</h2>'
             '<div class="note">全市场腿使用<b>新选股逻辑</b>：信号日「MA5向上 + 收红」确认，'
             '候选=RSI6跳升15~25 + RSI6&lt;70 + 涨幅2%~涨停 + 量比≥1.5 + 收盘&gt;MA5 + 非跳空'
             ' + pos60&lt;60 + pos20&lt;80，新池=市值≥30亿/剔ST/剔主板120日无涨停，'
@@ -1076,8 +1077,8 @@ def render_pool_hits(market, pool):
                if _ts_code(r.get('ts_code') or r.get('code')) in pool]
     head = ('<h2>四、池内策略命中（KHunter / 超跌反弹）</h2>'
             '<div class="sub" style="margin:10px 0 8px">'
-            '<b>观察池自 2026-11-17 起不再做池内排名</b>，池内个股由本人自行观察；'
-            '本区块只做一件事——把观察池里<b>被策略命中的个股单独列出来</b>。'
+            '本区块只做一件事——把观察池里<b>被策略命中的个股单独列出来</b>'
+            '（池内排名见下方「五、今日五个标的」）。'
             '观察池共 <b>%d</b> 只，其中命中 KHunter <b>%d</b> 只、'
             '超跌反弹 v2 <b>%d</b> 只。命中只代表当日形态符合该策略条件，'
             '<b>不构成推荐、不参与打分</b>。</div>' % (len(pool), len(kh_rows), len(ov_rows)))
@@ -1276,7 +1277,7 @@ def render_oversold_v2(ov):
     if dd:
         win = dd.get('window') or 1
         before = dd.get('before') or (len(rows) + hid)
-        title = ('五、新版超跌反弹 v2（全市场，主要展示策略，今日新增 %d 只 · %s）'
+        title = ('六、新版超跌反弹 v2（全市场，主要展示策略，今日新增 %d 只 · %s）'
                  % (len(rows), esc(ov.get('trade_date') or '')))
         note = note.replace('</div>', '⑥ <b>去重</b>＝近 <b>%d 个交易日</b>内命中过该策略的票，'
                             '今天不再展示（<b>一个窗口内只出现第一次</b>，走出窗口后再触发才算新首次）。<br>'
@@ -1284,7 +1285,7 @@ def render_oversold_v2(ov):
                             '候选 <b>%d 只</b> → 剔除无族 <b>%d 只</b> → 展示 <b>%d 只</b>。</div>'
                             % (win, before, hid, before - hid, nfs, len(rows)))
     else:
-        title = ('五、新版超跌反弹 v2（全市场，主要展示策略，%d 只 · %s）'
+        title = ('六、新版超跌反弹 v2（全市场，主要展示策略，%d 只 · %s）'
                  % (len(rows), esc(ov.get('trade_date') or '')))
     cnote = ('<div class="sub" style="margin:8px 0 6px"><b>涨跌幅配色（全页同口径）</b>：'
              '<span class="up-h">大红 ≥+5%</span>（加粗）· <span class="up-l">浅红 0~+5%</span> · '
@@ -1347,7 +1348,7 @@ def render_lbc(lb):
             '已实测否决三条排除逻辑（不创阶段新低 / KDJ 的 J 翘头 / 板块内断层第一），均为负向，故不加。<br>'
             '<b>独立区块</b>：按当日涨幅降序；不进打分、不进 Top5、不改变超跌反弹 v2；'
             '命中 0 只时整块不显示（信号是脉冲型，多数日子 0~5 只）。</div>')
-    title = '五之二、破底翻候选（深跌次日低开高走，独立判据，%d 只 · %s）' % (
+    title = '六之二、破底翻候选（深跌次日低开高走，独立判据，%d 只 · %s）' % (
         total, esc(lb.get('trade_date') or ''))
     return ('<h2>%s</h2>' % title + note + cap +
             '<div class="tw"><table><tr><th>代码</th><th>名称</th><th>股性</th><th>题材</th><th>族</th>'
@@ -1406,7 +1407,7 @@ def render(data_dir, narrative_path, out_path):
             render_universe_scan(uscan or {}),
             render_icepoint(ice or {}),
             render_pool_hits(market, load_pool()),
-            '<h2>四、今日五个标的（按确定性排名）</h2>',
+            '<h2>五、今日五个标的（按确定性排名）</h2>',
             '<div class="sub" style="margin-bottom:12px">排名即优先级。'
             '<b>只买 1 只 → 取第 1 名；买 2 只 → 取第 1 + 2 名。</b><br>'
             '<b>排序键 = 综合评分 + 题材热度加分</b>（热题材在池内凑不够 3 只时启用，满分 30，'
@@ -1418,8 +1419,8 @@ def render(data_dir, narrative_path, out_path):
             '<b>市值适配</b> = 总市值在候选集内的分位取倒数（小市值高分）；'
             '<b>位置60</b> = 近 60 日高低区间中的相对位置，<b>已退出计分、仅作展示</b>。</div>']
     if not SHOW_POOL_TOP5:
-        # 列表末尾两项即「四、今日五个标的」标题与评分框架说明
-        assert body[-2].startswith('<h2>四、今日五个标的') and body[-1].startswith('<div class="sub"'), \
+        # 列表末尾两项即「五、今日五个标的」标题与评分框架说明
+        assert body[-2].startswith('<h2>五、今日五个标的') and body[-1].startswith('<div class="sub"'), \
             'body 结构变化，需同步更新隐藏逻辑'
         del body[-2:]
     if SHOW_POOL_TOP5:
@@ -1438,7 +1439,8 @@ def render(data_dir, narrative_path, out_path):
         body.append(render_market_picks(picks_market))
     body.append(render_oversold_v2(market.get('oversold_v2')))
     body.append(render_lbc(market.get('lbc')))
-    body.append(render_khunter(market.get('khunter')))
+    if SHOW_KHUNTER:
+        body.append(render_khunter(market.get('khunter')))
     body.append(render_foot(narr))
 
     doc = ('<!DOCTYPE html>\n<html lang="zh-CN">\n<head>\n<meta charset="UTF-8">\n'

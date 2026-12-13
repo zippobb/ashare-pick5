@@ -106,11 +106,12 @@ https://github.com/settings/personal-access-tokens/new?name=pick5-cloud-publish&
 **硬性校验：`trade_date` 必须等于今天。不等就立刻中止并汇报
 「上游未交付当日数据（trade_date=xxx，今日=yyy）」，不要发布、不要沿用旧数据。**
 
-**2026-11-07 起展示变更（用户裁决）**：仓库 render/render_dashboard.py 顶部有
-SHOW_POOL_TOP5 / SHOW_MARKET_TOP5 两个开关，均为 False —— 池内腿 Top5 与全市场腿 Top5
-两个区块已从看板隐藏。数据 picks.json / picks_market.json 照常产出，core 逻辑留待优化，本次只关展示。
-**不要改这两个开关、不要因为页面缺少 Top5 区块而「修复后重推」**；narrative.json 仍按第 3 步生成并发布
-（页面顶部的市场判断与页脚仍消费它）。
+**2026-12-13 起展示变更（用户指令）**：仓库 render/render_dashboard.py 顶部三个开关现为
+SHOW_POOL_TOP5 = True、SHOW_MARKET_TOP5 = True、SHOW_KHUNTER = False ——
+池内腿 Top5（章节「五」）与全市场腿 Top5（「五之二」）**恢复展示**，「六、KHunter 全市场选股」区块**隐藏**
+（khunter 数据仍照常产出，只是不渲染）。章节编号随之调整：五=池内 Top5、五之二=全市场 Top5、
+六=新版超跌反弹 v2、六之二=破底翻候选。
+**不要改这三个开关**；narrative.json 仍按第 3 步生成并发布（页面顶部的市场判断与页脚仍消费它）。
 
 ### 第 2 步 · 读数据（现行 P2.1 口径，2026-11-04 起）
 - picks.json（池内腿 Top5，满分 110）：
@@ -224,7 +225,7 @@ python3 publish_pages.py --dir <当日数据目录> --html index.html --date <tr
 三个路径约束（踩过会卡住，务必照做）
 - template.css 必须和 render_dashboard.py 在同一个目录（渲染器按自身脚本目录拼 css 路径）
 - narrative.json 必须放在 --dir 指向的数据目录里（publish_pages.py 去 <dir>/narrative.json 找它留档）
-- **不要改动 render_dashboard.py 和 template.css**（包括顶部 SHOW_POOL_TOP5 / SHOW_MARKET_TOP5 两个开关）。
+- **不要改动 render_dashboard.py 和 template.css**（包括顶部 SHOW_POOL_TOP5 / SHOW_MARKET_TOP5 / SHOW_KHUNTER 三个开关）。
   脚本已内置**四级取数**应付云端环境：股性/妖数据按「ECS 原文件 → 仓库 `<repo>/data/` → 脚本同目录
   → GitHub `data/` raw」依次找，`/opt/...` 只在文件真实存在时才被使用，云端自动落到后两级，
   **不需要**为它改造，也不会因为读不到本地路径而报错（最坏结果只是股性列显示「—」）。
