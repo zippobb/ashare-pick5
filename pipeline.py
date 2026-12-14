@@ -725,7 +725,7 @@ FUND_FLOW = load_fund_flow()
 MF_ASOF = max((r[-1][0] for r in FUND_FLOW.values() if r), default='')
 
 
-# ── 熊市专用规则（2026-12-15 用户授权上线，证据见手册 §6.58）──
+# ── 熊市专用规则（2026-12-15 用户授权上线，证据见手册 §6.59）──
 # 数据源：ops/bear_regime.py 产出 market_regime.json（中证1000 收盘 vs MA60）
 #         与 bear_features.json（pos20 / r1 / pr1 / pr2 / 前日 upper_shadow_atr）。
 # 全部 fail open：任一文件缺失或日期不符 → 不扣分，只记日志。
