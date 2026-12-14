@@ -9,6 +9,7 @@
 import os
 import sys
 import json
+import re
 import time
 import shutil
 import urllib.request
@@ -409,11 +410,25 @@ def crowd_penalty(r250, atr_pct, dma):
 #       题材强制统一为该主业词，并视为已人工确认（不再显示"题材待修正"）。
 # 优先级：theme/theme_override.json（人工单票） > 本表（行业口径） > 机器派生。
 # 新增行业只需往本表加一行；未来新入池的同行业标的自动生效。
+ROMAN_SUFFIX_RE = re.compile(u'[\u2160\u2161\u2162\u2163\u2164\u2165]+$')
+
+
+def norm_theme_name(name):
+    # 题材名归一（2026-11-16 用户裁决）：剔除罗马数字后缀 Ⅲ/Ⅱ/Ⅰ。
+    # 生效层、看板层统一走这一条规则；快照层不改，对应关系见
+    # scanner/config/theme_name_map.json。
+    if not name:
+        return name
+    return ROMAN_SUFFIX_RE.sub(u'', name).strip() or name
+
+
 INDUSTRY_THEME_NORMALIZE = {
-    u"白酒\u2162": u"白酒",        # 白酒Ⅲ：以白酒生产为主业
-    u"医疗设备": u"医疗器械",       # 医疗器械（设备）
-    u"医疗耗材": u"医疗器械",       # 医疗器械（耗材）
-    u"中药\u2162": u"中药",        # 中药Ⅲ：中药 / 中药材
+    u"白酒": u"白酒",          # 白酒（原白酒Ⅲ，去后缀统一；以白酒生产为主业）
+    u"医疗设备": u"医疗器械",   # 医疗器械（设备）
+    u"医疗耗材": u"医疗器械",   # 医疗器械（耗材）
+    u"中药": u"中药",          # 中药（原中药Ⅲ，去后缀统一）
+    u"白酒\u2162": u"白酒",    # 兼容未归一的历史数据
+    u"中药\u2162": u"中药",
 }
 
 # ---------- 3.2) 产业链集中度上限 ----------
@@ -710,6 +725,45 @@ FUND_FLOW = load_fund_flow()
 MF_ASOF = max((r[-1][0] for r in FUND_FLOW.values() if r), default='')
 
 
+# ── 熊市专用规则（2026-12-15 用户授权上线，证据见手册 §6.58）──
+# 数据源：ops/bear_regime.py 产出 market_regime.json（中证1000 收盘 vs MA60）
+#         与 bear_features.json（pos20 / r1 / pr1 / pr2 / 前日 upper_shadow_atr）。
+# 全部 fail open：任一文件缺失或日期不符 → 不扣分，只记日志。
+REGIME_JSON = '/opt/stock-automation/scanner/data/market_regime.json'
+BEAR_FEAT_JSON = '/opt/stock-automation/scanner/data/bear_features.json'
+BEAR_PEN = 30.0      # 命中 B1 或 B2 扣 30 分（不叠加）
+B2_POS20 = 85.0      # B2：近20日位置 >= 85%
+B1_US_ATR = 0.7      # B1：前一交易日上影 >= 0.7 ATR
+
+
+def load_market_regime(want):
+    """返回 {'trade_date','close','ma60','bear'}；缺失或日期不符 → {}。"""
+    try:
+        with open(REGIME_JSON, encoding='utf-8') as f:
+            d = json.load(f)
+    except Exception:
+        return {}
+    if str(d.get('trade_date')) != str(want):
+        return {}
+    return d
+
+
+def load_bear_features(want):
+    """返回 {6位代码: {pos20,r1,pr1,pr2,p_us}}；缺失或日期不符 → {}。"""
+    try:
+        with open(BEAR_FEAT_JSON, encoding='utf-8') as f:
+            d = json.load(f)
+    except Exception:
+        return {}
+    if str(d.get('trade_date')) != str(want):
+        return {}
+    out = {}
+    for code, rec in (d.get('rows') or {}).items():
+        out[code.split('.')[0]] = rec
+    return out
+
+
+
 def mf_ratios(bare, mv_yi):
     """主力净流入强度（%）：mf1 = 当日净额/总市值；mf5 = 近5日净额/总市值。"""
     rows = FUND_FLOW.get(bare) or []
@@ -728,12 +782,15 @@ def mf_ratios(bare, mv_yi):
 # 题材内相对强势满分 30（个股 3 日涨幅 − 题材 3 日涨幅，候选集内百分位）
 ROT_RS_MAX = 30.0
 # 三级级联：(排序字段名, TopK) —— 字段见 theme_rotation.py 的 rank / rank_acc / rank_r10
-ROT_STEPS = (('rank', 3), ('rank_acc', 5), ('rank_r10', 5))
+ROT_STEPS = (('rank', 5), ('rank_acc', 10), ('rank_r10', 10))
 ROT_MIN_CAND = 3
 # 2026-10-18 由 5 改为 3。276 期回测：门槛 5 时题材优先只生效 10%（27/276），
 # 模块 90% 的日子空转；门槛 3 生效 39%（109/276），且题材期内部 alpha 最高
 # （M3 +2.59% vs M1 +0.59% —— 门槛 1 会混进"池内仅 1~2 只票"的伪题材期）。
 # 各档 alpha 差异均不显著（差值抽稀 t 0.15~0.81），选 3 是机制合理性取舍。
+# 2026-11-16 用户指令：热题材门槛放宽为 rank<=5 / rank_acc<=10 / rank_r10<=10，
+# 池内候选下限 ROT_MIN_CAND=3 不变。目的是减少"模块空转"（旧 3/5/5 下 61% 的日子
+# 走软加分），让更多主题材能被硬过滤命中。
 # 硬过滤未命中时的软加分满分（题材热度横截面分位 × 本值）。
 # 341 天回测（观察池口径，w=30，热度=z(昨日涨幅)+z(加速度)+z(上涨家数占比)）：
 #   纯 D +0.47%/期(t=1.11) → 软加分 +0.84%/期(t=2.33)。弱于硬过滤(+1.08%)但覆盖率 100%。
@@ -802,7 +859,8 @@ def load_theme_override(cfg):
     return {}
 
 
-def score(cands, tx, listing, fin, kf, min_amt=0, ovr=None, kl=None):
+def score(cands, tx, listing, fin, kf, min_amt=0, ovr=None, kl=None,
+          regime=None, bear_feat=None):
     # ── 规则8-B：新增票没有 scanner 的 technical_score / atr14，用同批次中位数填充，
     # 避免"缺数据=0分"被系统性压制 ──
     _tv = sorted(float((x[6] or {}).get('technical_score') or 0)
@@ -919,6 +977,7 @@ def score(cands, tx, listing, fin, kf, min_amt=0, ovr=None, kl=None):
         # 主业题材统一口径：行业命中规则表时强制使用主业词（见 INDUSTRY_THEME_NORMALIZE）
         _l3 = (tc.get('industry_l3') or INDUSTRY_L3_FALLBACK.get(code)
               or INDUSTRY_L3_FALLBACK.get(bare) or '')
+        _l3 = norm_theme_name(_l3)
         norm_theme = INDUSTRY_THEME_NORMALIZE.get(_l3)
         theme_src = tc.get('classification_status') or 'machine_derived'
         # ── 第 1 层：主业口径落地 ──
@@ -948,6 +1007,7 @@ def score(cands, tx, listing, fin, kf, min_amt=0, ovr=None, kl=None):
                 fact = ov['fact']
             theme_src = 'manual_override'
             need_review, review_reason = False, ''
+        theme = norm_theme_name(theme)
         dma = c.get('distance_ma20_atr') or 0
         roe = f.get('roe')
         kfv = (kf.get(bare) or {}).get('kf_yi')
@@ -1039,6 +1099,32 @@ def score(cands, tx, listing, fin, kf, min_amt=0, ovr=None, kl=None):
         km = (kl or {}).get(bare) or {}
         cpen, ctag = crowd_penalty(km.get('r250'), atr_pct, dma)
         pen = cpen + kf_pen
+        # ── 熊市专用规则 B1∪B2（2026-12-15 上线；仅熊市模式生效，牛市不扣分）──
+        # 证据（池内 Top5，fwd5）：熊市 B1∪B2 命中 81/1800，边际 −4.69%(p=0.000)；
+        # 牛市并集 +9.14%(p=0.000) → 牛市必须关闭，否则砍掉最猛的票。
+        bear_pen, bear_tag = 0.0, ''
+        if regime and regime.get('bear') and bear_feat:
+            _bf = bear_feat.get(bare) or {}
+            _j = c.get('kdj_j')
+            _jp = c.get('kdj_j_prev')
+            _slope = (_j - _jp) if (_j is not None and _jp is not None) else None
+            _pos20 = _bf.get('pos20')
+            _r1 = _bf.get('r1')
+            _pr1 = _bf.get('pr1')
+            _pr2 = _bf.get('pr2')
+            _pus = _bf.get('p_us')
+            _tags = []
+            if _slope is not None and _slope < 0:
+                if _pos20 is not None and _pos20 >= B2_POS20:
+                    _tags.append('B2高位+J转跌')
+                if (_r1 is not None and _pr1 is not None and _pr2 is not None
+                        and _pus is not None and _r1 < 0 and _pr1 > 0 and _pr2 > 0
+                        and _pus >= B1_US_ATR):
+                    _tags.append('B1前日长上影+连涨首阴')
+            if _tags:
+                bear_pen = BEAR_PEN
+                bear_tag = '+'.join(_tags)
+                pen += bear_pen
         # ── 规则6：题材轮动字段（只写字段，不改分数；改分在 theme_priority）──
         _effc = EFF_THEME.get(code) or EFF_THEME.get(bare) or {}
         # 兜底顺序必须与 ops/theme_rotation.py 一致，否则个股查不到轮动状态：
@@ -1125,6 +1211,8 @@ def score(cands, tx, listing, fin, kf, min_amt=0, ovr=None, kl=None):
             'atrp': round(atr_pct, 2),
             'r250': km.get('r250'), 'r120': km.get('r120'), 'ddh': km.get('ddh'),
             'crowd_pen': cpen, 'crowd_tag': ctag,
+            'bear_pen': bear_pen, 'bear_tag': bear_tag,
+            'bear_mode': bool(regime and regime.get('bear')),
             'cluster': cluster_of(theme, c.get('sector')), 'capped_by': '',
             'sector': c.get('sector'), 'secrank': c.get('sector_rank'),
             'setup': c.get('setup_type'),
@@ -1247,6 +1335,69 @@ def archive(cfg, trade_date, payload):
     return day_dir
 
 
+def sync_dash_chardata(repo):
+    """把股性四象限 / 妖名单的精简副本写进看板仓库 data/（2026-11-24）。
+
+    原因：看板由云端渲染，云端没有 /opt/stock-automation（ECS 本地路径），
+    render_dashboard 读不到 stock_char_quadrant.json / stock_yao.json 时，
+    页面上「股性」列会全部退化成「—」。这里每日发布一份精简副本，
+    渲染脚本按 <repo>/data/ 相对路径兜底。纯展示数据：不进打分、不影响选股。
+    任何异常只记日志，不中断当日发布。
+    """
+    cfg_dir = '/opt/stock-automation/scanner/config'
+    out_dir = os.path.join(repo, 'data')
+    try:
+        os.makedirs(out_dir, exist_ok=True)
+        src = json.load(open(os.path.join(cfg_dir, 'stock_char_quadrant.json'), encoding='utf-8'))
+        rows = []
+        for r in (src.get('stocks') or []):
+            c = r.get('code') or ''
+            if not c:
+                continue
+            # 2026-11-24 月度版：股性参照物分级（族/大方向/行业/全市场），多带 4 个短字段
+            _ref = r.get('ref') or 'fam'
+            _row = {'c': c, 'q': r.get('quad') or '',
+                    'r': round(float(r.get('corr') or 0), 3),
+                    'ub': round(float(r.get('up_beta') or 0), 3),
+                    'db': round(float(r.get('dn_beta') or 0), 3),
+                    'e': round(float(r.get('e') or 0), 3),
+                    's': 1 if r.get('stable') else 0,
+                    'f': _ref,
+                    'lc': 1 if r.get('lowconf') else 0,
+                    'sh': 1 if r.get('short') else 0}
+            if _ref != 'fam':
+                _row['rn'] = (r.get('ref_name') or '')[:16]
+            if r.get('corr_fam') is not None:
+                _row['cf'] = round(float(r['corr_fam']), 3)
+            rows.append(_row)
+        ysrc = json.load(open(os.path.join(cfg_dir, 'stock_yao.json'), encoding='utf-8'))
+        yao = []
+        for r in (ysrc.get('stocks') or []):
+            c = r.get('code') or ''
+            if not c:
+                continue
+            yao.append({'c': c,
+                        'r20': round(float(r.get('peak_r20') or 0), 2),
+                        'ex': round(float(r.get('peak_ex20') or 0), 2),
+                        'd': r.get('peak_date') or '',
+                        'ind': r.get('industry_l3') or ''})
+        for fn, obj, n in (('char_latest.json', rows, len(rows)),
+                           ('yao_latest.json', yao, len(yao))):
+            p = os.path.join(out_dir, fn)
+            txt = json.dumps({'meta': {'n': n, 'src': 'config 精简副本（看板展示用）'},
+                              'stocks': obj}, ensure_ascii=False, separators=(',', ':'))
+            i = txt.find('"stocks"')
+            old = open(p, encoding='utf-8').read() if os.path.exists(p) else ''
+            j = old.find('"stocks"')
+            # 内容没变就不重写，避免每天产生无意义 diff
+            if j < 0 or old[j:] != txt[i:]:
+                with open(p, 'w', encoding='utf-8', newline='\n') as f:
+                    f.write(txt)
+        log('看板股性副本已同步 data/（股性 %d 只 / 妖 %d 只）' % (len(rows), len(yao)))
+    except Exception as e:
+        log('看板股性副本同步失败（不影响出数）：%r' % e)
+
+
 def push_results(cfg, trade_date, day_dir):
     """把当日结果推到 GitHub，供云端自动化取数生成看板。"""
     push = cfg.get('push') or {}
@@ -1285,6 +1436,8 @@ def push_results(cfg, trade_date, day_dir):
     json.dump({'trade_date': trade_date, 'path': '%s/%s' % (push.get('subdir', 'daily'), trade_date)},
               open(os.path.join(repo, push.get('subdir', 'daily'), 'latest.json'), 'w', encoding='utf-8'),
               ensure_ascii=False, indent=1)
+
+    sync_dash_chardata(repo)
 
     msg = 'pick5 %s' % trade_date
     rc = os.system("cd '%s' && git add -A && git commit -q -m '%s' && git push -q origin %s"
@@ -1403,8 +1556,21 @@ def main():
     global ROT
     ROT = load_theme_rotation()
     log('题材轮动快照 %s（%d 个题材）' % (ROT.get('trade_date') or '缺失', len(ROT.get('themes') or {})))
-    rows, dropped = score(cands, tx, listing, fin, kf, cfg.get('min_amount_yi', 0), ovr, kl)
+    regime = load_market_regime(want)
+    bear_feat = load_bear_features(want)
+    if regime:
+        log('牛熊开关：中证1000 收 %s vs MA60 %s → %s模式（特征表 %d 只）' % (
+            regime.get('close'), regime.get('ma60'),
+            '熊市' if regime.get('bear') else '牛市', len(bear_feat)))
+    else:
+        log('牛熊开关快照缺失或日期不符，本次不启用熊市规则（fail open）')
+    rows, dropped = score(cands, tx, listing, fin, kf, cfg.get('min_amount_yi', 0), ovr, kl,
+                          regime=regime, bear_feat=bear_feat)
     log('打分完成 候选%d 剔除%d' % (len(rows), len(dropped)))
+    _bh = [r for r in rows if r.get('bear_pen')]
+    if _bh:
+        log('熊市规则扣分: %s' % ', '.join('%s-%d(%s)' % (r['name'], r['bear_pen'], r['bear_tag'])
+                                          for r in _bh))
 
     # ── 规则6：题材轮动参与选股 ──
     rot_mode, rot_hot, rot_codes = 'OFF', [], None
@@ -1463,6 +1629,7 @@ def main():
         'stage': bundle.get('stage'),
         'rules': bundle.get('rules'),
         'env': bundle.get('market_environment') or {},
+        'regime': (regime or {'trade_date': None, 'bear': None, 'note': 'snapshot_missing'}),
         'pool_counts': {'official': len(bundle.get('official_review_candidates') or []),
                         'external': len(bundle.get('external_review_candidates') or []),
                         'scored': len(rows), 'dropped': len(dropped),
@@ -1521,6 +1688,9 @@ def main():
         import json as _json_ov
         _ov = _json_ov.load(open('/opt/bt/oversold_v2_latest.json', encoding='utf-8'))
         if _ov.get('trade_date') == want:
+            for _r in (_ov.get('rows') or []):
+                if isinstance(_r.get('theme'), str):
+                    _r['theme'] = norm_theme_name(_r['theme'])
             market['oversold_v2'] = _ov
     except Exception:
         pass
