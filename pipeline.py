@@ -282,6 +282,76 @@ def fetch_quotes(cands):
     return tx
 
 
+def override_quotes_with_hist(tx, want):
+    """补跑历史日期时，用 history_daily 的收盘数据覆盖腾讯实时快照。
+
+    qt.gtimg.cn 只返回「当前」行情：盘中或次日补跑历史日期时，close / chg_pct /
+    amount_yi / totalcap_yi 会变成当前实时值，与打分特征（取自 want 日收盘）不一致，
+    直接污染 daily/<want>/ 的价格字段。
+
+    覆盖口径：
+      close / prev_close / open / high / low / chg_pct  ← history_daily 原值
+      amount_yi  ← amount(千元) / 1e5
+      totalcap_yi ← 股本 × 新 close，股本 = 原 totalcap_yi / 原 close（股本不变）
+      turnover_pct ← vol(手) × close / (totalcap_yi × 1e4)
+    仅当 daily_<want>.csv 存在且该代码在其中时覆盖；否则保持原值。
+    """
+    path = '/opt/stock-automation/scanner/data/history_daily/daily_%s.csv' % want
+    if not os.path.exists(path):
+        log('history_daily 无 %s，保持实时行情' % want)
+        return 0
+    with open(path, encoding='utf-8') as f:
+        head = f.readline().rstrip('\n').split(',')
+        idx = {k: i for i, k in enumerate(head)}
+        need = ['ts_code', 'open', 'high', 'low', 'close', 'pre_close', 'pct_chg', 'amount', 'vol']
+        if any(k not in idx for k in need):
+            log('history_daily 列不符（%s），保持实时行情' % head)
+            return 0
+        rows = {}
+        for line in f:
+            c = line.rstrip('\n').split(',')
+            if len(c) < len(head):
+                continue
+            rows[c[idx['ts_code']]] = c
+    n = 0
+    for bare, q in tx.items():
+        if not q:
+            continue
+        c = rows.get(bare + '.SZ') or rows.get(bare + '.SH')
+        if not c:
+            continue
+        def num(key):
+            try:
+                return float(c[idx[key]])
+            except (TypeError, ValueError):
+                return None
+        new_close = num('close')
+        if new_close is None:
+            continue
+        old_close = q.get('close') or 0
+        shares = (q.get('totalcap_yi') / old_close) if (old_close and q.get('totalcap_yi')) else None
+        for src, dst in (('close', 'close'), ('pre_close', 'prev_close'),
+                         ('open', 'open'), ('high', 'high'), ('low', 'low'),
+                         ('pct_chg', 'chg_pct')):
+            v = num(src)
+            if v is not None:
+                q[dst] = v
+        amt = num('amount')
+        if amt is not None:
+            q['amount_yi'] = round(amt / 1e5, 3)
+        if shares:
+            q['totalcap_yi'] = round(shares * new_close, 4)
+        # 换手率 = 成交股数 / 总股本 × 100；history_daily 的 vol 单位为「手」（100 股）。
+        # shares(股) = totalcap_yi × 1e8 / close  →  turnover_pct = vol × close / (totalcap_yi × 1e4)
+        vol = num('vol')
+        if vol is not None and q.get('totalcap_yi'):
+            q['turnover_pct'] = round(vol * new_close / (q['totalcap_yi'] * 1e4), 4)
+        q['hist_override'] = want
+        n += 1
+    log('history_daily 覆盖实时行情 %d 只（%s 收盘）' % (n, want))
+    return n
+
+
 EM = 'https://datacenter-web.eastmoney.com/api/data/v1/get'
 
 
@@ -1110,8 +1180,10 @@ def score(cands, tx, listing, fin, kf, min_amt=0, ovr=None, kl=None,
         bear_pen, bear_tag = 0.0, ''
         if regime and regime.get('bear') and bear_feat:
             _bf = bear_feat.get(bare) or {}
-            _j = c.get('kdj_j')
-            _jp = c.get('kdj_j_prev')
+            # J 值取自 bear_features（自算，与 stock_key10_v2_scoring 同口径）；
+            # 候选特征 c 来自 pool_screen，**不含 kdj_j_prev**，直接用会恒为 None。
+            _j = _bf.get('j')
+            _jp = _bf.get('j_prev')
             _slope = (_j - _jp) if (_j is not None and _jp is not None) else None
             _pos20 = _bf.get('pos20')
             _r1 = _bf.get('r1')
@@ -1188,7 +1260,8 @@ def score(cands, tx, listing, fin, kf, min_amt=0, ovr=None, kl=None,
             'vp': round(c.get('volume_price_score') or 0, 2),
             'mf': round(c.get('market_fit_score') or 0, 2),
             'mrs': round(c.get('momentum_relative_strength_score') or 0, 2),
-            'j': round(c.get('kdj_j') or 0, 1), 'jprev': round(c.get('kdj_j_prev') or 0, 1),
+            'j': round(c.get('kdj_j') or 0, 1),
+            'jprev': round(c.get('kdj_j_prev') or ((bear_feat.get(bare) or {}).get('j_prev') if bear_feat else 0) or 0, 1),
             'k': round(c.get('kdj_k') or 0, 1), 'dd': round(c.get('kdj_d') or 0, 1),
             'xst': c.get('kdj_cross_state'), 'xage': c.get('kdj_cross_age_days'),
             'rsi': round(c.get('rsi14') or 0, 1),
@@ -1530,6 +1603,8 @@ def main():
         log('池内位置60 补入 %d 只，打分池 %d 只' % (len(_ps_add), len(cands)))
 
     tx = fetch_quotes(cands)
+    if os.environ.get('FORCE_DATE'):
+        override_quotes_with_hist(tx, want)
     miss = [c[1] for c in cands if c[0] not in tx]
     if miss:
         log('行情缺失 %d 只: %s' % (len(miss), ','.join(miss[:8])))

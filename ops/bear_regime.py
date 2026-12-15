@@ -1,0 +1,171 @@
+# -*- coding: utf-8 -*-
+"""熊市规则所需的两份 side-car 快照（2026-12-15 新增，用户授权上线 B1∪B2 + 牛熊开关）。
+
+产出 1：`scanner/data/market_regime.json`
+    中证1000（000852.SH）收盘与 MA60，bear = close < ma60。
+产出 2：`scanner/data/bear_features.json`
+    每个代码在目标日的：pos20（近20日位置%）、r1/pr1/pr2（当日/前1/前2日 pct_chg）、
+    p_us（前一交易日 upper_shadow_atr）、j / j_prev（当日 / 前一交易日 KDJ 的 J 值）。
+
+2026-12-15 修正：J 值原计划取 `stock_key10_v2_scoring` 的 kdj_j_prev，但线上候选实际来自
+`pool_screen_latest.json` 的 tech 字段，**不含 kdj_j_prev** → J 斜率恒为 None → B1/B2 永不触发。
+改为在本脚本内按同一口径自算 J 与前一日 J。
+
+口径与 scanner/stock_key10_v2_scoring.py 保持一致：
+  position_20d_pct = (close - low20) / (high20 - low20) * 100，high20/low20 为含当日的 20 日 rolling max/min
+  upper_shadow_atr = (high - max(open, close)) / TR14，TR14 = true_range.rolling(14).mean()
+价格一律用复权价：按 pct_chg 链式还原（铁律 4.2），不用原始 O/H/L。
+
+跑法：/opt/stock-automation/scanner/venv/bin/python -B /opt/stock-automation/ops/bear_regime.py [YYYYMMDD]
+不传日期则取 history_daily 最新交易日。
+"""
+import glob
+import json
+import os
+import sys
+
+import numpy as np
+import pandas as pd
+
+HIST = '/opt/stock-automation/scanner/data/history_daily'
+OUT_REGIME = '/opt/stock-automation/scanner/data/market_regime.json'
+OUT_FEAT = '/opt/stock-automation/scanner/data/bear_features.json'
+INDEX_CSV = '/opt/stock-automation/scanner/data/index_csi1000.csv'
+TOKEN = '/opt/bt/.token'
+NEED_DAYS = 30          # 20 日窗口 + 14 日 ATR + 2 日 lag，留余量
+INDEX_NEED = 90         # MA60 所需
+
+
+def latest_date():
+    files = sorted(glob.glob(HIST + '/daily_*.csv'))
+    return os.path.basename(files[-1])[6:14]
+
+
+def build_regime(target):
+    """中证1000 收盘 vs MA60。指数日线本地缓存 + 增量补齐。"""
+    import tushare as ts
+    pro = ts.pro_api(open(TOKEN).read().strip())
+    old = pd.DataFrame()
+    if os.path.exists(INDEX_CSV):
+        old = pd.read_csv(INDEX_CSV, dtype={'trade_date': str})
+    have = set(old['trade_date'].unique()) if not old.empty else set()
+    if target not in have:
+        df = pro.index_daily(ts_code='000852.SH', start_date='20180101', end_date=target)
+        if df is None or df.empty:
+            raise RuntimeError('index_daily 返回空')
+        df = df[['trade_date', 'close']].copy()
+        df['trade_date'] = df['trade_date'].astype(str)
+        old = pd.concat([old, df], ignore_index=True)
+    ix = (old.drop_duplicates('trade_date')
+          .sort_values('trade_date')
+          .reset_index(drop=True))
+    ix.to_csv(INDEX_CSV, index=False)
+    ix['ma60'] = ix['close'].rolling(60, min_periods=60).mean()
+    row = ix[ix['trade_date'] == target]
+    if row.empty:
+        raise RuntimeError('指数缓存无 %s' % target)
+    r = row.iloc[-1]
+    regime = {
+        'trade_date': str(target),
+        'index': '000852.SH',
+        'close': round(float(r['close']), 4),
+        'ma60': None if pd.isna(r['ma60']) else round(float(r['ma60']), 4),
+        'bear': bool(pd.notna(r['ma60']) and float(r['close']) < float(r['ma60'])),
+    }
+    with open(OUT_REGIME, 'w', encoding='utf-8') as f:
+        json.dump(regime, f, ensure_ascii=False, indent=2)
+    return regime
+
+
+def build_features(target):
+    files = sorted(glob.glob(HIST + '/daily_*.csv'))
+    files = [f for f in files if os.path.basename(f)[6:14] <= target][-NEED_DAYS:]
+    frames = []
+    for f in files:
+        d = pd.read_csv(f, dtype={'ts_code': str, 'trade_date': str})
+        frames.append(d[['ts_code', 'trade_date', 'open', 'high', 'low', 'close', 'pct_chg']])
+    df = pd.concat(frames, ignore_index=True)
+    df = df.drop_duplicates(['ts_code', 'trade_date']).sort_values(['ts_code', 'trade_date'])
+
+    out = {}
+    for code, g in df.groupby('ts_code', sort=False):
+        g = g.reset_index(drop=True)
+        if len(g) < 22 or g['trade_date'].iloc[-1] != target:
+            continue
+        r = pd.to_numeric(g['pct_chg'], errors='coerce') / 100.0
+        if r.isna().any():
+            continue
+        # 链式复权：以首日为基点，按 pct_chg 还原复权价（铁律 4.2）
+        adj = (1.0 + r).cumprod()
+        base = pd.to_numeric(g['close'], errors='coerce').iloc[0]
+        k = adj / adj.iloc[0]
+        close = base * k
+        ratio = close / pd.to_numeric(g['close'], errors='coerce')
+        high = pd.to_numeric(g['high'], errors='coerce') * ratio
+        low = pd.to_numeric(g['low'], errors='coerce') * ratio
+        open_ = pd.to_numeric(g['open'], errors='coerce') * ratio
+        prior_close = close.shift(1)
+        tr = pd.concat([(high - low).abs(), (high - prior_close).abs(),
+                        (low - prior_close).abs()], axis=1).max(axis=1)
+        atr14 = tr.rolling(14, min_periods=14).mean().replace(0, np.nan)
+        us = (high - np.maximum(open_, close)) / atr14
+        # KDJ（口径对齐 scanner/stock_key10_v2_scoring.kdj_snapshot）：
+        #   RSV = (C - LLV(L,9)) / (HHV(H,9) - LLV(L,9)) * 100，窗口为 0 时取 50；
+        #   K = 2/3*K_prev + 1/3*RSV，D = 2/3*D_prev + 1/3*K，J = 3K - 2D；首值 K=D=50。
+        # 铁律 4.1：LLV 取 L、HHV 取 H；铁律 4.2：价格用上面的复权序列。
+        _wh = high.rolling(9, min_periods=9).max()
+        _wl = low.rolling(9, min_periods=9).min()
+        _den = _wh - _wl
+        _valid = _wh.notna() & _wl.notna() & close.notna()
+        _rsv = pd.Series(np.nan, index=close.index, dtype='float64')
+        _flat = _valid & _den.eq(0)
+        _norm = _valid & _den.ne(0)
+        _rsv.loc[_flat] = 50.0
+        _rsv.loc[_norm] = (close.loc[_norm] - _wl.loc[_norm]) / _den.loc[_norm] * 100.0
+        _n = len(close)
+        _k = np.full(_n, np.nan)
+        _d = np.full(_n, np.nan)
+        _j = np.full(_n, np.nan)
+        _prev_ok = None
+        for _i in range(_n):
+            if not bool(_valid.iloc[_i]) or not np.isfinite(float(_rsv.iloc[_i])):
+                _prev_ok = None
+                continue
+            if _prev_ok != _i - 1:
+                _kv = _dv = 50.0
+            else:
+                _kv = (2.0 / 3.0) * _k[_i - 1] + (1.0 / 3.0) * float(_rsv.iloc[_i])
+                _dv = (2.0 / 3.0) * _d[_i - 1] + (1.0 / 3.0) * _kv
+            _k[_i], _d[_i], _j[_i] = _kv, _dv, 3.0 * _kv - 2.0 * _dv
+            _prev_ok = _i
+        high20 = high.rolling(20, min_periods=20).max()
+        low20 = low.rolling(20, min_periods=20).min()
+        span = (high20 - low20).iloc[-1]
+        pos20 = (close.iloc[-1] - low20.iloc[-1]) / span * 100 if pd.notna(span) and span > 0 else None
+        rr = pd.to_numeric(g['pct_chg'], errors='coerce')
+        rec = {
+            'pos20': None if pos20 is None or pd.isna(pos20) else round(float(pos20), 2),
+            'r1': round(float(rr.iloc[-1]), 4),
+            'pr1': round(float(rr.iloc[-2]), 4),
+            'pr2': round(float(rr.iloc[-3]), 4),
+            'p_us': None if pd.isna(us.iloc[-2]) else round(float(us.iloc[-2]), 4),
+            'j': None if np.isnan(_j[-1]) else round(float(_j[-1]), 2),
+            'j_prev': None if np.isnan(_j[-2]) else round(float(_j[-2]), 2),
+        }
+        out[code] = rec
+    payload = {'trade_date': str(target), 'n': len(out), 'rows': out}
+    with open(OUT_FEAT, 'w', encoding='utf-8') as f:
+        json.dump(payload, f, ensure_ascii=False)
+    return payload
+
+
+def main():
+    target = sys.argv[1] if len(sys.argv) > 1 else latest_date()
+    regime = build_regime(target)
+    print('regime: %s' % json.dumps(regime, ensure_ascii=False))
+    feat = build_features(target)
+    print('features: %s  %d 只' % (feat['trade_date'], feat['n']))
+
+
+if __name__ == '__main__':
+    main()
