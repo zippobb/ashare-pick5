@@ -442,7 +442,7 @@ def render_pick(r, i, narr):
         % (' g' if i == 1 else '', i, esc(r.get('name')), esc(r.get('code')),
            esc(r.get('seg') or '-'), pick_tags(r, nd.get('tags_extra')),
            fnum(r.get('close')), pct_cls(chg), pct_txt(chg)))
-    b1 = (bar('资金流', r.get('smf', 0), 30, True) + bar('基本面', r.get('sf', 0), 10, True)
+    b1 = (bar('资金流', r.get('smf', 0), 20, True) + bar('基本面', r.get('sf', 0), 10, True)
           + bar('5日动量', r.get('sm5', 0), 12.5, True) + bar('技术', r.get('st', 0), 20, True)
           + bar('市值适配', r.get('smv', 0), 10, True)
           + bar('细分族强度', r.get('sf_boost') or 0, 15, True)
@@ -484,7 +484,7 @@ def render_pick(r, i, narr):
                   '位置60 = %s（<b>仅展示，2026-11-04 起不计分</b>，池内 IC≈0）</div>'
                   % (fnum(_mf1v, 3), fnum(_mf5v, 3), fnum(r.get('sp'), 1)))
     else:
-        crowd += ('<div class="note">主力资金：<b>本股无资金流数据</b>，资金流项按中性 12.5 分计；'
+        crowd += ('<div class="note">主力资金：<b>本股无资金流数据</b>，资金流项按中性 10 分计（20×0.5）；'
                   '位置60 = %s（仅展示，不计分）</div>' % fnum(r.get('sp'), 1))
     if _sfn:
         crowd += ('<div class="note">所属细分族：<b>%s</b>（%s／%s），5 日 %s</div>'
@@ -502,11 +502,11 @@ def render_pick(r, i, narr):
         _sort_note = ('<span class="note" style="margin-left:8px">排序分 %s = 综合 %s + 题材热度 %s</span>'
                       % (fnum(_trot, 1), fnum(_tot, 1), fnum(_rot, 1)))
     body = ('<div class="pick-bd"><div class="grid2"><div>'
-            '<h3>综合评分（五维 82.5 + 细分族 15） <b class="mono %st">%s</b>%s</h3>'
+            '<h3>综合评分（五维 72.5 + 细分族 15） <b class="mono %st">%s</b>%s</h3>'
             '<div class="bars">%s</div>%s</div>'
             '<div><h3>六维技术评分（上游口径）</h3><div class="bars">%s</div></div></div>'
             '%s%s%s</div>'
-            % (rate_cls(min(100, 100.0 * _tot / 97.5)),
+            % (rate_cls(min(100, 100.0 * _tot / 87.5)),
                fnum(_tot, 1), _sort_note, b1, crowd, b2, sec, op, fals))
     return '<div class="pick">%s%s</div>\n' % (hd, body)
 
@@ -1413,11 +1413,11 @@ def render(data_dir, narrative_path, out_path):
             '<b>排序键 = 综合评分 + 题材热度加分</b>（热题材在池内凑不够 3 只时启用，满分 30，'
             '按所选题材热度分位给分）。因此<b>综合评分高但题材偏冷的票会排到后面</b>，'
             '两者不一致时以排序分为准。<br>'
-            '评分框架（2026-12-15 动量减半）：<b>资金流 30</b> + 基本面 10 + <b>5日动量 12.5</b> + '
-            '<b>技术 20</b> + 市值适配 10 + <b>细分族强度 15</b> = 97.5（不含流动性维度）。<br>'
+            '评分框架（2026-12-15 动量减半）：<b>资金流 20</b> + 基本面 10 + <b>5日动量 12.5</b> + '
+            '<b>技术 20</b> + 市值适配 10 + <b>细分族强度 15</b> = 87.5（不含流动性维度）。<br>'
             '<b>5日动量</b> = 近 5 日涨幅在候选集内的横截面分位；2026-12-15 起满分由 25 减半至 12.5'
             '（该维只奖励「已经涨了」，池内 IC 全为负），其余四维权重不变。<br>'
-            '<b>资金流</b> = 近 5 日主力（大单+特大单）净流入 ÷ 总市值，在候选集内取分位；'
+            '<b>资金流</b> = 近 5 日主力（大单+特大单）净流入 ÷ 总市值，在候选集内取分位；2026-12-15 起满分由 30 降至 20；'
             '<b>市值适配</b> = 总市值在候选集内的分位取倒数（小市值高分）；'
             '<b>位置60</b> = 近 60 日高低区间中的相对位置，<b>已退出计分、仅作展示</b>。</div>']
     if not SHOW_POOL_TOP5:

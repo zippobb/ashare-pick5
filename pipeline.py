@@ -761,7 +761,7 @@ SF_NEUTRAL = 0.5       # 无归属时的中性分位
 # 数据：ops/fetch_mf_daily.py 每日抓 tushare moneyflow（大单+特大单净额，万元），
 #       存 scanner/data/fund_flow_daily.csv（滚动 15 个交易日）。
 FUND_FLOW_CSV = '/opt/stock-automation/scanner/data/fund_flow_daily.csv'
-MF_MAX = 30.0        # 资金流满分（2026-11-04 P2.1：25→30）
+MF_MAX = 20.0        # 资金流满分（2026-12-15 用户指令：30→20；池内腿满分 97.5→87.5）
 FUN_MAX = 10.0       # 基本面满分（2026-11-04 P2.1：30→10，用户拍板）
 MOM_MAX = 12.5       # 5日动量满分（2026-12-15 用户指令减半：25→12.5；满分 110→97.5）
 TEC_MAX = 20.0       # 技术满分（P2.1：15→20）
@@ -796,7 +796,7 @@ MF_ASOF = max((r[-1][0] for r in FUND_FLOW.values() if r), default='')
 
 
 # ── 熊市专用规则（2026-12-15 用户授权上线，证据见手册 §6.59）──
-# 数据源：ops/bear_regime.py 产出 market_regime.json（中证1000 收盘 vs MA60）
+# 数据源：ops/bear_regime.py 产出 market_regime.json（中证1000 收盘 vs MA120，2026-12-15 由 MA60 改）
 #         与 bear_features.json（pos20 / r1 / pr1 / pr2 / 前日 upper_shadow_atr）。
 # 全部 fail open：任一文件缺失或日期不符 → 不扣分，只记日志。
 REGIME_JSON = '/opt/stock-automation/scanner/data/market_regime.json'
@@ -807,7 +807,7 @@ B1_US_ATR = 0.7      # B1：前一交易日上影 >= 0.7 ATR
 
 
 def load_market_regime(want):
-    """返回 {'trade_date','close','ma60','bear'}；缺失或日期不符 → {}。"""
+    """返回 {'trade_date','close','ma120','bear'}；缺失或日期不符 → {}。"""
     try:
         with open(REGIME_JSON, encoding='utf-8') as f:
             d = json.load(f)
@@ -1351,7 +1351,7 @@ def llm_comment(cfg, rows, trade_date, dropped):
 
     prompt = (
         '你是A股短线选股助理。以下是 %s 收盘后由一个量化打分系统产出的候选池与打分明细。\n'
-        '打分框架：资金流30（近5日主力净流入÷总市值分位）+ 基本面10（ROE分档）+ 5日动量12.5（候选池内横截面分位，2026-12-15 由25减半）+ 技术20（六维重构分）+ 市值适配10（小市值高分）+ 细分族强度15（所属细分族5日强度分位），满分97.5；另扣拥挤度与利润质量分。\n'
+        '打分框架：资金流20（近5日主力净流入÷总市值分位，2026-12-15 由30降至20）+ 基本面10（ROE分档）+ 5日动量12.5（候选池内横截面分位，2026-12-15 由25减半）+ 技术20（六维重构分）+ 市值适配10（小市值高分）+ 细分族强度15（所属细分族5日强度分位），满分87.5；另扣拥挤度与利润质量分。\n'
         '注：逻辑纯度已自 2026-10-31 起仅作展示、不计分。\n'
         '用户约束：短线持仓；沪市主板+深市主板+创业板+科创板；不吃流动性折价（资金量小）；实际只买1-2只。\n'
         '请输出严格 JSON（不要 markdown 代码块），结构：\n'
@@ -1639,8 +1639,8 @@ def main():
     regime = load_market_regime(want)
     bear_feat = load_bear_features(want)
     if regime:
-        log('牛熊开关：中证1000 收 %s vs MA60 %s → %s模式（特征表 %d 只）' % (
-            regime.get('close'), regime.get('ma60'),
+        log('牛熊开关：中证1000 收 %s vs MA120 %s → %s模式（特征表 %d 只）' % (
+            regime.get('close'), regime.get('ma120'),
             '熊市' if regime.get('bear') else '牛市', len(bear_feat)))
     else:
         log('牛熊开关快照缺失或日期不符，本次不启用熊市规则（fail open）')

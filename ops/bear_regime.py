@@ -2,7 +2,7 @@
 """熊市规则所需的两份 side-car 快照（2026-12-15 新增，用户授权上线 B1∪B2 + 牛熊开关）。
 
 产出 1：`scanner/data/market_regime.json`
-    中证1000（000852.SH）收盘与 MA60，bear = close < ma60。
+    中证1000（000852.SH）收盘与 MA120，bear = close < ma120。（2026-12-15 用户指令：MA60 → MA120）
 产出 2：`scanner/data/bear_features.json`
     每个代码在目标日的：pos20（近20日位置%）、r1/pr1/pr2（当日/前1/前2日 pct_chg）、
     p_us（前一交易日 upper_shadow_atr）、j / j_prev（当日 / 前一交易日 KDJ 的 J 值）。
@@ -33,7 +33,7 @@ OUT_FEAT = '/opt/stock-automation/scanner/data/bear_features.json'
 INDEX_CSV = '/opt/stock-automation/scanner/data/index_csi1000.csv'
 TOKEN = '/opt/bt/.token'
 NEED_DAYS = 30          # 20 日窗口 + 14 日 ATR + 2 日 lag，留余量
-INDEX_NEED = 90         # MA60 所需
+INDEX_NEED = 130        # MA120 所需
 
 
 def latest_date():
@@ -42,7 +42,7 @@ def latest_date():
 
 
 def build_regime(target):
-    """中证1000 收盘 vs MA60。指数日线本地缓存 + 增量补齐。"""
+    """中证1000 收盘 vs MA120（2026-12-15 用户指令，原 MA60）。指数日线本地缓存 + 增量补齐。"""
     import tushare as ts
     pro = ts.pro_api(open(TOKEN).read().strip())
     old = pd.DataFrame()
@@ -60,7 +60,7 @@ def build_regime(target):
           .sort_values('trade_date')
           .reset_index(drop=True))
     ix.to_csv(INDEX_CSV, index=False)
-    ix['ma60'] = ix['close'].rolling(60, min_periods=60).mean()
+    ix['ma120'] = ix['close'].rolling(120, min_periods=120).mean()
     row = ix[ix['trade_date'] == target]
     if row.empty:
         raise RuntimeError('指数缓存无 %s' % target)
@@ -69,8 +69,8 @@ def build_regime(target):
         'trade_date': str(target),
         'index': '000852.SH',
         'close': round(float(r['close']), 4),
-        'ma60': None if pd.isna(r['ma60']) else round(float(r['ma60']), 4),
-        'bear': bool(pd.notna(r['ma60']) and float(r['close']) < float(r['ma60'])),
+        'ma120': None if pd.isna(r['ma120']) else round(float(r['ma120']), 4),
+        'bear': bool(pd.notna(r['ma120']) and float(r['close']) < float(r['ma120'])),
     }
     with open(OUT_REGIME, 'w', encoding='utf-8') as f:
         json.dump(regime, f, ensure_ascii=False, indent=2)
