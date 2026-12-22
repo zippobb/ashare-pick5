@@ -1,0 +1,22 @@
+[
+ {
+  "code": "002312.SZ",
+  "name": "川发龙蟒",
+  "pos60": 21.03,
+  "pos20": 66.22,
+  "rsi_jump": 18.6,
+  "rsi6": 63.2,
+  "vr": 2.83,
+  "pct_chg": 2.71,
+  "close": 6.81,
+  "ma5_up": true,
+  "red": true,
+  "streak": 2,
+  "r250": -38.8,
+  "rot_theme": "磷肥及磷化工",
+  "rot_cluster": "磷肥及磷化工",
+  "industry": "磷肥及磷化工",
+  "board": "主板",
+  "source": "market_scan"
+ }
+]
