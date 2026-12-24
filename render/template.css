@@ -137,4 +137,108 @@ ul.tight{margin:6px 0 0;padding-left:19px} ul.tight li{margin:3px 0;font-size:13
 .cmp td{padding:4px 8px;line-height:1.42}
 .cmp td b{font-weight:600}
 .cmp td:last-child{white-space:nowrap}
+/* ============ 移动端精简（2026-12-24）============
+   桌面端零改动：折叠控件与「展开全文」在 >760px 时全部 display:none，内容照常全展开。
+   仅 ≤760px 生效。不删数据，全部可点开。 */
+
+/* 桌面端：隐藏所有折叠控件，内容恒显 */
+.fold-cb,.clamp-cb{display:none}
+.fold-lb,.clamp-lb{display:none}
+.fold-bd,.clamp-bd{display:block}
+.tip{display:none}
+
+@media(max-width:760px){
+  /* 整体收紧 */
+  body{font-size:13.5px;line-height:1.6}
+  .wrap{padding:12px 10px 40px}
+  h1{font-size:19px}
+  .hero{padding:14px 14px 12px;border-radius:12px;margin-bottom:14px}
+  .hero h1{font-size:19px}
+  .hero-meta{gap:6px;margin-top:9px}
+  .hero-meta .chip{font-size:11px;padding:2px 8px}
+  h2{font-size:15.5px;margin:22px 0 9px;padding-left:8px}
+  .sub{font-size:12px}
+  .snap{grid-template-columns:repeat(2,1fr);gap:8px}
+  .sbox{padding:9px 11px}
+  .sbox .v{font-size:17px}
+  .alert{padding:11px 12px;margin:12px 0 16px}
+  .alert li{font-size:12.5px}
+
+  /* 观察区章节：默认收起 */
+  .fold-sec{margin:14px 0}
+  .fold-sec>.fold-bd{display:none}
+  .fold-sec>.fold-cb:checked~.fold-bd{display:block}
+  .fold-sec>.fold-lb{
+    display:block;cursor:pointer;
+    font-size:14px;font-weight:700;color:var(--ink);line-height:1.5;
+    padding:10px 12px;background:var(--card);
+    border:1px solid var(--line);border-left:4px solid var(--accent);
+    border-radius:9px}
+  .fold-sec>.fold-lb>.tip{
+    display:inline;margin-left:8px;white-space:nowrap;
+    font-size:12px;font-weight:400;color:var(--accent)}
+  .fold-sec>.fold-lb>.tip-c{display:none}
+  .fold-sec>.fold-cb:checked~.fold-lb>.tip-o{display:none}
+  .fold-sec>.fold-cb:checked~.fold-lb>.tip-c{display:inline-block}
+  /* 章节内原 h2 已被 fold-lb 取代，避免重复标题 */
+  .fold-sec>.fold-bd>h2:first-child{display:none}
+
+  /* 卡片内小节折叠（评分明细 / 六维技术分） */
+  .fold-in{margin:8px 0 0}
+  .fold-in>.fold-bd{display:none}
+  .fold-in>.fold-cb:checked~.fold-bd{display:block}
+  .fold-in>.fold-lb{
+    display:block;cursor:pointer;font-size:12.5px;color:var(--accent);
+    padding:7px 10px;background:#f8fafc;
+    border:1px solid var(--line);border-radius:8px}
+  .fold-in>.fold-lb>.tip{display:inline-block;margin-left:6px;color:var(--muted)}
+  .fold-in>.fold-lb>.tip-c{display:none}
+  .fold-in>.fold-cb:checked~.fold-lb>.tip-o{display:none}
+  .fold-in>.fold-cb:checked~.fold-lb>.tip-c{display:inline-block}
+  .fold-in>.fold-bd>h3:first-child{display:none}
+
+  /* 长段落限 3 行 */
+  .clamp-bd{display:-webkit-box;-webkit-box-orient:vertical;
+    -webkit-line-clamp:3;overflow:hidden}
+  .clamp-cb:checked~.clamp-bd{display:block;-webkit-line-clamp:unset}
+  .clamp-lb{display:block;margin-top:3px;font-size:12px;color:var(--accent);cursor:pointer}
+  .clamp-lb>.tip{display:inline-block}
+  .clamp-lb>.tip-c{display:none}
+  .clamp-cb:checked~.clamp-lb>.tip-o{display:none}
+  .clamp-cb:checked~.clamp-lb>.tip-c{display:inline-block}
+
+  /* 卡片收紧 */
+  .pick{margin-bottom:12px;border-radius:11px}
+  .pick-hd{padding:11px 12px;gap:7px}
+  .pname{font-size:16.5px}
+  .pick-bd{padding:11px 12px 13px}
+  .grid2{gap:10px}
+  .bar{margin:4px 0}
+  .bar .lb{width:64px;white-space:nowrap}
+  .bar .vl{width:68px;white-space:nowrap}
+  .ops{grid-template-columns:repeat(2,1fr);gap:7px}
+  .op{padding:7px 9px}
+  .op .v{font-size:14px}
+  .note{font-size:12px;padding:8px 10px}
+  .falsify{font-size:12.5px;padding:8px 10px}
+  .sec p{font-size:12.5px}
+  .legend{font-size:11.5px;padding:7px 10px;gap:8px}
+
+  /* 表格：窄屏更紧凑 */
+  .tw table{min-width:520px;font-size:11.5px}
+  .tw th,.tw td{padding:5px 6px}
+  .tw th{font-size:11px}
+
+  /* 题材层面近况 */
+  .thm{font-size:12px;padding:7px 10px}
+  .thm .k{font-size:11px}
+}
+
+/* 题材层面近况（2026-12-24 新增，全端生效） */
+.thm{margin:8px 0 2px;padding:8px 12px;background:#f8fafc;
+  border:1px solid var(--line);border-left:4px solid var(--accent);
+  border-radius:9px;font-size:12.5px;color:var(--ink2);line-height:1.9}
+.thm .k{font-size:11.5px;font-weight:700;color:var(--accent);margin-right:8px}
+.thm b{color:var(--ink);font-weight:700}
+.thm .tag{font-size:11px;padding:1px 7px}
 </style>

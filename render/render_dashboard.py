@@ -22,9 +22,23 @@ WEEK = ['周一', '周二', '周三', '周四', '周五', '周六', '周日']
 # 2026-12-13 用户指令：恢复显示池内 Top5 与全市场 Top5，并隐藏 KHunter 区块。
 # 数据（picks.json / picks_market.json）一直照常产出，仅开关展示。
 SHOW_POOL_TOP5 = True
-SHOW_MARKET_TOP5 = True
+# 2026-12-24 用户指令：隐藏「五之二、全市场 Top5（新选股）」区块（数据仍照常产出）。
+SHOW_MARKET_TOP5 = False
 # 2026-12-13 用户指令：隐藏「六、KHunter 全市场选股」区块（数据仍照常产出）。
 SHOW_KHUNTER = False
+# 2026-12-24 用户指令：隐藏「六之二、破底翻候选」区块（数据仍照常产出）。
+SHOW_LBC = False
+# 2026-12-24 用户指令：隐藏「五、今日五个标的」下的评分框架说明块（口径/排序键/权重说明）。
+SHOW_RANK_FRAME = False
+# 2026-12-24 用户指令：隐藏池内 Top5 卡片内的综合评分细节（六条粗条 + 六维技术评分折叠块）。
+SHOW_PICK_SCORE_DETAIL = False
+# 2026-12-24 用户指令：隐藏池内 Top5 卡片内的「核心买入逻辑」「主要风险」。
+SHOW_PICK_LOGIC = False
+# 2026-12-24 用户指令：新增「题材层面近况」一行（全部取自已有字段，不新增判据）。
+SHOW_PICK_THEME_LINE = True
+
+# 主线判定上下文，由 render() 填充：{'n_themes':int,'confirmed':set,'emerging':set}
+_ML_CTX = {'n_themes': 0, 'confirmed': set(), 'emerging': set()}
 # 破底翻候选区块最多列多少只（暴跌次日会成百上千只同时命中，全列会拖垮手机端）。
 LBC_SHOW_MAX = 40
 
@@ -41,6 +55,62 @@ POOL_CSV = '/opt/stock-automation/scanner/config/observation_pool.csv'   # 观�
 # 云端渲染机没有 /opt/stock-automation（那是 ECS 本地路径）→ 股性/妖曾全变「—」。
 # 由 ECS 每日把精简副本发布到仓库 data/，这里按脚本相对路径兜底（2026-11-24）。
 DATA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), os.pardir, 'data')
+
+
+# 2026-12-24 用户指令：浅黄底色辅助阅读（.note 口径/规则/评分明细说明）与
+# 浅橙底色快照说明块**全端隐藏**（含桌面）。仅隐藏，数据源 JSON 不变。
+HIDE_AUX_NOTES = True
+
+import re as _re
+# note 块经核验内部无嵌套 div/span，可安全非贪婪匹配
+_AUX_NOTE_RE = _re.compile(r'<(div|span) class="note"[^>]*>.*?</\1>', _re.S)
+_AUX_WARNBG_RE = _re.compile(
+    r'<div class="sub" style="[^"]*var\(--warnbg\)[^"]*">.*?</div>', _re.S)
+
+
+def strip_aux_notes(s):
+    """剥离浅黄/浅橙底色辅助阅读块。HIDE_AUX_NOTES=False 时原样返回。"""
+    if not HIDE_AUX_NOTES or not s:
+        return s or ''
+    s = _AUX_NOTE_RE.sub('', s)
+    s = _AUX_WARNBG_RE.sub('', s)
+    return s
+
+
+_FOLD_N = [0]
+
+
+def _fid(prefix):
+    _FOLD_N[0] += 1
+    return '%s%d' % (prefix, _FOLD_N[0])
+
+
+def fold(label, inner, cls=''):
+    """折叠块。桌面端：标签隐藏、内容常开。手机端：默认收起，点标签展开。
+
+    inner 为空时整块不输出（避免手机上出现空标签）。
+    """
+    inner = strip_aux_notes(inner)
+    if not (inner or '').strip():
+        return ''
+    fid = _fid('f')
+    return ('<div class="fold %s"><input type="checkbox" id="%s" class="fold-cb">'
+            '<label for="%s" class="fold-lb"><span class="fold-t">%s</span>'
+            '<span class="tip tip-o">展开 &#9662;</span>'
+            '<span class="tip tip-c">收起 &#9652;</span></label>'
+            '<div class="fold-bd">%s</div></div>'
+            % (cls, fid, fid, label, inner))
+
+
+def clamp(inner, cls=''):
+    """段落限高。桌面端：全文。手机端：3 行 + 「展开全文」。"""
+    fid = _fid('c')
+    return ('<div class="clamp %s"><input type="checkbox" id="%s" class="clamp-cb">'
+            '<div class="clamp-bd">%s</div>'
+            '<label for="%s" class="clamp-lb">'
+            '<span class="tip tip-o">展开全文 &#9662;</span>'
+            '<span class="tip tip-c">收起 &#9652;</span></label></div>'
+            % (cls, fid, inner, fid))
 
 
 def load(p, default=None):
@@ -431,6 +501,47 @@ def pick_ops(r):
     }
 
 
+def theme_line(r):
+    """题材层面近况一行（2026-12-24 用户指令新增）。
+
+    全部取自已有字段，**不新增任何判据**：
+      题材名 rot_theme｜状态 rot_state｜今日 rot_ret1｜5日 rot_ret5｜
+      热度排名 rot_rank ÷ 全市场题材数｜热度分位 rot_heat_pct｜
+      主线判定 = rot_cluster 是否落在 rotation.mainline 的 confirmed / emerging 名单。
+    """
+    th = r.get('rot_theme') or r.get('sub_family')
+    if not th:
+        return ''
+    st = r.get('rot_state') or '-'
+    ctx = _ML_CTX
+    n_th = ctx.get('n_themes') or 0
+    rk = r.get('rot_rank')
+    hp = r.get('rot_heat_pct')
+    cl = r.get('rot_cluster')
+    if cl and cl in (ctx.get('confirmed') or ()):
+        ml, ml_cls = '真主线', 'b'
+    elif cl and cl in (ctx.get('emerging') or ()):
+        ml, ml_cls = '主线萌芽', 'b'
+    else:
+        ml, ml_cls = '非主线', 'gy'
+    parts = ['<b>%s</b>' % esc(th)]
+    parts.append('<span class="tag %s" title="%s">%s</span>'
+                 % (STATE_CLS.get(st, 'gy'), esc(STATE_TIP.get(st, '题材轮动状态')), esc(st)))
+    parts.append('<span class="mono" title="该题材今日等权涨跌幅">今日 <span class="%s">%s</span></span>'
+                 % (pct_cls(r.get('rot_ret1')), pct_txt(r.get('rot_ret1'))))
+    parts.append('<span class="mono" title="该题材近 5 日等权涨跌幅">5日 <span class="%s">%s</span></span>'
+                 % (pct_cls(r.get('rot_ret5')), pct_txt(r.get('rot_ret5'))))
+    if rk:
+        parts.append('<span class="mono" title="题材热度排名 ÷ 全市场题材总数；'
+                     '热度分位 = 该题材热度在全部题材中的百分位，越大越热">'
+                     '热度 %s%s</span>'
+                     % (('%d' % rk) if not n_th else ('%d/%d' % (rk, n_th)),
+                        ('（分位 %.0f%%）' % (float(hp) * 100)) if hp is not None else ''))
+    parts.append('<span class="tag %s" title="主线判定：由相对收益、上涨持续性、MA20 广度、'
+                 '近 20 日新高扩散和龙头强度共同判定，仅作观察，不改权重">%s</span>' % (ml_cls, ml))
+    return ('<div class="thm"><span class="k">题材近况</span>%s</div>' % ' · '.join(parts))
+
+
 def render_pick(r, i, narr):
     nd = (narr.get('picks') or {}).get(r['code']) or {}
     chg = r.get('chg')
@@ -451,10 +562,10 @@ def render_pick(r, i, narr):
           + bar('趋势结构', r.get('tsc') or 0, 8) + bar('量价', r.get('vp', 0), 6)
           + bar('市场契合', r.get('mf', 0), 5) + bar('相对强度', r.get('mrs', 0), 5))
     sec = (
-        '<div class="sec"><div class="hd">核心买入逻辑</div><p>%s</p></div>'
-        '<div class="sec"><div class="hd">主要风险</div><p>%s</p></div>'
-        % (nd.get('logic') or esc(r.get('fact') or '（待补充）'),
-           nd.get('risk') or '（待补充）'))
+        '<div class="sec"><div class="hd">核心买入逻辑</div>%s</div>'
+        '<div class="sec"><div class="hd">主要风险</div>%s</div>'
+        % (clamp('<p>%s</p>' % (nd.get('logic') or esc(r.get('fact') or '（待补充）'))),
+           clamp('<p>%s</p>' % (nd.get('risk') or '（待补充）'))))
     op = ('<div class="ops">'
           '<div class="op"><div class="k">MA20</div><div class="v mono">%s</div></div>'
           '<div class="op"><div class="k">ATR14</div><div class="v mono">%s</div></div>'
@@ -501,13 +612,22 @@ def render_pick(r, i, narr):
     if _trot is not None and _rot:
         _sort_note = ('<span class="note" style="margin-left:8px">排序分 %s = 综合 %s + 题材热度 %s</span>'
                       % (fnum(_trot, 1), fnum(_tot, 1), fnum(_rot, 1)))
-    body = ('<div class="pick-bd"><div class="grid2"><div>'
-            '<h3>综合评分（五维 72.5 + 细分族 15） <b class="mono %st">%s</b>%s</h3>'
-            '<div class="bars">%s</div>%s</div>'
-            '<div><h3>六维技术评分（上游口径）</h3><div class="bars">%s</div></div></div>'
-            '%s%s%s</div>'
-            % (rate_cls(min(100, 100.0 * _tot / 87.5)),
-               fnum(_tot, 1), _sort_note, b1, crowd, b2, sec, op, fals))
+    _b2 = '<h3>六维技术评分（上游口径）</h3><div class="bars">%s</div>' % b2
+    _score_h3 = ('<h3>综合评分（五维 72.5 + 细分族 15） <b class="mono %st">%s</b>%s</h3>'
+                 % (rate_cls(min(100, 100.0 * _tot / 87.5)), fnum(_tot, 1), _sort_note))
+    _detail = ''
+    if SHOW_PICK_SCORE_DETAIL:
+        _detail = ('<div class="grid2"><div>%s<div class="bars">%s</div>%s</div>'
+                   '<div>%s</div></div>'
+                   % (_score_h3, b1,
+                      fold('评分明细与口径说明', crowd, 'fold-in'),
+                      fold('六维技术评分（上游口径）', _b2, 'fold-in')))
+    else:
+        _detail = _score_h3
+    _thm = theme_line(r) if SHOW_PICK_THEME_LINE else ''
+    _sec = sec if SHOW_PICK_LOGIC else ''
+    body = ('<div class="pick-bd">%s%s%s%s%s</div>'
+            % (_detail, _thm, _sec, op, fals))
     return '<div class="pick">%s%s</div>\n' % (hd, body)
 
 
@@ -1391,6 +1511,11 @@ def render(data_dir, narrative_path, out_path):
 
     global _SF_MAP_ROT
     _SF_MAP_ROT = (market.get('rotation') or {}).get('subfamily_map')
+    _rot0 = market.get('rotation') or {}
+    _ml0 = _rot0.get('mainline') or {}
+    _ML_CTX['n_themes'] = int(_rot0.get('n_themes') or 0)
+    _ML_CTX['confirmed'] = set(_ml0.get('confirmed_clusters') or [])
+    _ML_CTX['emerging'] = set(_ml0.get('emerging_clusters') or [])
     uscan = ((market.get('rotation') or {}).get('universe_scan')
              or load(UNIVERSE_SCAN_JSON))
     ice = (market.get('rotation') or {}).get('icepoint_scan') or load(ICEPOINT_SCAN_JSON)
@@ -1404,10 +1529,13 @@ def render(data_dir, narrative_path, out_path):
     body = [render_head(td, market, gen), render_alert(narr), render_snap(market.get('env') or {}),
             render_rotation(market.get('rotation') or {}, ice or {}),
             render_events(ev or {}),
-            render_universe_scan(uscan or {}),
-            render_icepoint(ice or {}),
+            fold('三、全市场热题材强势股（仅供观察，不进 Top5）',
+                 render_universe_scan(uscan or {}), 'fold-sec'),
+            fold('三之二、潜在启动题材（全档对照，仅供观察）',
+                 render_icepoint(ice or {}), 'fold-sec'),
             render_pool_hits(market, load_pool()),
-            '<h2>五、今日五个标的（按确定性排名）</h2>',
+            '<h2>五、今日五个标的（按确定性排名）</h2>']
+    _rank_frame = (
             '<div class="sub" style="margin-bottom:12px">排名即优先级。'
             '<b>只买 1 只 → 取第 1 名；买 2 只 → 取第 1 + 2 名。</b><br>'
             '<b>排序键 = 综合评分 + 题材热度加分</b>（热题材在池内凑不够 3 只时启用，满分 30，'
@@ -1419,12 +1547,15 @@ def render(data_dir, narrative_path, out_path):
             '（该维只奖励「已经涨了」，池内 IC 全为负），其余四维权重不变。<br>'
             '<b>资金流</b> = 近 5 日主力（大单+特大单）净流入 ÷ 总市值，在候选集内取分位；2026-12-15 起满分由 30 降至 20；'
             '<b>市值适配</b> = 总市值在候选集内的分位取倒数（小市值高分）；'
-            '<b>位置60</b> = 近 60 日高低区间中的相对位置，<b>已退出计分、仅作展示</b>。</div>']
+            '<b>位置60</b> = 近 60 日高低区间中的相对位置，<b>已退出计分、仅作展示</b>。</div>')
+    if SHOW_RANK_FRAME:
+        body.append(_rank_frame)
     if not SHOW_POOL_TOP5:
-        # 列表末尾两项即「五、今日五个标的」标题与评分框架说明
-        assert body[-2].startswith('<h2>五、今日五个标的') and body[-1].startswith('<div class="sub"'), \
-            'body 结构变化，需同步更新隐藏逻辑'
-        del body[-2:]
+        # 删除「五、今日五个标的」标题（及可能存在的评分框架说明）
+        _i = next((i for i, x in enumerate(body)
+                   if x.startswith('<h2>五、今日五个标的')), None)
+        assert _i is not None, 'body 结构变化，需同步更新隐藏逻辑'
+        del body[_i:]
     if SHOW_POOL_TOP5:
         body.append(
             '<div class="legend"><b>色条图例（按得分率着色，与涨跌的红/绿配色无关）：</b>'
@@ -1439,8 +1570,11 @@ def render(data_dir, narrative_path, out_path):
             body.append('<div class="note"><b>操作提示：</b>%s</div>' % narr['summary'])
     if SHOW_MARKET_TOP5:
         body.append(render_market_picks(picks_market))
-    body.append(render_oversold_v2(market.get('oversold_v2')))
-    body.append(render_lbc(market.get('lbc')))
+    body.append(fold('六、新版超跌反弹 v2（全市场，展示策略）',
+                     render_oversold_v2(market.get('oversold_v2')), 'fold-sec'))
+    if SHOW_LBC:
+        body.append(fold('六之二、破底翻候选（独立判据）',
+                         render_lbc(market.get('lbc')), 'fold-sec'))
     if SHOW_KHUNTER:
         body.append(render_khunter(market.get('khunter')))
     body.append(render_foot(narr))
@@ -1449,7 +1583,7 @@ def render(data_dir, narrative_path, out_path):
            '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
            '<title>A股短线选股看板 · %s</title>\n<style>\n%s\n</style>\n</head>\n<body>\n'
            '<div class="wrap">\n%s\n</div>\n</body>\n</html>\n'
-           % (datetime_fmt(td), css, '\n'.join(body)))
+           % (datetime_fmt(td), css, '\n'.join(strip_aux_notes(b) for b in body)))
     os.makedirs(os.path.dirname(os.path.abspath(out_path)) or '.', exist_ok=True)
     open(out_path, 'w', encoding='utf-8').write(doc)
     print('已生成 %s (%d 字节)' % (out_path, len(doc.encode('utf-8'))))
