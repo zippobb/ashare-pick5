@@ -1166,20 +1166,40 @@ def _ts_code(c):
     return c + '.SZ'
 
 
-def load_pool():
-    """观察池 -> {ts_code: name}。读不到返回空 dict（页面降级为无池区块）。"""
-    if not os.path.exists(POOL_CSV):
-        return {}
+def _parse_pool_text(txt):
+    import io
     out = {}
-    try:
-        with open(POOL_CSV, encoding='utf-8-sig') as f:
-            for r in csv.DictReader(f):
-                c = _ts_code(r.get('ts_code'))
-                if c:
-                    out[c] = (r.get('name') or '').strip()
-    except Exception:
-        return {}
+    for r in csv.DictReader(io.StringIO(txt)):
+        c = _ts_code(r.get('ts_code'))
+        if c:
+            out[c] = (r.get('name') or '').strip()
     return out
+
+
+def load_pool():
+    """观察池 -> {ts_code: name}。四级取数：ECS 原文件 → 仓库 data/ → 脚本同目录 → GitHub raw。"""
+    global _REMOTE_DEAD
+    for p in (POOL_CSV,
+              os.path.join(DATA_DIR, 'observation_pool.csv'),
+              os.path.join(os.path.dirname(os.path.abspath(__file__)), 'observation_pool.csv')):
+        if p and os.path.exists(p):
+            try:
+                with open(p, encoding='utf-8-sig') as f:
+                    out = _parse_pool_text(f.read())
+                if out:
+                    return out
+            except Exception:
+                pass
+    if _REMOTE_DEAD:
+        return {}
+    url = 'https://raw.githubusercontent.com/zippobb/ashare-pick5/main/data/observation_pool.csv'
+    try:
+        import urllib.request
+        with urllib.request.urlopen(url, timeout=8) as r:
+            return _parse_pool_text(r.read().decode('utf-8-sig'))
+    except Exception:
+        _REMOTE_DEAD = True
+        return {}
 
 
 def render_pool_hits(market, pool):

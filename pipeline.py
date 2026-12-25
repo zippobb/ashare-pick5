@@ -1471,7 +1471,21 @@ def sync_dash_chardata(repo):
             if j < 0 or old[j:] != txt[i:]:
                 with open(p, 'w', encoding='utf-8', newline='\n') as f:
                     f.write(txt)
-        log('看板股性副本已同步 data/（股性 %d 只 / 妖 %d 只）' % (len(rows), len(yao)))
+        # 2026-12-26: 同步观察池副本到仓库 data/observation_pool.csv（供 GitHub 存档与云端渲染兜底）
+        pool_ok = 0
+        try:
+            pool_src = os.path.join(cfg_dir, 'observation_pool.csv')
+            pool_dst = os.path.join(out_dir, 'observation_pool.csv')
+            if os.path.exists(pool_src):
+                raw = open(pool_src, 'rb').read()
+                old_raw = open(pool_dst, 'rb').read() if os.path.exists(pool_dst) else b''
+                if raw != old_raw:
+                    with open(pool_dst, 'wb') as f:
+                        f.write(raw)
+                pool_ok = 1
+        except Exception as e:
+            log('观察池副本同步失败（不影响出数）：%r' % e)
+        log('看板股性副本已同步 data/（股性 %d 只 / 妖 %d 只 / 观察池 %s）' % (len(rows), len(yao), '已同步' if pool_ok else '跳过'))
     except Exception as e:
         log('看板股性副本同步失败（不影响出数）：%r' % e)
 
