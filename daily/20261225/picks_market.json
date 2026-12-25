@@ -1,0 +1,22 @@
+[
+ {
+  "code": "300237.SZ",
+  "name": "美晨科技",
+  "pos60": 43.93,
+  "pos20": 26.09,
+  "rsi_jump": 15.4,
+  "rsi6": 55.3,
+  "vr": 1.85,
+  "pct_chg": 4.72,
+  "close": 2.66,
+  "ma5_up": true,
+  "red": true,
+  "streak": 1,
+  "r250": -2.2,
+  "rot_theme": "其他汽车零部件",
+  "rot_cluster": "其他汽车零部件",
+  "industry": "其他汽车零部件",
+  "board": "创业/科创",
+  "source": "market_scan"
+ }
+]
