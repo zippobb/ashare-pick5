@@ -767,6 +767,10 @@ MOM_MAX = 12.5       # 5日动量满分（2026-12-15 用户指令减半：25→1
 TEC_MAX = 20.0       # 技术满分（P2.1：15→20）
 SF_MAX = 15.0        # 细分族满分（P2.1：10→15）
 MV_MAX = 10.0        # 市值适配满分（小市值优先，2026-11-04 P2）
+BASE_MAX = MF_MAX + FUN_MAX + MOM_MAX + TEC_MAX + SF_MAX + MV_MAX  # 基础总满分 87.5
+BEAR_PEN_RATIO = 30.0 / 87.5   # 熊市扣分相对基础总满分比例（2026-12-27 比例化防漂移）
+ROT_RS_RATIO = 30.0 / 87.5     # 题材内相对强势满分相对基础总满分比例
+ROT_SOFT_RATIO = 30.0 / 87.5   # 软加分满分相对基础总满分比例
 
 
 def load_fund_flow():
@@ -801,7 +805,7 @@ MF_ASOF = max((r[-1][0] for r in FUND_FLOW.values() if r), default='')
 # 全部 fail open：任一文件缺失或日期不符 → 不扣分，只记日志。
 REGIME_JSON = '/opt/stock-automation/scanner/data/market_regime.json'
 BEAR_FEAT_JSON = '/opt/stock-automation/scanner/data/bear_features.json'
-BEAR_PEN = 30.0      # 命中 B1 或 B2 扣 30 分（不叠加）
+BEAR_PEN = round(BASE_MAX * BEAR_PEN_RATIO, 1)      # 命中 B1 或 B2 扣分（不叠加，按 BASE_MAX 比例缩放）
 B2_POS20 = 85.0      # B2：近20日位置 >= 85%
 B1_US_ATR = 0.7      # B1：前一交易日上影 >= 0.7 ATR
 
@@ -850,7 +854,7 @@ def mf_ratios(bare, mv_yi):
 
 
 # 题材内相对强势满分 30（个股 3 日涨幅 − 题材 3 日涨幅，候选集内百分位）
-ROT_RS_MAX = 30.0
+ROT_RS_MAX = round(BASE_MAX * ROT_RS_RATIO, 1)
 # 三级级联：(排序字段名, TopK) —— 字段见 theme_rotation.py 的 rank / rank_acc / rank_r10
 ROT_STEPS = (('rank', 5), ('rank_acc', 10), ('rank_r10', 10))
 ROT_MIN_CAND = 3
@@ -864,7 +868,7 @@ ROT_MIN_CAND = 3
 # 硬过滤未命中时的软加分满分（题材热度横截面分位 × 本值）。
 # 341 天回测（观察池口径，w=30，热度=z(昨日涨幅)+z(加速度)+z(上涨家数占比)）：
 #   纯 D +0.47%/期(t=1.11) → 软加分 +0.84%/期(t=2.33)。弱于硬过滤(+1.08%)但覆盖率 100%。
-ROT_SOFT_W = 30.0
+ROT_SOFT_W = round(BASE_MAX * ROT_SOFT_RATIO, 1)
 # 普跌日关闭：当日全市场等权跌幅达到此值时不启用题材轮动（退回纯 D）。
 # 341 天回测：大跌日（≤−1%）软加分 −0.56%/期、硬过滤 −0.28%/期，均无预测力。
 ROT_OFF_MKT = -1.0

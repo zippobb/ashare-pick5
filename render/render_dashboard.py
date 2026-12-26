@@ -542,6 +542,28 @@ def theme_line(r):
     return ('<div class="thm"><span class="k">题材近况</span>%s</div>' % ' · '.join(parts))
 
 
+def weak_top1_banner(r):
+    """2026-12-27: Top1 弱势比惨红字警示（仅展示提醒，不改打分）。"""
+    mf5 = r.get('mf5v')
+    m5 = r.get('mom5') if r.get('mom5') is not None else r.get('r5')
+    dma = r.get('dma')
+    if mf5 is None or m5 is None or dma is None:
+        return ''
+    try:
+        mf5_f, m5_f, dma_f = float(mf5), float(m5), float(dma)
+    except (TypeError, ValueError):
+        return ''
+    if mf5_f < 0 and m5_f < 0 and dma_f < 0:
+        return (
+            '<div style="background:#fef2f2;border-left:4px solid #dc2626;color:#991b1b;'
+            'padding:8px 12px;margin:0 0 10px;border-radius:6px;font-size:13px;line-height:1.5">'
+            '<b>⚠ 弱势比惨警示：</b>今日 TOP1 近5日下跌（%s%%）、主力5日净流出（%s%%市值）且收盘跌破 MA20（dma=%s），'
+            '属普跌矮子拔将军，次日谨慎介入（仅警示，不改打分）。</div>'
+            % (fnum(m5_f, 2), fnum(mf5_f, 3), fnum(dma_f, 2))
+        )
+    return ''
+
+
 def render_pick(r, i, narr):
     nd = (narr.get('picks') or {}).get(r['code']) or {}
     chg = r.get('chg')
@@ -626,8 +648,9 @@ def render_pick(r, i, narr):
         _detail = _score_h3
     _thm = theme_line(r) if SHOW_PICK_THEME_LINE else ''
     _sec = sec if SHOW_PICK_LOGIC else ''
-    body = ('<div class="pick-bd">%s%s%s%s%s</div>'
-            % (_detail, _thm, _sec, op, fals))
+    _weak = weak_top1_banner(r) if i == 1 else ''
+    body = ('<div class="pick-bd">%s%s%s%s%s%s</div>'
+            % (_weak, _detail, _thm, _sec, op, fals))
     return '<div class="pick">%s%s</div>\n' % (hd, body)
 
 
