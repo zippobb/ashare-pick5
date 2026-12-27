@@ -211,6 +211,28 @@ def expand_from_pool_screen(cands):
     rows = d.get('rows') or []
     if not rows:
         return [], {}
+    # 2026-12-27 Bull-Desc40：与 ops/pool_screen.py 同步读取同一份 MA120 牛熊开关；
+    # 熊市维持 pos60 升序前 40 且 <=80，牛市切为 pos60 降序前 40（跳过 >80 过滤）。
+    # 缺失/日期不符/字段为空一律 fail-open 回退熊市口径。
+    ps_date = d.get('trade_date')
+    reg = load_market_regime(ps_date) if ps_date else {}
+    if 'bear' in reg and reg['bear'] is not None:
+        is_bear = bool(reg['bear'])
+    else:
+        is_bear = True
+        log('⚠ pool_screen 开关 fail-open：market_regime(%s) 缺失或日期不符，回退熊市口径(pos60升序<=%.0f)' % (ps_date, POOL_SCREEN_MAX_POS))
+    if d.get('regime_bear') is not None and bool(d.get('regime_bear')) != is_bear:
+        log('⚠ pool_screen 快照方向(bear=%s)与 market_regime(bear=%s)不一致，按当前 regime 重排' % (d.get('regime_bear'), is_bear))
+        rows = sorted(
+            rows,
+            key=(lambda r: (r.get('pos60') is None, (r.get('pos60') or 0)))
+            if is_bear
+            else (lambda r: (r.get('pos60') is None, -(r.get('pos60') or 0))),
+        )
+    log('pool_screen 口径：%s（trade_date=%s，top=%d，pos60上限=%s）' % (
+        '熊市·升序<=80' if is_bear else '牛市·降序无上限',
+        ps_date, POOL_SCREEN_TOP,
+        '%.1f' % POOL_SCREEN_MAX_POS if is_bear else '无'))
     have = set(x[0] for x in cands)
     add, kl = [], {}
     for r in rows[:POOL_SCREEN_TOP]:
@@ -221,7 +243,7 @@ def expand_from_pool_screen(cands):
         if bare in have:
             continue
         p = r.get('pos60')
-        if p is None or p > POOL_SCREEN_MAX_POS:
+        if p is None or (is_bear and p > POOL_SCREEN_MAX_POS):
             continue
         # 2026-10-17：把本地日线算出的技术指标塞进候选 dict，
         # 否则 dma/atr14_pct/kdj_j/rsi14 全为 0，拥挤度扣分与「高位飞刀」标记失真。
@@ -616,8 +638,8 @@ ELASTICITY = {}
 ELAST_MIN = 18.0
 # ── 规则8-B（2026-10-16）：池内「位置60」初筛，把打分池从 30 只候选扩到观察池 ──
 POOL_SCREEN_JSON = '/opt/stock-automation/scanner/config/pool_screen_latest.json'
-POOL_SCREEN_TOP = 40          # 取池内 pos60 前多少只并入打分池（反转后=低位靠前）
-POOL_SCREEN_MAX_POS = 80.0    # 反向：pos60 高于此值（追高）不并入
+POOL_SCREEN_TOP = 40          # Bull-Desc40：取池内 pos60 前 40（熊市升序低位 / 牛市降序高位）
+POOL_SCREEN_MAX_POS = 80.0    # Bull-Desc40：仅熊市生效，pos60 高于此值不并入；牛市跳过此上限
 
 # 2026-10-25 方案 E：True = 打分池只用 pool_screen（停用 official / external）；
 # False = 原来的 official + external + pool_screen 混合候选。改回 False 即回滚。
