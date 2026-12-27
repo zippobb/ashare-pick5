@@ -14,6 +14,7 @@ import json
 import html
 import csv
 import argparse
+import math
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 WEEK = ['周一', '周二', '周三', '周四', '周五', '周六', '周日']
@@ -36,6 +37,12 @@ SHOW_PICK_SCORE_DETAIL = False
 SHOW_PICK_LOGIC = False
 # 2026-12-24 用户指令：新增「题材层面近况」一行（全部取自已有字段，不新增判据）。
 SHOW_PICK_THEME_LINE = True
+# 2026-12-27 用户指令：方向 1（Phase 1A 双池回测）T+1 开盘执行标记（仅 Top1 展示，不改打分）。
+SHOW_TOP1_EXEC_TAGS = True
+# 2026-12-27 用户指令：隐藏卡片底部证伪条件红框（含旧止损兜底，遵循铁律 B5）。
+SHOW_PICK_FALSIFY = False
+# 2026-12-27 用户指令：移除过时免责页脚。
+SHOW_FOOT = False
 
 # 主线判定上下文，由 render() 填充：{'n_themes':int,'confirmed':set,'emerging':set}
 _ML_CTX = {'n_themes': 0, 'confirmed': set(), 'emerging': set()}
@@ -354,14 +361,13 @@ def render_head(td, market, gen_at):
     nxt = market.get('next_trade_date')
     d = datetime_fmt(td)
     chips = [
-        ('交易日', '%s（%s）' % (d, weekday(td))),
-        ('trade_date', td),
+        ('数据日', td),
         ('生成时间', '%s CST' % (gen_at or '-')),
         ('上一交易日', prev or '-'),
         ('下一交易日', nxt or '-'),
     ]
     chip_html = ''.join(
-        '<span class="chip%s">%s <b>%s</b></span>' % (' ok' if k == 'trade_date' else '', esc(k), esc(v))
+        '<span class="chip%s">%s <b>%s</b></span>' % (' ok' if k == '数据日' else '', esc(k), esc(v))
         for k, v in chips)
     return (
         '<div class="hero">\n'
@@ -392,7 +398,7 @@ def render_alert(narr):
             % (esc(narr.get('alert_title', '提示')), lis))
 
 
-def render_snap(env):
+def render_snap(env, regime=None):
     boxes = []
     for ix in env.get('major_indices') or []:
         r1 = ix.get('return_1d_pct')
@@ -424,10 +430,35 @@ def render_snap(env):
         '<div class="sbox"><div class="k">两市成交额</div>'
         '<div class="v mono">%s 亿</div><div class="d">市场量能</div></div>'
         % fnum(env.get('market_amount_yi'), 0))
+    if isinstance(regime, dict) and regime.get('bear') is not None:
+        try:
+            cls_v = float(regime.get('close') or 0)
+            ma_v = float(regime.get('ma120') if regime.get('ma120') is not None else (regime.get('ma60') or 0))
+        except (TypeError, ValueError):
+            cls_v, ma_v = 0.0, 0.0
+        ma_lbl = 'MA120' if regime.get('ma120') is not None else 'MA60'
+        dist = ((cls_v / ma_v - 1.0) * 100.0) if (cls_v and ma_v) else None
+        if regime.get('bear'):
+            boxes.append(
+                '<div class="sbox"><div class="k">%s 牛熊模式</div>'
+                '<div class="v down">熊市模式</div>'
+                '<div class="d mono">中证1000 %s &lt; %s %s（%s）· 低位初筛</div></div>'
+                % (ma_lbl, fnum(cls_v, 0), ma_lbl, fnum(ma_v, 0), pct_txt(dist) if dist is not None else '—'))
+        else:
+            boxes.append(
+                '<div class="sbox"><div class="k">%s 牛熊模式</div>'
+                '<div class="v up">牛市模式</div>'
+                '<div class="d mono">中证1000 %s ≥ %s %s（%s）· 追强初筛+rs3重排</div></div>'
+                % (ma_lbl, fnum(cls_v, 0), ma_lbl, fnum(ma_v, 0), pct_txt(dist) if dist is not None else '—'))
+    else:
+        boxes.append(
+            '<div class="sbox"><div class="k">MA120 牛熊模式</div>'
+            '<div class="v flat">牛熊开关未就绪</div>'
+            '<div class="d">默认回退熊市低位初筛</div></div>')
     boxes.append(
         '<div class="sbox"><div class="k">市场阶段 / 姿态</div>'
         '<div class="v" style="color:var(--warn)">%s / %s</div>'
-        '<div class="d">仓位上限 100%%，单票可至 50%%+</div></div>'
+        '<div class="d">仅作环境参考（不作仓位建议）</div></div>'
         % (esc(env.get('phase') or '-'), esc(env.get('posture') or '-')))
     return '<h2>一、市场快照</h2>\n<div class="snap">%s</div>' % ''.join(boxes)
 
@@ -439,47 +470,34 @@ def pick_tags(r, extra):
                                                else '行业：%s' % esc(r.get('sector') or '-')))]
     if r.get('theme_review'):
         t.append('<span class="tag w">题材待修正：%s</span>' % esc(r.get('theme_reason') or ''))
-    biz = r.get('biz') or ''
-    if '待核验' in biz or not biz:
-        t.append('<span class="tag gy">题材待核验</span>')
-    else:
-        t.append('<span class="tag b">%s</span>' % esc(str(biz)[:8]))
     kr = r.get('kf_ratio')
     ky = r.get('kf_yoy')
-    if kr is not None and r.get('np') and r['np'] > 0:
+    _kf_warned = False
+    if kr is not None and r.get('np') and r['np'] > 0 and kr < 0.6:
         tip = ('扣非同比 %s%% · 扣非ROE %s%%'
                % (fnum(ky, 1) if ky is not None else 'NA', fnum(r.get('roe_kf'), 2)))
-        if kr >= 0.6:
-            t.append('<span class="tag b" title="%s">扣非占比 %.0f%%</span>' % (esc(tip), kr * 100))
-        else:
-            t.append('<span class="tag w" title="%s">一次性收益抬高利润 −%d（%s）</span>'
-                     % (esc(tip), r.get('kf_pen') or 0,
-                        '主业改善' if (ky is not None and ky > 0) else '主业下滑'))
+        t.append('<span class="tag w" title="%s">一次性收益抬高利润 −%d（%s）</span>'
+                 % (esc(tip), r.get('kf_pen') or 0,
+                    '主业改善' if (ky is not None and ky > 0) else '主业下滑'))
+        _kf_warned = True
+    elif r.get('kf_pen') and not r.get('risk_flag'):
+        t.append('<span class="tag w">利润质量 −%d</span>' % (r.get('kf_pen') or 0))
+        _kf_warned = True
     if r.get('risk_flag'):
         t.append('<span class="tag w" title="%s">观察池标记：%s（不影响评分）</span>'
                  % (esc(r.get('risk_reason') or ''), esc(r['risk_flag'])))
     if r.get('high_knife'):
-        t.append('<span class="tag w" title="股价高出20日均线≥2个ATR（ATR=日均真实波幅，'
-                 '衡量这只票一天的正常波动）。均线是成本中枢，离得越远，回落修复的空间越大。">'
+        t.append('<span class="tag w" title="股价高出 MA20 ≥ 2×ATR（纯事实描述，不降级不建议回避）">'
                  '高位飞刀</span>')
     if r.get('crowd_pen'):
-        t.append('<span class="tag w" title="年涨幅 %s%% · ATR %s%% · 距MA20 %s">拥挤扣分 -%d（%s）</span>'
+        t.append('<span class="tag w" title="年涨幅 %s%% · ATR %s%% · 距MA20 %s">拥挤扣分 −%d（%s）</span>'
                  % (fnum(r.get('r250'), 0), fnum(r.get('atrp'), 1), fnum(r.get('dma')),
                     r['crowd_pen'], esc(r.get('crowd_tag') or '')))
-    if r.get('cluster'):
-        t.append('<span class="tag b">产业链：%s</span>' % esc(r['cluster']))
-    if r.get('rot_state') and r.get('rot_state') != '-':
-        t.append('<span class="tag %s" title="题材轮动口径：%s｜今日%+.2f%% 3日%+.2f%%">题材轮动：%s</span>'
-                 % (STATE_CLS.get(r.get('rot_state'), 'gy'), esc(r.get('rot_theme') or ''),
-                    r.get('rot_ret1') or 0, r.get('rot_ret3') or 0, esc(r['rot_state'])))
-    _stg = stage_txt(r)
-    if _stg:
-        t.append('<span class="tag %s" title="题材阶段：%s｜连涨 %s 天｜本轮 %+.1f%%｜距MA20 %+.1f%%｜60日位 %.0f%%｜趋势 %s">题材阶段：%s</span>'
-                 % ('w' if r.get('rot_topping') else
-                    ('b' if r.get('rot_stage') == '首涨' else 'gy'),
-                    _stg, r.get('rot_streak') or 0, r.get('rot_run_gain') or 0,
-                    r.get('rot_dist_ma20') or 0, (r.get('rot_pos60') or 0) * 100,
-                    esc(r.get('rot_trend') or '-'), esc(_stg)))
+    if r.get('bear_pen'):
+        t.append('<span class="tag w">熊市扣分 −%d（%s）</span>'
+                 % (int(round(float(r['bear_pen']))), esc(r.get('bear_tag') or '')))
+    if r.get('rot_stage') == '首涨':
+        t.append('<span class="tag b" title="题材等权日收益首日转正">题材首涨</span>')
     if r.get('stage_flag'):
         t.append('<span class="tag w" title="%s">末端风险</span>' % esc(r['stage_flag']))
     for e in extra or []:
@@ -488,16 +506,44 @@ def pick_tags(r, extra):
 
 
 def pick_ops(r):
-    close = r.get('close') or 0
-    atrp = r.get('atr') or 0
+    try:
+        close = float(r.get('close') or 0)
+    except (TypeError, ValueError):
+        close = 0.0
+    try:
+        atrp = float(r.get('atr') or 0)
+    except (TypeError, ValueError):
+        atrp = 0.0
+    try:
+        dma = float(r.get('dma') or 0)
+    except (TypeError, ValueError):
+        dma = 0.0
     atr = close * atrp / 100.0
-    ma20 = close - (r.get('dma') or 0) * atr
+    ma20 = close - dma * atr
+    if atrp > 0:
+        atrp_eff = min(atrp, 15.0)
+        t1_pct = round(math.sqrt(2.0) * atrp_eff, 1)
+        t2_pct = round(math.sqrt(5.0) * atrp_eff, 1)
+        t1_sub = '2日波幅 (√2×ATR)'
+        t2_sub = '5日波幅 (√5×ATR)'
+        t1_tip = ('依据个股近14日波幅 ATR14=%.1f%% × √2（对应 fwd2 期限 1 倍标准波幅上沿），'
+                  '替代旧版固定 +6%%；仅作空间参考，不作强制止盈（铁律 B5 防砍右尾）' % atrp_eff)
+        t2_tip = ('依据个股近14日波幅 ATR14=%.1f%% × √5（对应 fwd5 期限 1 倍标准波幅上沿），'
+                  '替代旧版固定 +12%%；仅作空间参考，不作强制止盈（铁律 B5 防砍右尾）' % atrp_eff)
+    else:
+        t1_pct, t2_pct = 6.0, 12.0
+        t1_sub = '默认参考'
+        t2_sub = '默认参考'
+        t1_tip = '缺少 ATR14 数据，回退默认 +6% 空间参考；仅作参考，不作强制止盈（铁律 B5 防砍右尾）'
+        t2_tip = '缺少 ATR14 数据，回退默认 +12% 空间参考；仅作参考，不作强制止盈（铁律 B5 防砍右尾）'
+    t1 = fnum(close * (1.0 + t1_pct / 100.0)) if close > 0 else '—'
+    t2 = fnum(close * (1.0 + t2_pct / 100.0)) if close > 0 else '—'
     return {
         'ma20': fnum(ma20), 'atr': fnum(atr) + ' (%.1f%%)' % atrp,
-        'buy_lo': fnum(close - 0.4 * atr), 'buy_hi': fnum(close + 0.3 * atr),
         'stop': fnum(close - 1.2 * atr),
         'stop_pct': pct_txt(-1.2 * atrp if close else 0),
-        't1': fnum(close * 1.06), 't2': fnum(close * 1.12),
+        't1': t1, 't1_pct': '+%.1f%%' % t1_pct, 't1_sub': t1_sub, 't1_tip': t1_tip,
+        't2': t2, 't2_pct': '+%.1f%%' % t2_pct, 't2_sub': t2_sub, 't2_tip': t2_tip,
     }
 
 
@@ -564,16 +610,57 @@ def weak_top1_banner(r):
     return ''
 
 
-def render_pick(r, i, narr):
+def top1_exec_tags(r):
+    """2026-12-27: 方向 1（Phase 1A 双池回测）Top1 头部执行标记（纯展示，不改打分）。"""
+    return (
+        '<span class="tag ex-buy" title="方向1双池回测（78池+192池）：T+1集合竞价/开盘直买完胜等VWAP均价（−0.36%~−0.75%）与等尾盘（−0.59%~−1.18%）">T+1 开盘直买</span>'
+        '<span class="tag ex-ban" title="方向1双池回测：挂开盘下方 −1%/−2% 限价低吸存在严重逆向选择（放跑大牛、专接弱票，缺口 +4.5%~+7.2%），12/12闭环全负">禁低吸/禁等尾盘</span>'
+    )
+
+
+def top1_exec_bar(r):
+    """2026-12-27: 方向 1（Phase 1A 双池回测）Top1 次日 9:25 价格参考标尺（纯展示，不改打分）。"""
+    close = r.get('close')
+    close_f = None
+    if close is not None:
+        try:
+            v = float(close)
+            if v > 0:
+                close_f = v
+        except (TypeError, ValueError):
+            close_f = None
+    if close_f is not None:
+        p_m2 = fnum(close_f * 0.98)
+        p_p5 = fnum(close_f * 1.05)
+        pills = (
+            '<span class="tag b" title="方向1双池验证：低开 &lt; −2% 在熊市双池胜率 67~78%（fwd2 +1.8%~+4.5%）、牛市双池同向正超额，不怂直接开盘买">低开黄金坑 ≤ {m2} (−2%)</span>'
+            '<span class="tag" title="方向1双池验证：含平开与 [+2%,+5%) 高开均直接开盘买；机械高开换买 Top2 双池均未过关">常规直买 {m2}–{p5}</span>'
+            '<span class="tag ex-warn" title="方向1去偏警示：非一字高开 ≥ +5% 在去偏 192 池牛市 fwd2 −2.01% / 左尾 −17.07%，双池当日 O→C 转负；不机械换票但须防高开分歧">高开警惕 ≥ {p5} (+5%非一字)</span>'
+            '<span class="tag gy" title="集合竞价即封死一字涨停无法按开盘价成交（回测已剔除），不追排">一字板不排</span>'
+        ).format(m2=p_m2, p5=p_p5)
+    else:
+        pills = (
+            '<span class="tag b" title="方向1双池验证：低开 &lt; −2% 在熊市双池胜率 67~78%（fwd2 +1.8%~+4.5%）、牛市双池同向正超额，不怂直接开盘买">低开黄金坑 &lt;−2%</span>'
+            '<span class="tag" title="方向1双池验证：含平开与 [+2%,+5%) 高开均直接开盘买；机械高开换买 Top2 双池均未过关">常规直买 −2%~+5%</span>'
+            '<span class="tag ex-warn" title="方向1去偏警示：非一字高开 ≥ +5% 在去偏 192 池牛市 fwd2 −2.01% / 左尾 −17.07%，双池当日 O→C 转负；不机械换票但须防高开分歧">高开警惕 ≥+5%非一字</span>'
+            '<span class="tag gy" title="集合竞价即封死一字涨停无法按开盘价成交（回测已剔除），不追排">一字板不排</span>'
+        )
+    return '<div class="exec"><span class="k">T+1执行</span>%s</div>' % pills
+
+
+def render_pick(r, i, narr, bull_rs=False):
     nd = (narr.get('picks') or {}).get(r['code']) or {}
     chg = r.get('chg')
     ops = pick_ops(r)
+    _etags = top1_exec_tags(r) if (i == 1 and SHOW_TOP1_EXEC_TAGS) else ''
+    _seg = (r.get('seg') or '').strip()
+    _code_txt = esc(r.get('code')) + ((' · ' + esc(_seg)) if (_seg and _seg != '-') else '')
     hd = (
         '<div class="pick-hd"><span class="rank%s">%d</span>'
-        '<span class="pname">%s</span><span class="pcode mono">%s · %s</span>%s'
+        '<span class="pname">%s</span><span class="pcode mono">%s</span>%s'
         '<span style="margin-left:auto" class="mono">收 %s <span class="%s">%s</span></span></div>'
-        % (' g' if i == 1 else '', i, esc(r.get('name')), esc(r.get('code')),
-           esc(r.get('seg') or '-'), pick_tags(r, nd.get('tags_extra')),
+        % (' g' if i == 1 else '', i, esc(r.get('name')), _code_txt,
+           pick_tags(r, nd.get('tags_extra')) + _etags,
            fnum(r.get('close')), pct_cls(chg), pct_txt(chg)))
     b1 = (bar('资金流', r.get('smf', 0), 20, True) + bar('基本面', r.get('sf', 0), 10, True)
           + bar('5日动量', r.get('sm5', 0), 12.5, True) + bar('技术', r.get('st', 0), 20, True)
@@ -589,22 +676,23 @@ def render_pick(r, i, narr):
         % (clamp('<p>%s</p>' % (nd.get('logic') or esc(r.get('fact') or '（待补充）'))),
            clamp('<p>%s</p>' % (nd.get('risk') or '（待补充）'))))
     op = ('<div class="ops">'
-          '<div class="op"><div class="k">MA20</div><div class="v mono">%s</div></div>'
-          '<div class="op"><div class="k">ATR14</div><div class="v mono">%s</div></div>'
-          '<div class="op"><div class="k">买入区间</div><div class="v mono">%s – %s</div></div>'
-          '<div class="op"><div class="k">止损位</div><div class="v mono down">%s (%s)</div></div>'
-          '<div class="op"><div class="k">目标位 1</div><div class="v mono up">%s (+6.0%%)</div></div>'
-          '<div class="op"><div class="k">目标位 2</div><div class="v mono up">%s (+12.0%%)</div></div>'
-          '</div>' % (ops['ma20'], ops['atr'], ops['buy_lo'], ops['buy_hi'],
-                      ops['stop'], ops['stop_pct'], ops['t1'], ops['t2']))
+          '<div class="op" title="%s"><div class="k">目标位 1 · %s</div>'
+          '<div class="v mono up">%s (%s)</div></div>'
+          '<div class="op" title="%s"><div class="k">目标位 2 · %s</div>'
+          '<div class="v mono up">%s (%s)</div></div>'
+          '</div>' % (ops['t1_tip'], ops['t1_sub'], ops['t1'], ops['t1_pct'],
+                      ops['t2_tip'], ops['t2_sub'], ops['t2'], ops['t2_pct']))
     fals = ('<div class="falsify"><b>证伪条件：</b>%s</div>'
             % (nd.get('falsify') or ('收盘有效跌破 <b>%s</b>，或次日放量下跌且收盘价低于 VWAP 1%% 以上'
                                      '——任一出现即离场。' % ops['stop'])))
     pens = []
     if r.get('crowd_pen'):
-        pens.append('拥挤度 −%d' % r['crowd_pen'])
+        pens.append('拥挤度−%d' % int(round(float(r['crowd_pen']))))
     if r.get('kf_pen'):
-        pens.append('利润质量 −%d' % r['kf_pen'])
+        pens.append('利润质量−%d' % int(round(float(r['kf_pen']))))
+    if r.get('bear_pen'):
+        pens.append('熊市−%d' % int(round(float(r['bear_pen']))))
+    _pen_txt = (' · 已扣 ' + '、'.join(pens)) if pens else ''
     _gross = ((r.get('smf') or 0) + (r.get('sf') or 0) + (r.get('sm5') or 0)
               + (r.get('st') or 0) + (r.get('smv') or 0) + (r.get('sf_boost') or 0))
     _sfn = r.get('sub_family')
@@ -626,17 +714,28 @@ def render_pick(r, i, narr):
                      pct_txt(r.get('sub_ret5')) if r.get('sub_ret5') is not None else '—'))
     else:
         crowd += '<div class="note">该股不在细分族体系内（未覆盖 36%），细分族项按中性 7.5 分计（15×0.5），不奖不罚</div>'
-    # 2026-11-05：表内顺序按「综合评分 + 题材热度加分」排，需把排序分一并显示，否则分数看起来乱序
+    # 2026-12-27：排序分拆解改用 .score-sub，避免被 strip_aux_notes 误删；同时透出牛市 rs3 重排标记
     _tot = r.get('total') or 0
     _rot = r.get('srot') or 0
+    _srs = r.get('srs') or 0
     _trot = r.get('total_rot')
-    _sort_note = ''
-    if _trot is not None and _rot:
-        _sort_note = ('<span class="note" style="margin-left:8px">排序分 %s = 综合 %s + 题材热度 %s</span>'
-                      % (fnum(_trot, 1), fnum(_tot, 1), fnum(_rot, 1)))
+    _rs_tag = ''
+    if bull_rs and r.get('rs3') is not None:
+        _orig_rk = r.get('rank_before_rs')
+        _mv_txt = (' · 原#%d→#%d' % (_orig_rk, i)) if (_orig_rk and _orig_rk != i) else ''
+        _rs_tag = (' <span class="tag b" title="牛市模式（中证1000≥MA120）Top5内按个股3日−板块3日(rs3)决胜重排">'
+                   '牛市rs3 %+.1f%%%s</span>' % (float(r['rs3']), _mv_txt))
+    _rc = rate_cls(min(100, 100.0 * _tot / 87.5))
+    if _trot is not None and (_rot or _srs):
+        _rot_lbl = ('题材强势 %s' % fnum(_srs, 1)) if _srs else ('题材热度 %s' % fnum(_rot, 1))
+        _score_h3 = ('<h3>排序分 <b class="mono %st">%s</b>'
+                     '<span class="score-sub">综合 %s/87.5 + %s%s</span>%s</h3>'
+                     % (_rc, fnum(_trot, 1), fnum(_tot, 1), _rot_lbl, _pen_txt, _rs_tag))
+    else:
+        _score_h3 = ('<h3>综合评分 <b class="mono %st">%s</b>'
+                     '<span class="score-sub">满分 87.5%s</span>%s</h3>'
+                     % (_rc, fnum(_tot, 1), _pen_txt, _rs_tag))
     _b2 = '<h3>六维技术评分（上游口径）</h3><div class="bars">%s</div>' % b2
-    _score_h3 = ('<h3>综合评分（五维 72.5 + 细分族 15） <b class="mono %st">%s</b>%s</h3>'
-                 % (rate_cls(min(100, 100.0 * _tot / 87.5)), fnum(_tot, 1), _sort_note))
     _detail = ''
     if SHOW_PICK_SCORE_DETAIL:
         _detail = ('<div class="grid2"><div>%s<div class="bars">%s</div>%s</div>'
@@ -647,10 +746,12 @@ def render_pick(r, i, narr):
     else:
         _detail = _score_h3
     _thm = theme_line(r) if SHOW_PICK_THEME_LINE else ''
+    _exec = top1_exec_bar(r) if (i == 1 and SHOW_TOP1_EXEC_TAGS) else ''
     _sec = sec if SHOW_PICK_LOGIC else ''
     _weak = weak_top1_banner(r) if i == 1 else ''
-    body = ('<div class="pick-bd">%s%s%s%s%s%s</div>'
-            % (_weak, _detail, _thm, _sec, op, fals))
+    _fals = fals if SHOW_PICK_FALSIFY else ''
+    body = ('<div class="pick-bd">%s%s%s%s%s%s%s</div>'
+            % (_weak, _detail, _thm, _exec, _sec, op, _fals))
     return '<div class="pick">%s%s</div>\n' % (hd, body)
 
 
@@ -1569,15 +1670,6 @@ def render(data_dir, narrative_path, out_path):
         ice = _ice_fresh
     sfs = (market.get('rotation') or {}).get('subfamily_strength') or load(SUBFAMILY_STRENGTH_JSON)
     ev = load(os.path.join(data_dir, 'event_driven.json'), {})
-    body = [render_head(td, market, gen), render_alert(narr), render_snap(market.get('env') or {}),
-            render_rotation(market.get('rotation') or {}, ice or {}),
-            render_events(ev or {}),
-            fold('三、全市场热题材强势股（仅供观察，不进 Top5）',
-                 render_universe_scan(uscan or {}), 'fold-sec'),
-            fold('三之二、潜在启动题材（全档对照，仅供观察）',
-                 render_icepoint(ice or {}), 'fold-sec'),
-            render_pool_hits(market, load_pool()),
-            '<h2>五、今日五个标的（按确定性排名）</h2>']
     _rank_frame = (
             '<div class="sub" style="margin-bottom:12px">排名即优先级。'
             '<b>只买 1 只 → 取第 1 名；买 2 只 → 取第 1 + 2 名。</b><br>'
@@ -1591,26 +1683,36 @@ def render(data_dir, narrative_path, out_path):
             '<b>资金流</b> = 近 5 日主力（大单+特大单）净流入 ÷ 总市值，在候选集内取分位；2026-12-15 起满分由 30 降至 20；'
             '<b>市值适配</b> = 总市值在候选集内的分位取倒数（小市值高分）；'
             '<b>位置60</b> = 近 60 日高低区间中的相对位置，<b>已退出计分、仅作展示</b>。</div>')
-    if SHOW_RANK_FRAME:
-        body.append(_rank_frame)
-    if not SHOW_POOL_TOP5:
-        # 删除「五、今日五个标的」标题（及可能存在的评分框架说明）
-        _i = next((i for i, x in enumerate(body)
-                   if x.startswith('<h2>五、今日五个标的')), None)
-        assert _i is not None, 'body 结构变化，需同步更新隐藏逻辑'
-        del body[_i:]
+    pool_top5_blocks = []
     if SHOW_POOL_TOP5:
-        body.append(
-            '<div class="legend"><b>色条图例（按得分率着色，与涨跌的红/绿配色无关）：</b>'
-            '<span><i class="qd" style="background:#0f8a4a"></i>优 · ≥85%</span>'
-            '<span><i class="qd" style="background:#65a30d"></i>良 · 70–85%</span>'
-            '<span><i class="qd" style="background:#d97706"></i>中 · 50–70%</span>'
-            '<span><i class="qd" style="background:#9ca3af"></i>弱 · &lt;50%</span>'
-            '<span style="color:var(--muted)">条宽＝得分率，颜色＝强弱档位；粗条为四维，细条为六维技术分。</span></div>')
+        pool_top5_blocks.append('<h2>今日核心标的（池内 Top5 · 重点 Top1）</h2>')
+        if SHOW_RANK_FRAME:
+            pool_top5_blocks.append(_rank_frame)
+        if SHOW_PICK_SCORE_DETAIL:
+            pool_top5_blocks.append(
+                '<div class="legend"><b>色条图例（按得分率着色，与涨跌的红/绿配色无关）：</b>'
+                '<span><i class="qd" style="background:#0f8a4a"></i>优 · ≥85%</span>'
+                '<span><i class="qd" style="background:#65a30d"></i>良 · 70–85%</span>'
+                '<span><i class="qd" style="background:#d97706"></i>中 · 50–70%</span>'
+                '<span><i class="qd" style="background:#9ca3af"></i>弱 · &lt;50%</span>'
+                '<span style="color:var(--muted)">条宽＝得分率，颜色＝强弱档位；粗条为四维，细条为六维技术分。</span></div>')
+        _bull_rs = bool((market.get('risk_controls') or {}).get('bull_top5_rs_rerank'))
         for i, r in enumerate(picks, 1):
-            body.append(render_pick(r, i, narr))
+            pool_top5_blocks.append(render_pick(r, i, narr, bull_rs=_bull_rs))
         if narr.get('summary'):
-            body.append('<div class="note"><b>操作提示：</b>%s</div>' % narr['summary'])
+            pool_top5_blocks.append('<div class="note"><b>操作提示：</b>%s</div>' % narr['summary'])
+    body = [render_head(td, market, gen), render_alert(narr),
+            render_snap(market.get('env') or {}, market.get('regime'))]
+    body.extend(pool_top5_blocks)
+    body.extend([
+            render_rotation(market.get('rotation') or {}, ice or {}),
+            render_events(ev or {}),
+            fold('三、全市场热题材强势股（仅供观察，不进 Top5）',
+                 render_universe_scan(uscan or {}), 'fold-sec'),
+            fold('三之二、潜在启动题材（全档对照，仅供观察）',
+                 render_icepoint(ice or {}), 'fold-sec'),
+            render_pool_hits(market, load_pool()),
+    ])
     if SHOW_MARKET_TOP5:
         body.append(render_market_picks(picks_market))
     body.append(fold('六、新版超跌反弹 v2（全市场，展示策略）',
@@ -1620,7 +1722,8 @@ def render(data_dir, narrative_path, out_path):
                          render_lbc(market.get('lbc')), 'fold-sec'))
     if SHOW_KHUNTER:
         body.append(render_khunter(market.get('khunter')))
-    body.append(render_foot(narr))
+    if SHOW_FOOT:
+        body.append(render_foot(narr))
 
     doc = ('<!DOCTYPE html>\n<html lang="zh-CN">\n<head>\n<meta charset="UTF-8">\n'
            '<meta name="viewport" content="width=device-width, initial-scale=1">\n'

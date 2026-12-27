@@ -137,15 +137,34 @@ ul.tight{margin:6px 0 0;padding-left:19px} ul.tight li{margin:3px 0;font-size:13
 .cmp td{padding:4px 8px;line-height:1.42}
 .cmp td b{font-weight:600}
 .cmp td:last-child{white-space:nowrap}
-/* ============ 移动端精简（2026-12-24）============
-   桌面端零改动：折叠控件与「展开全文」在 >760px 时全部 display:none，内容照常全展开。
-   仅 ≤760px 生效。不删数据，全部可点开。 */
+/* ============ 移动端精简 + 观察区折叠（2026-12-27 更新）============
+   观察区章节（.fold-sec）在桌面端与手机端均默认折叠，点标题即展开；
+   卡片内小节（.fold-in）与长段落（.clamp-*）仅在 ≤760px 收起。 */
 
-/* 桌面端：隐藏所有折叠控件，内容恒显 */
+/* 桌面端：卡片内小节/长段恒显；观察区章节默认折叠 */
 .fold-cb,.clamp-cb{display:none}
-.fold-lb,.clamp-lb{display:none}
-.fold-bd,.clamp-bd{display:block}
-.tip{display:none}
+.fold-in>.fold-lb,.clamp-lb{display:none}
+.fold-in>.fold-bd,.clamp-bd{display:block}
+.fold-in>.fold-lb>.tip,.clamp-lb>.tip{display:none}
+
+/* 观察区章节：桌面与手机端默认折叠，点标题即展开（2026-12-27） */
+.fold-sec{margin:16px 0}
+.fold-sec>.fold-bd{display:none;margin-top:8px}
+.fold-sec>.fold-cb:checked~.fold-bd{display:block}
+.fold-sec>.fold-lb{
+  display:block;cursor:pointer;
+  font-size:15px;font-weight:700;color:var(--ink);line-height:1.5;
+  padding:10px 14px;background:var(--card);
+  border:1px solid var(--line);border-left:4px solid var(--accent);
+  border-radius:10px;transition:background .15s}
+.fold-sec>.fold-lb:hover{background:#f8fafc}
+.fold-sec>.fold-lb>.tip{
+  display:inline;margin-left:8px;white-space:nowrap;
+  font-size:12px;font-weight:400;color:var(--accent)}
+.fold-sec>.fold-lb>.tip-c{display:none}
+.fold-sec>.fold-cb:checked~.fold-lb>.tip-o{display:none}
+.fold-sec>.fold-cb:checked~.fold-lb>.tip-c{display:inline-block}
+.fold-sec>.fold-bd>h2:first-child{display:none}
 
 @media(max-width:760px){
   /* 整体收紧 */
@@ -164,24 +183,9 @@ ul.tight{margin:6px 0 0;padding-left:19px} ul.tight li{margin:3px 0;font-size:13
   .alert{padding:11px 12px;margin:12px 0 16px}
   .alert li{font-size:12.5px}
 
-  /* 观察区章节：默认收起 */
+  /* 观察区章节：窄屏尺寸微调 */
   .fold-sec{margin:14px 0}
-  .fold-sec>.fold-bd{display:none}
-  .fold-sec>.fold-cb:checked~.fold-bd{display:block}
-  .fold-sec>.fold-lb{
-    display:block;cursor:pointer;
-    font-size:14px;font-weight:700;color:var(--ink);line-height:1.5;
-    padding:10px 12px;background:var(--card);
-    border:1px solid var(--line);border-left:4px solid var(--accent);
-    border-radius:9px}
-  .fold-sec>.fold-lb>.tip{
-    display:inline;margin-left:8px;white-space:nowrap;
-    font-size:12px;font-weight:400;color:var(--accent)}
-  .fold-sec>.fold-lb>.tip-c{display:none}
-  .fold-sec>.fold-cb:checked~.fold-lb>.tip-o{display:none}
-  .fold-sec>.fold-cb:checked~.fold-lb>.tip-c{display:inline-block}
-  /* 章节内原 h2 已被 fold-lb 取代，避免重复标题 */
-  .fold-sec>.fold-bd>h2:first-child{display:none}
+  .fold-sec>.fold-lb{font-size:14px;padding:10px 12px;border-radius:9px}
 
   /* 卡片内小节折叠（评分明细 / 六维技术分） */
   .fold-in{margin:8px 0 0}
@@ -232,6 +236,10 @@ ul.tight{margin:6px 0 0;padding-left:19px} ul.tight li{margin:3px 0;font-size:13
   /* 题材层面近况 */
   .thm{font-size:12px;padding:7px 10px}
   .thm .k{font-size:11px}
+
+  /* 方向1：T+1执行标尺 */
+  .exec{font-size:12px;padding:7px 10px}
+  .exec .k{font-size:11px}
 }
 
 /* 题材层面近况（2026-12-24 新增，全端生效） */
@@ -241,4 +249,16 @@ ul.tight{margin:6px 0 0;padding-left:19px} ul.tight li{margin:3px 0;font-size:13
 .thm .k{font-size:11.5px;font-weight:700;color:var(--accent);margin-right:8px}
 .thm b{color:var(--ink);font-weight:700}
 .thm .tag{font-size:11px;padding:1px 7px}
-</style>
+
+/* 方向1：T+1开盘执行标记（2026-12-27 新增，仅Top1展示，不改打分） */
+.tag.ex-buy{background:#047857;color:#fff;border-color:#047857;font-weight:700}
+.tag.ex-ban{background:#fef2f2;color:#b91c1c;border-color:#fecaca;font-weight:600}
+.tag.ex-warn{background:#fff7ed;color:#c2410c;border-color:#fdba74;font-weight:600}
+.exec{margin:6px 0 2px;padding:8px 12px;background:#f0fdf4;
+  border:1px solid #bbf7d0;border-left:4px solid #047857;
+  border-radius:9px;font-size:12.5px;color:var(--ink2);line-height:2.0;
+  display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.exec .k{font-size:11.5px;font-weight:700;color:#047857;margin-right:2px}
+.exec .tag{font-size:11px;padding:1px 7px}
+.score-sub{font-size:12px;font-weight:400;color:var(--muted);margin-left:8px}
+.score-sub b{color:var(--ink2);font-weight:600}
