@@ -571,6 +571,27 @@ def pick_top5(rows, cap=2):
     return picks, capped
 
 
+def rerank_bull_top5_by_rs(picks, regime):
+    """2026-12-27 上线：仅牛市（regime['bear'] is False）在 Top5 内按 rs = mom3 - rot_ret3 决胜重排。
+    熊市或开关缺失/异常一律 fail-open 保持原 total_rot 排序不动；缺 rs 放末尾，同值按原顺序。
+    """
+    out = list(picks or [])
+    for idx, r in enumerate(out, 1):
+        m3 = r.get('mom3')
+        t3 = r.get('rot_ret3')
+        r['rs3'] = round(float(m3) - float(t3), 3) if (m3 is not None and t3 is not None) else None
+        r['rank_before_rs'] = idx
+    if not (isinstance(regime, dict) and regime.get('bear') is False) or len(out) <= 1:
+        return out, False
+    indexed = list(enumerate(out))
+    indexed.sort(key=lambda iv: (
+        iv[1]['rs3'] is None,
+        -(iv[1]['rs3'] if iv[1]['rs3'] is not None else 0.0),
+        iv[0],
+    ))
+    return [r for _, r in indexed], True
+
+
 def fetch_kf(cands):
     """扣非净利（亿元），用于利润质量核查。"""
     kf = {}
@@ -1741,6 +1762,12 @@ def main():
     picks, capped = pick_top5(rows, cap=cfg.get('cluster_cap', 2))
     if capped:
         log('产业链上限挤出: %s' % ', '.join('%s(%s)' % (x['name'], x['cluster']) for x in capped))
+    _orig_top1 = picks[0]['name'] if picks else ''
+    picks, _bull_rs_reranked = rerank_bull_top5_by_rs(picks, regime)
+    if _bull_rs_reranked:
+        log('牛市 Top5 内 rs 重排生效（%s → %s）：%s' % (
+            _orig_top1, picks[0]['name'],
+            ', '.join('%s(rs=%s)' % (r['name'], ('%+.2f' % r['rs3']) if r['rs3'] is not None else 'NA') for r in picks)))
     market = {
         'trade_date': want,
         'previous_trade_date': bundle.get('previous_trade_date'),
@@ -1789,6 +1816,7 @@ def main():
                 key=lambda x: -(x.get('up_streak') or 0))[:12],
         },
         'risk_controls': {'cluster_cap': cfg.get('cluster_cap', 2), 'cluster_capped': capped,
+                          'bull_top5_rs_rerank': _bull_rs_reranked,
                           'crowd_rule': '年涨幅+ATR%+贴均线，实验参数未回测'},
     }
     # ── 2026-10-26 全市场腿：读取独立扫描器结果，与池内腿并列，互不竞争 ──
