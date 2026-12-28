@@ -455,6 +455,32 @@ def render_snap(env, regime=None):
             '<div class="sbox"><div class="k">MA120 牛熊模式</div>'
             '<div class="v flat">牛熊开关未就绪</div>'
             '<div class="d">默认回退熊市低位初筛</div></div>')
+    sent = ((regime.get('sentiment') if isinstance(regime, dict) else None)
+            or (env.get('sentiment') if isinstance(env, dict) else None))
+    if isinstance(sent, dict) and sent.get('lu') is not None and sent.get('ld') is not None:
+        try:
+            _lu = int(sent['lu'])
+            _ld = int(sent['ld'])
+        except (TypeError, ValueError):
+            _lu, _ld = None, None
+        if _lu is not None and _ld is not None:
+            _s5 = sent.get('sent_ratio_5d')
+            _prem = sent.get('prev_lu_prem')
+            _s5_txt = ('%+.2f' % float(_s5)) if _s5 is not None else '—'
+            _prem_txt = ('%+.2f%%' % float(_prem)) if _prem is not None else '—'
+            _stag = ''
+            _is_bear = bool(isinstance(regime, dict) and regime.get('bear'))
+            if _is_bear and _s5 is not None and float(_s5) >= 0.82:
+                _stag = ' · 熊市偏过热'
+            elif _ld >= 30:
+                _stag = ' · 跌停冰点'
+            elif _lu >= 100:
+                _stag = ' · 涨停潮'
+            boxes.append(
+                '<div class="sbox"><div class="k">短线情绪温度计</div>'
+                '<div class="v mono"><span class="up">涨停 %d</span> / <span class="down">跌停 %d</span></div>'
+                '<div class="d mono">5日情绪比 %s · 昨涨停溢价 %s%s</div></div>'
+                % (_lu, _ld, _s5_txt, _prem_txt, esc(_stag)))
     boxes.append(
         '<div class="sbox"><div class="k">市场阶段 / 姿态</div>'
         '<div class="v" style="color:var(--warn)">%s / %s</div>'

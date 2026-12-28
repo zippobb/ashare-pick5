@@ -72,9 +72,111 @@ def build_regime(target):
         'ma120': None if pd.isna(r['ma120']) else round(float(r['ma120']), 4),
         'bear': bool(pd.notna(r['ma120']) and float(r['close']) < float(r['ma120'])),
     }
+    try:
+        _sent = build_sentiment(target)
+        if _sent is not None:
+            regime['sentiment'] = _sent
+    except Exception:
+        pass
     with open(OUT_REGIME, 'w', encoding='utf-8') as f:
         json.dump(regime, f, ensure_ascii=False, indent=2)
     return regime
+
+
+
+def build_sentiment(target):
+    """非 ST 涨跌停家数 + 5日情绪比 + 昨涨停今溢价（实验 3A，纯展示、fail-open，守 B1/M3）。"""
+    try:
+        files = sorted(glob.glob(HIST + '/daily_*.csv'))
+        files = [f for f in files if os.path.basename(f)[6:14] <= str(target)][-15:]
+        if not files:
+            return None
+        st_set = set()
+        st_path = '/opt/stock-automation/scanner/data/st_list.json'
+        if os.path.exists(st_path):
+            try:
+                _st = json.load(open(st_path, encoding='utf-8'))
+                if isinstance(_st, list):
+                    st_set = {str(x).strip() for x in _st}
+                elif isinstance(_st, dict):
+                    st_set = {str(x).strip() for x in (_st.get('codes') or _st.get('rows') or _st.keys())}
+            except Exception:
+                pass
+        frames = []
+        for f in files:
+            dt = os.path.basename(f)[6:14]
+            d = pd.read_csv(f, dtype={'ts_code': str}, low_memory=False)
+            if 'ts_code' not in d.columns or 'pct_chg' not in d.columns:
+                continue
+            cols = ['ts_code', 'pct_chg'] + (['name'] if 'name' in d.columns else [])
+            d = d[cols].drop_duplicates('ts_code').copy()
+            d['trade_date'] = dt
+            frames.append(d)
+        if not frames:
+            return None
+        df = pd.concat(frames, ignore_index=True)
+        df['ts_code'] = df['ts_code'].astype(str).str.strip()
+        df['pct_chg'] = pd.to_numeric(df['pct_chg'], errors='coerce')
+        df = df[df['ts_code'].str.endswith(('.SH', '.SZ'))]
+        df = df[df['ts_code'].str[:2].isin(['60', '00', '30', '68'])]
+        if st_set:
+            df = df[~df['ts_code'].isin(st_set)]
+        if 'name' in df.columns:
+            nm = df['name'].fillna('').astype(str).str.upper()
+            df = df[~(nm.str.contains('ST', regex=False) | nm.str.contains('退', regex=False))]
+        df = df[df['pct_chg'].notna() & (df['pct_chg'].abs() <= 22.0)]
+        dates = sorted(df['trade_date'].unique())
+        if not dates or str(target) not in dates:
+            return None
+        # 若窗口足够长，剔除最近 5 日内首次出现的无涨跌幅次新股（M3）
+        if len(dates) >= 10:
+            first_seen = df.groupby('ts_code')['trade_date'].min()
+            new_cutoff = dates[-5]
+            new_codes = set(first_seen[first_seen >= new_cutoff].index)
+            if new_codes:
+                df = df[~df['ts_code'].isin(new_codes)]
+        by_dt = {}
+        lu_codes_by_dt = {}
+        for dt in dates:
+            g = df[df['trade_date'] == dt]
+            if g.empty:
+                continue
+            is_main = g['ts_code'].str[:2].isin(['60', '00'])
+            thr = np.where(is_main, 9.5, 19.5)
+            pct = g['pct_chg'].values
+            lu_mask = pct >= thr
+            ld_mask = pct <= -thr
+            lu = int(lu_mask.sum())
+            ld = int(ld_mask.sum())
+            by_dt[dt] = {'lu': lu, 'ld': ld, 'sent_ratio': (lu - ld) / (lu + ld + 1.0)}
+            lu_codes_by_dt[dt] = set(g.loc[lu_mask, 'ts_code'].tolist())
+        td = str(target)
+        if td not in by_dt:
+            return None
+        valid_dates = [dt for dt in dates if dt in by_dt]
+        pos = valid_dates.index(td)
+        w5 = valid_dates[max(0, pos - 4):pos + 1]
+        sent5 = float(np.mean([by_dt[d]['sent_ratio'] for d in w5])) if w5 else None
+        prev_prem, prev_n = None, 0
+        if pos >= 1:
+            prev_dt = valid_dates[pos - 1]
+            plu = lu_codes_by_dt.get(prev_dt) or set()
+            if plu:
+                g_td = df[(df['trade_date'] == td) & (df['ts_code'].isin(plu))]
+                prev_n = int(len(g_td))
+                if prev_n > 0:
+                    prev_prem = round(float(g_td['pct_chg'].mean()), 2)
+        return {
+            'trade_date': td,
+            'lu': by_dt[td]['lu'],
+            'ld': by_dt[td]['ld'],
+            'sent_ratio': round(by_dt[td]['sent_ratio'], 4),
+            'sent_ratio_5d': None if sent5 is None else round(sent5, 4),
+            'prev_lu_prem': prev_prem,
+            'prev_lu_n': prev_n,
+        }
+    except Exception:
+        return None
 
 
 def build_features(target):

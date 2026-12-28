@@ -159,19 +159,27 @@ def main():
             return '涨' if v > 0 else ('跌' if v < 0 else '平')
         lead = '权重%s·小盘%s' % (_d(big1), _d(small1))
 
+        r5_raw = cw_ret(cs, 5)
+        r10_raw = cw_ret(cs, 10)
+        r20_raw = cw_ret(cs, 20)
+        e5_raw = ew_ret(cs, 5)
+        e10_raw = ew_ret(cs, 10)
+        e20_raw = ew_ret(cs, 20)
+
         rows.append({
             'sub': s['sub'],
             'family': s['family'],
             'direction': s['direction'],
             'n_members': len(cs),
-            'ret1': round(r1, 2),
-            'ret5': round(cw_ret(cs, 5) or 0, 2),
-            'ret10': round(cw_ret(cs, 10) or 0, 2),
-            'ret20': round(cw_ret(cs, 20) or 0, 2),
+            'insufficient': (r5_raw is None),
+            'ret1': None if r1_raw is None else round(r1_raw, 2),
+            'ret5': None if r5_raw is None else round(r5_raw, 2),
+            'ret10': None if r10_raw is None else round(r10_raw, 2),
+            'ret20': None if r20_raw is None else round(r20_raw, 2),
             'ret1_ew': round(e1, 2),
-            'ret5_ew': round(ew_ret(cs, 5) or 0, 2),
-            'ret10_ew': round(ew_ret(cs, 10) or 0, 2),
-            'ret20_ew': round(ew_ret(cs, 20) or 0, 2),
+            'ret5_ew': None if e5_raw is None else round(e5_raw, 2),
+            'ret10_ew': None if e10_raw is None else round(e10_raw, 2),
+            'ret20_ew': None if e20_raw is None else round(e20_raw, 2),
             'up_share': up_share,
             'up_tier': up_tier,
             'quadrant': '%s·%s' % (w_dir, up_tier),
@@ -181,22 +189,36 @@ def main():
             'lu5': int(LU.loc[idx[-5:], cs].values.sum()),
         })
 
-    # 按【加权】5 日收益排名 → 分位（0~1），用于 sf_boost
-    rows.sort(key=lambda r: -r['ret5'])
-    N = len(rows)
-    for i, r in enumerate(rows):
+    # 按【加权】5 日收益排名 → 分位（0~1），用于 sf_boost；有效成员 <3 的族不参与排名（避免假 0.00% 干扰分位）
+    ranked = [r for r in rows if r['ret5'] is not None]
+    unranked = [r for r in rows if r['ret5'] is None]
+    ranked.sort(key=lambda r: -r['ret5'])
+    N_ranked = len(ranked)
+    for i, r in enumerate(ranked):
         r['rank'] = i + 1
-        r['pct'] = round(1.0 - i / max(N - 1, 1), 4)   # 最强=1.0，最弱=0.0
+        r['pct'] = round(1.0 - i / max(N_ranked - 1, 1), 4)   # 最强=1.0，最弱=0.0
+    for r in unranked:
+        r['rank'] = None
+        r['pct'] = None
+    rows = ranked + unranked
+    N = len(rows)
 
-    # 个股 → 所属细分族
+    # 个股 → 所属细分族（成员不足的族按中性 sub_pct=0.5 赋分，对齐 SF_NEUTRAL 7.5/15）
     stocks_by_key = {(x['family'], x['sub']): x['stocks'] for x in subs}
     stock_sf = {}
     for r in rows:
         for c in stocks_by_key[(r['family'], r['sub'])]:
-            stock_sf[c] = {'sub': r['sub'], 'family': r['family'], 'direction': r['direction'],
-                           'sub_ret5': r['ret5'], 'sub_pct': r['pct'], 'sub_rank': r['rank'],
-                           'sub_up_share': r['up_share'], 'sub_quadrant': r['quadrant'],
-                           'sub_weight_split': r['weight_split']}
+            if r['pct'] is not None:
+                stock_sf[c] = {'sub': r['sub'], 'family': r['family'], 'direction': r['direction'],
+                               'sub_ret5': r['ret5'], 'sub_pct': r['pct'], 'sub_rank': r['rank'],
+                               'sub_up_share': r['up_share'], 'sub_quadrant': r['quadrant'],
+                               'sub_weight_split': r['weight_split']}
+            else:
+                stock_sf[c] = {'sub': r['sub'], 'family': r['family'], 'direction': r['direction'],
+                               'sub_ret5': None, 'sub_pct': 0.5, 'sub_rank': None,
+                               'sub_insufficient': True,
+                               'sub_up_share': r['up_share'], 'sub_quadrant': r['quadrant'],
+                               'sub_weight_split': r['weight_split']}
 
     def _mkt(weighted):
         """全市场 5 日收益。等权=个股收益均值；加权=Σ(股本×close_t)/Σ(股本×close_{t-5})-1。"""
@@ -222,6 +244,8 @@ def main():
     out = {
         'trade_date': last,
         'n_subfamilies': N,
+        'n_ranked': N_ranked,
+        'n_unranked': len(unranked),
         'weighting': 'circ_mv',
         'market_ew_ret_5d': _mkt(False),
         'market_cw_ret_5d': _mkt(True),
@@ -231,15 +255,16 @@ def main():
     }
     json.dump(out, open(OUT_JSON, 'w', encoding='utf-8'), ensure_ascii=False)
 
-    print('交易日 %s | 细分族 %d 个 | 全市场等权5日 %.2f%% | 流通市值加权5日 %.2f%%'
-          % (last, N, out['market_ew_ret_5d'], out['market_cw_ret_5d']))
+    print('交易日 %s | 细分族 %d 个（有效排名 %d / 成员不足 %d）| 全市场等权5日 %.2f%% | 流通市值加权5日 %.2f%%'
+          % (last, N, N_ranked, len(unranked), out['market_ew_ret_5d'], out['market_cw_ret_5d']))
     print('\n=== 细分族 5 日强度 TOP15（流通市值加权）===')
-    for r in rows[:15]:
-        print('  %-14s %-6s %-6s %3d只  r5=%+6.2f  r5等权=%+6.2f  上涨%5.1f%%  %s  %s'
-              % (r['sub'], r['family'], r['direction'], r['n_members'], r['ret5'], r['ret5_ew'],
+    for r in ranked[:15]:
+        ew_s = 'NA' if r['ret5_ew'] is None else ('%+6.2f' % r['ret5_ew'])
+        print('  %-14s %-6s %-6s %3d只  r5=%+6.2f  r5等权=%s  上涨%5.1f%%  %s  %s'
+              % (r['sub'], r['family'], r['direction'], r['n_members'], r['ret5'], ew_s,
                  r['up_share'], r['quadrant'], r['weight_split']))
     print('\n=== 最弱 10 族 ===')
-    for r in rows[-10:]:
+    for r in ranked[-10:]:
         print('  %-14s %-6s %3d只  r5=%+6.2f  %s' % (r['sub'], r['family'], r['n_members'], r['ret5'], r['quadrant']))
     print('\n=== 象限分布 ===')
     from collections import Counter
