@@ -43,6 +43,8 @@ SHOW_TOP1_EXEC_TAGS = True
 SHOW_PICK_FALSIFY = False
 # 2026-12-27 用户指令：移除过时免责页脚。
 SHOW_FOOT = False
+# 2026-12-29：方向 4 真样本外（OOS · HYBRID）实盘追踪台账（纯展示 B6，默认折叠，无数据静默隐藏）。
+SHOW_OOS_LEDGER = True
 
 # 主线判定上下文，由 render() 填充：{'n_themes':int,'confirmed':set,'emerging':set}
 _ML_CTX = {'n_themes': 0, 'confirmed': set(), 'emerging': set()}
@@ -1667,13 +1669,189 @@ def render_foot(narr):
             % (narr.get('foot') or ''))
 
 
-def render(data_dir, narrative_path, out_path):
+def load_oos_ledger(oos_path=None):
+    """读取方向 4 OOS 实盘追踪台账 JSON；缺失或异常一律 fail-open 返回 {}。"""
+    p = oos_path or os.path.join(DATA_DIR, 'oos_ledger.json')
+    try:
+        if p and os.path.exists(p):
+            return json.load(open(p, encoding='utf-8'))
+    except Exception:
+        return {}
+    return {}
+
+
+def _oos_pct_span(v, digits=2):
+    if v is None:
+        return '<span class="flat">—</span>'
+    return '<span class="%s">%+.{d}f%%</span>'.format(d=digits) % (pct_cls(v), float(v))
+
+
+def _oos_pair_cell(abs_v, ex_v=None, show_ex=True):
+    if abs_v is None:
+        return '<td class="r mono flat">—</td>'
+    if show_ex and ex_v is not None:
+        return '<td class="r mono">%s <span class="sub">/ %s</span></td>' % (
+            _oos_pct_span(abs_v), _oos_pct_span(ex_v))
+    return '<td class="r mono">%s</td>' % _oos_pct_span(abs_v)
+
+
+def _oos_daily_fwd_cell(r, fk):
+    st = r.get('top1_status')
+    if st == 'one_word_up':
+        return '<td class="r mono"><span class="tag w">%s</span></td>' % esc(
+            r.get('top1_unbuyable_reason') or '一字涨停')
+    if st == 'suspended':
+        return '<td class="r mono"><span class="tag gy">%s</span></td>' % esc(
+            r.get('top1_unbuyable_reason') or '停牌')
+    val = (r.get('top1') or {}).get(fk)
+    if val is None:
+        return '<td class="r mono flat">待结</td>'
+    return '<td class="r mono">%s</td>' % _oos_pct_span(val)
+
+
+def render_oos_ledger(oos):
+    """方向 4：真样本外（OOS · HYBRID）实盘追踪台账（纯 B6 展示，不含任何 B5 建议）。"""
+    if not SHOW_OOS_LEDGER or not isinstance(oos, dict):
+        return ''
+    recs_all = oos.get('records') or []
+    if not isinstance(recs_all, list) or not recs_all:
+        return ''
+    meta = oos.get('meta') or {}
+    start_date = str(meta.get('start_date') or '20261227')
+    hybrid_recs = [
+        r for r in recs_all
+        if isinstance(r, dict) and (
+            r.get('is_hybrid_oos') is True
+            or ('is_hybrid_oos' not in r and str(r.get('trade_date') or '') >= start_date)
+        )
+    ]
+    if not hybrid_recs:
+        return ''
+
+    summary_h = (oos.get('summary') or {}).get('hybrid_oos') or {}
+    s_all = summary_h.get('all') or {}
+    s_bear = summary_h.get('bear') or {}
+    s_bull = summary_h.get('bull') or {}
+    hz = s_all.get('horizons') or {}
+    h2 = hz.get('fwd2') or {}
+    h3 = hz.get('fwd3') or {}
+    h5 = hz.get('fwd5') or {}
+    rk2 = s_all.get('risk_fwd2') or {}
+
+    n_sig = int(s_all.get('n_signals') if s_all.get('n_signals') is not None else len(hybrid_recs))
+    n_f2 = int(h2.get('n_settled') or 0)
+    n_bear = int(s_bear.get('n_signals') or sum(1 for r in hybrid_recs if r.get('bear') is True))
+    n_bull = int(s_bull.get('n_signals') or sum(1 for r in hybrid_recs if r.get('bear') is False))
+    n_ow = int(s_all.get('n_one_word_top1') or 0)
+
+    badge = (' <span class="tag gy">样本积累中（n&lt;15 仅供参考）</span>' if n_f2 < 15 else '')
+    sub_line = (
+        '<div class="sub" style="margin:2px 0 10px">'
+        '口径：T+1 开盘直买（剔一字涨停与停牌）→ T+2/3/5 当日 VWAP 卖，按 pct_chg 链式复权、不扣成本；'
+        '起始日 <b>%s</b> · 截至行情日 <b>%s</b>%s</div>'
+        % (esc(start_date), esc(meta.get('latest_hist_date') or '—'), badge)
+    )
+
+    f2_abs_txt = _oos_pct_span(h2.get('top1_abs'))
+    f2_ex_txt = ('超额 %s' % _oos_pct_span(h2.get('top1_ex_pool'))) if h2.get('top1_ex_pool') is not None else '待结算'
+    win_txt = ('%.1f%%' % float(rk2['win_rate_abs'])) if rk2.get('win_rate_abs') is not None else '—'
+    ge10_txt = '≥+10%% <b>%d</b> 次' % int(rk2.get('ge10_count') or 0)
+    worst_txt = _oos_pct_span(rk2.get('worst')) if rk2.get('worst') is not None else '—'
+    p05_txt = ('p05 %s' % _oos_pct_span(rk2.get('p05'))) if rk2.get('p05') is not None else 'p05 样本不足'
+    ic_all_txt = ('%+.4f' % float(h2['rank_ic_mean'])) if h2.get('rank_ic_mean') is not None else '—'
+    ic_60_txt = ('近60日 %+.4f' % float(h2['rank_ic_60d'])) if h2.get('rank_ic_60d') is not None else '近60日 —'
+
+    kpi = (
+        '<div class="snap">'
+        '<div class="sbox"><div class="k">HYBRID 跟踪期数</div>'
+        '<div class="v mono">%d / %d</div><div class="d">已结 fwd2 · 熊 %d / 牛 %d</div></div>'
+        '<div class="sbox"><div class="k">Top1 均 fwd2</div>'
+        '<div class="v mono">%s</div><div class="d">%s</div></div>'
+        '<div class="sbox"><div class="k">Top1 胜率 · 尖端</div>'
+        '<div class="v mono">%s</div><div class="d">%s</div></div>'
+        '<div class="sbox"><div class="k">一字板 · 左尾</div>'
+        '<div class="v mono">%d 天</div><div class="d">最差 %s · %s</div></div>'
+        '<div class="sbox"><div class="k">滚动 Rank IC</div>'
+        '<div class="v mono">%s</div><div class="d">fwd2 · %s</div></div>'
+        '</div>'
+        % (n_f2, n_sig, n_bear, n_bull, f2_abs_txt, f2_ex_txt,
+           win_txt, ge10_txt, n_ow, worst_txt, p05_txt, ic_all_txt, ic_60_txt)
+    )
+
+    cmp_rows = [
+        ('Top1', h2.get('n_settled'), h2.get('top1_abs'), h2.get('top1_ex_pool'),
+         h3.get('top1_abs'), h3.get('top1_ex_pool'), h5.get('top1_abs'), h5.get('top1_ex_pool'), True),
+        ('Top2 等权', h2.get('n_settled_top2'), h2.get('top2_abs'), h2.get('top2_ex_pool'),
+         h3.get('top2_abs'), h3.get('top2_ex_pool'), h5.get('top2_abs'), h5.get('top2_ex_pool'), True),
+        ('Top5 等权', h2.get('n_settled_top5'), h2.get('top5_abs'), h2.get('top5_ex_pool'),
+         h3.get('top5_abs'), h3.get('top5_ex_pool'), h5.get('top5_abs'), h5.get('top5_ex_pool'), True),
+        ('观察池等权', h2.get('n_settled_pool'), h2.get('pool_ew'), None,
+         h3.get('pool_ew'), None, h5.get('pool_ew'), None, False),
+        ('中证1000(C→C)', h2.get('n_settled_csi'), h2.get('csi1000_c2c'), None,
+         h3.get('csi1000_c2c'), None, h5.get('csi1000_c2c'), None, False),
+    ]
+    cmp_tr = []
+    for label, n_st, a2, e2, a3, e3, a5, e5, show_ex in cmp_rows:
+        n_txt = str(int(n_st)) if n_st is not None else '—'
+        cmp_tr.append(
+            '<tr><td><b>%s</b></td><td class="r mono">%s</td>%s%s%s</tr>'
+            % (esc(label), n_txt,
+               _oos_pair_cell(a2, e2, show_ex),
+               _oos_pair_cell(a3, e3, show_ex),
+               _oos_pair_cell(a5, e5, show_ex))
+        )
+    cmp_tbl = (
+        '<div class="tw" style="margin-top:8px"><table>'
+        '<tr><th>组合</th><th class="r">已结期数</th>'
+        '<th class="r">fwd2 绝对 / 超额</th><th class="r">fwd3 绝对 / 超额</th><th class="r">fwd5 绝对 / 超额</th></tr>'
+        '%s</table></div>' % ''.join(cmp_tr)
+    )
+
+    recent = sorted(hybrid_recs, key=lambda x: str(x.get('trade_date') or ''), reverse=True)[:20]
+    det_tr = []
+    for r in recent:
+        td_s = esc(r.get('trade_date') or '')
+        bear_v = r.get('bear')
+        mode_s = esc(r.get('rot_mode') or '—')
+        reg_s = ('熊' if bear_v is True else ('牛' if bear_v is False else '—'))
+        st_txt = '%s · %s' % (reg_s, mode_s)
+        t1_nm = esc(r.get('top1_name') or '—')
+        t1_cd = esc(r.get('top1_code') or '')
+        t1_lbl = ('%s <span class="sub mono">%s</span>' % (t1_nm, t1_cd)) if t1_cd else t1_nm
+        gap_v = r.get('top1_open_gap_pct')
+        gap_cell = ('<td class="r mono">%s</td>' % _oos_pct_span(gap_v)) if gap_v is not None else '<td class="r mono flat">—</td>'
+        t2_f2 = (r.get('top2_ew') or {}).get('fwd2')
+        t2_cell = ('<td class="r mono">%s</td>' % _oos_pct_span(t2_f2)) if t2_f2 is not None else '<td class="r mono flat">待结</td>'
+        p_f2 = (r.get('pool_ew') or {}).get('fwd2')
+        p_cell = ('<td class="r mono">%s</td>' % _oos_pct_span(p_f2)) if p_f2 is not None else '<td class="r mono flat">待结</td>'
+        det_tr.append(
+            '<tr><td class="mono">%s</td><td>%s</td><td>%s</td>%s%s%s%s%s%s</tr>'
+            % (td_s, st_txt, t1_lbl, gap_cell,
+               _oos_daily_fwd_cell(r, 'fwd2'),
+               _oos_daily_fwd_cell(r, 'fwd3'),
+               _oos_daily_fwd_cell(r, 'fwd5'),
+               t2_cell, p_cell)
+        )
+    det_tbl = (
+        '<div class="sub" style="margin:12px 0 4px"><b>逐日明细（近 %d 个 HYBRID 交易日，按信号日倒序）</b>'
+        '<span class="mob-tip" style="color:#b45309">← 表格可左右滑动 →</span></div>'
+        '<div class="tw"><table>'
+        '<tr><th>信号日</th><th>状态</th><th>Top1 标的</th><th class="r">T+1 开盘跳空</th>'
+        '<th class="r">Top1 fwd2</th><th class="r">Top1 fwd3</th><th class="r">Top1 fwd5</th>'
+        '<th class="r">Top2(fwd2)</th><th class="r">池等权 fwd2</th></tr>'
+        '%s</table></div>' % (len(det_tr), ''.join(det_tr))
+    )
+    return '<h2>四、真样本外实盘追踪台账（OOS · HYBRID）</h2>' + sub_line + kpi + cmp_tbl + det_tbl
+
+
+def render(data_dir, narrative_path, out_path, oos_path=None):
     market = load(os.path.join(data_dir, 'market.json'))
     picks = load(os.path.join(data_dir, 'picks.json'), [])
     scored = load(os.path.join(data_dir, 'scored.json'), [])
     dropped = load(os.path.join(data_dir, 'dropped.json'), [])
     picks_market = load(os.path.join(data_dir, 'picks_market.json'), [])
     narr = load(narrative_path)
+    oos = load_oos_ledger(oos_path)
     css = open(os.path.join(BASE, 'template.css'), encoding='utf-8').read()
 
     td = market.get('trade_date') or os.path.basename(data_dir.rstrip('/\\'))
@@ -1739,6 +1917,10 @@ def render(data_dir, narrative_path, out_path):
                  render_icepoint(ice or {}), 'fold-sec'),
             render_pool_hits(market, load_pool()),
     ])
+    _oos_html = render_oos_ledger(oos)
+    if _oos_html:
+        body.append(fold('四、真样本外实盘追踪台账（OOS · HYBRID）',
+                         _oos_html, 'fold-sec'))
     if SHOW_MARKET_TOP5:
         body.append(render_market_picks(picks_market))
     body.append(fold('六、新版超跌反弹 v2（全市场，展示策略）',
@@ -1767,8 +1949,9 @@ def main():
     ap.add_argument('--data', required=True, help='out/<YYYYMMDD> 目录')
     ap.add_argument('--narrative', required=True, help='文案 narrative.json')
     ap.add_argument('--out', required=True, help='输出 HTML 路径')
+    ap.add_argument('--oos', default=None, help='可选：覆盖 OOS 台账 JSON 路径')
     a = ap.parse_args()
-    render(a.data, a.narrative, a.out)
+    render(a.data, a.narrative, a.out, oos_path=a.oos)
     return 0
 
 

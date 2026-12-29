@@ -1551,6 +1551,27 @@ def sync_dash_chardata(repo):
                 pool_ok = 1
         except Exception as e:
             log('观察池副本同步失败（不影响出数）：%r' % e)
+        # 2026-12-29: 方向 4 · 真样本外（OOS）实盘追踪台账自动更新（fail-open，不阻断发布）
+        try:
+            _oos_hist = '/opt/stock-automation/scanner/data/history_daily'
+            _oos_py = os.path.join(BASE, 'ops', 'oos_ledger.py')
+            if os.path.isdir(_oos_hist) and os.path.exists(_oos_py):
+                import importlib.util as _ilu
+                _spec = _ilu.spec_from_file_location('oos_ledger', _oos_py)
+                _mod = _ilu.module_from_spec(_spec)
+                _spec.loader.exec_module(_mod)
+                _res = _mod.build_ledger(
+                    daily_dir=os.path.join(repo, 'daily'),
+                    hist_dir=_oos_hist,
+                    out_path=os.path.join(out_dir, 'oos_ledger.json'),
+                )
+                if _res:
+                    _s_all = (_res.get('summary') or {}).get('hybrid_oos', {}).get('all') or {}
+                    _n_h = (_res.get('meta') or {}).get('n_records_hybrid') or 0
+                    _n_f2 = ((_s_all.get('horizons') or {}).get('fwd2') or {}).get('n_settled') or 0
+                    log('OOS 实盘台账已更新（HYBRID %d 期 / fwd2 已结 %d）' % (_n_h, _n_f2))
+        except Exception as e:
+            log('OOS 实盘台账更新失败（不影响出数）：%r' % e)
         log('看板股性副本已同步 data/（股性 %d 只 / 妖 %d 只 / 观察池 %s）' % (len(rows), len(yao), '已同步' if pool_ok else '跳过'))
     except Exception as e:
         log('看板股性副本同步失败（不影响出数）：%r' % e)
