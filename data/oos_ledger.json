@@ -1,0 +1,3445 @@
+{
+  "meta": {
+    "generated_at": "2026-12-30T01:05:32+08:00",
+    "latest_hist_date": "20261229",
+    "start_date": "20261227",
+    "archive_start": "20260930",
+    "price_basis": "T+1 Open (excl. one-word limit-up) -> T+k VWAP (pct_chg chained adj, pre-cost)",
+    "n_pool_codes": 78,
+    "n_records_hybrid": 2,
+    "n_records_archive": 59
+  },
+  "summary": {
+    "hybrid_oos": {
+      "all": {
+        "n_signals": 2,
+        "n_buyable_top1": 1,
+        "n_one_word_top1": 0,
+        "n_suspended_top1": 0,
+        "n_pending_top1": 1,
+        "horizons": {
+          "fwd2": {
+            "n_settled": 0,
+            "n_settled_top2": 0,
+            "n_settled_top5": 0,
+            "n_settled_pool": 0,
+            "n_settled_csi": 0,
+            "top1_abs": null,
+            "top1_ex_pool": null,
+            "top1_ex_csi1000": null,
+            "top2_abs": null,
+            "top2_ex_pool": null,
+            "top5_abs": null,
+            "top5_ex_pool": null,
+            "pool_ew": null,
+            "csi1000_c2c": null,
+            "rank_ic_mean": null,
+            "rank_ic_60d": null,
+            "rank_ic_n": 0
+          },
+          "fwd3": {
+            "n_settled": 0,
+            "n_settled_top2": 0,
+            "n_settled_top5": 0,
+            "n_settled_pool": 0,
+            "n_settled_csi": 0,
+            "top1_abs": null,
+            "top1_ex_pool": null,
+            "top1_ex_csi1000": null,
+            "top2_abs": null,
+            "top2_ex_pool": null,
+            "top5_abs": null,
+            "top5_ex_pool": null,
+            "pool_ew": null,
+            "csi1000_c2c": null,
+            "rank_ic_mean": null,
+            "rank_ic_60d": null,
+            "rank_ic_n": 0
+          },
+          "fwd5": {
+            "n_settled": 0,
+            "n_settled_top2": 0,
+            "n_settled_top5": 0,
+            "n_settled_pool": 0,
+            "n_settled_csi": 0,
+            "top1_abs": null,
+            "top1_ex_pool": null,
+            "top1_ex_csi1000": null,
+            "top2_abs": null,
+            "top2_ex_pool": null,
+            "top5_abs": null,
+            "top5_ex_pool": null,
+            "pool_ew": null,
+            "csi1000_c2c": null,
+            "rank_ic_mean": null,
+            "rank_ic_60d": null,
+            "rank_ic_n": 0
+          }
+        },
+        "risk_fwd2": {
+          "n_settled": 0,
+          "win_rate_abs": null,
+          "win_rate_ex_pool": null,
+          "ge10_count": 0,
+          "ge10_rate": null,
+          "p05": null,
+          "worst": null
+        }
+      },
+      "bear": {
+        "n_signals": 2,
+        "n_buyable_top1": 1,
+        "n_one_word_top1": 0,
+        "n_suspended_top1": 0,
+        "n_pending_top1": 1,
+        "horizons": {
+          "fwd2": {
+            "n_settled": 0,
+            "n_settled_top2": 0,
+            "n_settled_top5": 0,
+            "n_settled_pool": 0,
+            "n_settled_csi": 0,
+            "top1_abs": null,
+            "top1_ex_pool": null,
+            "top1_ex_csi1000": null,
+            "top2_abs": null,
+            "top2_ex_pool": null,
+            "top5_abs": null,
+            "top5_ex_pool": null,
+            "pool_ew": null,
+            "csi1000_c2c": null,
+            "rank_ic_mean": null,
+            "rank_ic_60d": null,
+            "rank_ic_n": 0
+          },
+          "fwd3": {
+            "n_settled": 0,
+            "n_settled_top2": 0,
+            "n_settled_top5": 0,
+            "n_settled_pool": 0,
+            "n_settled_csi": 0,
+            "top1_abs": null,
+            "top1_ex_pool": null,
+            "top1_ex_csi1000": null,
+            "top2_abs": null,
+            "top2_ex_pool": null,
+            "top5_abs": null,
+            "top5_ex_pool": null,
+            "pool_ew": null,
+            "csi1000_c2c": null,
+            "rank_ic_mean": null,
+            "rank_ic_60d": null,
+            "rank_ic_n": 0
+          },
+          "fwd5": {
+            "n_settled": 0,
+            "n_settled_top2": 0,
+            "n_settled_top5": 0,
+            "n_settled_pool": 0,
+            "n_settled_csi": 0,
+            "top1_abs": null,
+            "top1_ex_pool": null,
+            "top1_ex_csi1000": null,
+            "top2_abs": null,
+            "top2_ex_pool": null,
+            "top5_abs": null,
+            "top5_ex_pool": null,
+            "pool_ew": null,
+            "csi1000_c2c": null,
+            "rank_ic_mean": null,
+            "rank_ic_60d": null,
+            "rank_ic_n": 0
+          }
+        },
+        "risk_fwd2": {
+          "n_settled": 0,
+          "win_rate_abs": null,
+          "win_rate_ex_pool": null,
+          "ge10_count": 0,
+          "ge10_rate": null,
+          "p05": null,
+          "worst": null
+        }
+      },
+      "bull": {
+        "n_signals": 0,
+        "n_buyable_top1": 0,
+        "n_one_word_top1": 0,
+        "n_suspended_top1": 0,
+        "n_pending_top1": 0,
+        "horizons": {
+          "fwd2": {
+            "n_settled": 0,
+            "n_settled_top2": 0,
+            "n_settled_top5": 0,
+            "n_settled_pool": 0,
+            "n_settled_csi": 0,
+            "top1_abs": null,
+            "top1_ex_pool": null,
+            "top1_ex_csi1000": null,
+            "top2_abs": null,
+            "top2_ex_pool": null,
+            "top5_abs": null,
+            "top5_ex_pool": null,
+            "pool_ew": null,
+            "csi1000_c2c": null,
+            "rank_ic_mean": null,
+            "rank_ic_60d": null,
+            "rank_ic_n": 0
+          },
+          "fwd3": {
+            "n_settled": 0,
+            "n_settled_top2": 0,
+            "n_settled_top5": 0,
+            "n_settled_pool": 0,
+            "n_settled_csi": 0,
+            "top1_abs": null,
+            "top1_ex_pool": null,
+            "top1_ex_csi1000": null,
+            "top2_abs": null,
+            "top2_ex_pool": null,
+            "top5_abs": null,
+            "top5_ex_pool": null,
+            "pool_ew": null,
+            "csi1000_c2c": null,
+            "rank_ic_mean": null,
+            "rank_ic_60d": null,
+            "rank_ic_n": 0
+          },
+          "fwd5": {
+            "n_settled": 0,
+            "n_settled_top2": 0,
+            "n_settled_top5": 0,
+            "n_settled_pool": 0,
+            "n_settled_csi": 0,
+            "top1_abs": null,
+            "top1_ex_pool": null,
+            "top1_ex_csi1000": null,
+            "top2_abs": null,
+            "top2_ex_pool": null,
+            "top5_abs": null,
+            "top5_ex_pool": null,
+            "pool_ew": null,
+            "csi1000_c2c": null,
+            "rank_ic_mean": null,
+            "rank_ic_60d": null,
+            "rank_ic_n": 0
+          }
+        },
+        "risk_fwd2": {
+          "n_settled": 0,
+          "win_rate_abs": null,
+          "win_rate_ex_pool": null,
+          "ge10_count": 0,
+          "ge10_rate": null,
+          "p05": null,
+          "worst": null
+        }
+      }
+    },
+    "archive_all": {
+      "n_signals": 59,
+      "n_buyable_top1": 58,
+      "n_one_word_top1": 0,
+      "n_suspended_top1": 0,
+      "n_pending_top1": 1,
+      "horizons": {
+        "fwd2": {
+          "n_settled": 57,
+          "n_settled_top2": 57,
+          "n_settled_top5": 57,
+          "n_settled_pool": 57,
+          "n_settled_csi": 57,
+          "top1_abs": 0.68,
+          "top1_ex_pool": 0.313,
+          "top1_ex_csi1000": 1.199,
+          "top2_abs": 0.609,
+          "top2_ex_pool": 0.242,
+          "top5_abs": 0.266,
+          "top5_ex_pool": -0.1,
+          "pool_ew": 0.367,
+          "csi1000_c2c": -0.52,
+          "rank_ic_mean": 0.0128,
+          "rank_ic_60d": 0.0128,
+          "rank_ic_n": 57
+        },
+        "fwd3": {
+          "n_settled": 56,
+          "n_settled_top2": 56,
+          "n_settled_top5": 56,
+          "n_settled_pool": 56,
+          "n_settled_csi": 56,
+          "top1_abs": -0.003,
+          "top1_ex_pool": -0.285,
+          "top1_ex_csi1000": 0.89,
+          "top2_abs": -0.259,
+          "top2_ex_pool": -0.542,
+          "top5_abs": -0.42,
+          "top5_ex_pool": -0.703,
+          "pool_ew": 0.283,
+          "csi1000_c2c": -0.893,
+          "rank_ic_mean": -0.02,
+          "rank_ic_60d": -0.02,
+          "rank_ic_n": 56
+        },
+        "fwd5": {
+          "n_settled": 54,
+          "n_settled_top2": 54,
+          "n_settled_top5": 54,
+          "n_settled_pool": 54,
+          "n_settled_csi": 54,
+          "top1_abs": -0.691,
+          "top1_ex_pool": -0.913,
+          "top1_ex_csi1000": 0.653,
+          "top2_abs": -1.239,
+          "top2_ex_pool": -1.461,
+          "top5_abs": -1.898,
+          "top5_ex_pool": -2.119,
+          "pool_ew": 0.222,
+          "csi1000_c2c": -1.344,
+          "rank_ic_mean": -0.0373,
+          "rank_ic_60d": -0.0373,
+          "rank_ic_n": 54
+        }
+      },
+      "risk_fwd2": {
+        "n_settled": 57,
+        "win_rate_abs": 61.4,
+        "win_rate_ex_pool": 52.63,
+        "ge10_count": 1,
+        "ge10_rate": 1.75,
+        "p05": -5.955,
+        "worst": -9.808
+      }
+    }
+  },
+  "records": [
+    {
+      "trade_date": "20260930",
+      "is_hybrid_oos": false,
+      "bear": null,
+      "rot_mode": "",
+      "bull_rs_rerank": false,
+      "top1_code": "688313.SH",
+      "top1_name": "仕佳光子",
+      "top1_score": 95.2,
+      "top1_status": "ok",
+      "top1_buyable": true,
+      "top1_unbuyable_reason": null,
+      "top1_open_gap_pct": -10.7,
+      "top1": {
+        "fwd2": -5.896,
+        "fwd3": -6.857,
+        "fwd5": -8.78
+      },
+      "top2_ew": {
+        "fwd2": -7.797,
+        "fwd3": -8.261,
+        "fwd5": -10.101
+      },
+      "top5_ew": {
+        "fwd2": -8.548,
+        "fwd3": -9.368,
+        "fwd5": -10.126
+      },
+      "pool_ew": {
+        "fwd2": -3.401,
+        "fwd3": -2.355,
+        "fwd5": -3.709
+      },
+      "csi1000_c2c": {
+        "fwd2": -1.958,
+        "fwd3": -3.8,
+        "fwd5": -5.393
+      },
+      "rank_ic": {
+        "fwd2": -0.2393,
+        "fwd3": -0.2791,
+        "fwd5": -0.0617
+      },
+      "top2_codes": [
+        "688313.SH",
+        "300442.SZ"
+      ],
+      "top2_names": [
+        "仕佳光子",
+        "润泽科技"
+      ],
+      "top5_count": 5
+    },
+    {
+      "trade_date": "20261008",
+      "is_hybrid_oos": false,
+      "bear": null,
+      "rot_mode": "",
+      "bull_rs_rerank": false,
+      "top1_code": "605196.SH",
+      "top1_name": "华通线缆",
+      "top1_score": 83.3,
+      "top1_status": "ok",
+      "top1_buyable": true,
+      "top1_unbuyable_reason": null,
+      "top1_open_gap_pct": -0.353,
+      "top1": {
+        "fwd2": -6.191,
+        "fwd3": -6.973,
+        "fwd5": -11.773
+      },
+      "top2_ew": {
+        "fwd2": -4.088,
+        "fwd3": -6.2,
+        "fwd5": -8.007
+      },
+      "top5_ew": {
+        "fwd2": -3.611,
+        "fwd3": -7.386,
+        "fwd5": -8.644
+      },
+      "pool_ew": {
+        "fwd2": 0.366,
+        "fwd3": -1.584,
+        "fwd5": -4.497
+      },
+      "csi1000_c2c": {
+        "fwd2": -1.641,
+        "fwd3": -1.616,
+        "fwd5": -6.443
+      },
+      "rank_ic": {
+        "fwd2": -0.1693,
+        "fwd3": -0.622,
+        "fwd5": -0.4309
+      },
+      "top2_codes": [
+        "605196.SH",
+        "300765.SZ"
+      ],
+      "top2_names": [
+        "华通线缆",
+        "石药创新"
+      ],
+      "top5_count": 5
+    },
+    {
+      "trade_date": "20261009",
+      "is_hybrid_oos": false,
+      "bear": null,
+      "rot_mode": "",
+      "bull_rs_rerank": false,
+      "top1_code": "601899.SH",
+      "top1_name": "紫金矿业",
+      "top1_score": 104.5,
+      "top1_status": "ok",
+      "top1_buyable": true,
+      "top1_unbuyable_reason": null,
+      "top1_open_gap_pct": 0.649,
+      "top1": {
+        "fwd2": -2.621,
+        "fwd3": -2.974,
+        "fwd5": -3.841
+      },
+      "top2_ew": {
+        "fwd2": -1.494,
+        "fwd3": -1.63,
+        "fwd5": 0.017
+      },
+      "top5_ew": {
+        "fwd2": -4.704,
+        "fwd3": -4.335,
+        "fwd5": -6.025
+      },
+      "pool_ew": {
+        "fwd2": -3.189,
+        "fwd3": -2.644,
+        "fwd5": -6.031
+      },
+      "csi1000_c2c": {
+        "fwd2": -1.854,
+        "fwd3": -3.504,
+        "fwd5": -6.623
+      },
+      "rank_ic": {
+        "fwd2": -0.3268,
+        "fwd3": -0.2717,
+        "fwd5": -0.1847
+      },
+      "top2_codes": [
+        "601899.SH",
+        "000975.SZ"
+      ],
+      "top2_names": [
+        "紫金矿业",
+        "山金国际"
+      ],
+      "top5_count": 5
+    },
+    {
+      "trade_date": "20261012",
+      "is_hybrid_oos": false,
+      "bear": null,
+      "rot_mode": "",
+      "bull_rs_rerank": false,
+      "top1_code": "300760.SZ",
+      "top1_name": "迈瑞医疗",
+      "top1_score": 85.3,
+      "top1_status": "ok",
+      "top1_buyable": true,
+      "top1_unbuyable_reason": null,
+      "top1_open_gap_pct": -0.602,
+      "top1": {
+        "fwd2": 0.048,
+        "fwd3": 0.826,
+        "fwd5": 2.804
+      },
+      "top2_ew": {
+        "fwd2": -2.776,
+        "fwd3": -3.233,
+        "fwd5": -4.246
+      },
+      "top5_ew": {
+        "fwd2": -0.768,
+        "fwd3": -2.771,
+        "fwd5": -4.315
+      },
+      "pool_ew": {
+        "fwd2": 1.907,
+        "fwd3": -1.79,
+        "fwd5": -3.491
+      },
+      "csi1000_c2c": {
+        "fwd2": -1.656,
+        "fwd3": -4.883,
+        "fwd5": -4.603
+      },
+      "rank_ic": {
+        "fwd2": -0.2594,
+        "fwd3": -0.179,
+        "fwd5": 0.2692
+      },
+      "top2_codes": [
+        "300760.SZ",
+        "002264.SZ"
+      ],
+      "top2_names": [
+        "迈瑞医疗",
+        "新华都"
+      ],
+      "top5_count": 5
+    },
+    {
+      "trade_date": "20261013",
+      "is_hybrid_oos": false,
+      "bear": null,
+      "rot_mode": "",
+      "bull_rs_rerank": false,
+      "top1_code": "603127.SH",
+      "top1_name": "昭衍新药",
+      "top1_score": 89.8,
+      "top1_status": "ok",
+      "top1_buyable": true,
+      "top1_unbuyable_reason": null,
+      "top1_open_gap_pct": -0.615,
+      "top1": {
+        "fwd2": 1.06,
+        "fwd3": 0.638,
+        "fwd5": -2.552
+      },
+      "top2_ew": {
+        "fwd2": 1.157,
+        "fwd3": 1.567,
+        "fwd5": -0.165
+      },
+      "top5_ew": {
+        "fwd2": 1.905,
+        "fwd3": 3.263,
+        "fwd5": 0.753
+      },
+      "pool_ew": {
+        "fwd2": -4.139,
+        "fwd3": -4.266,
+        "fwd5": -4.388
+      },
+      "csi1000_c2c": {
+        "fwd2": -4.906,
+        "fwd3": -4.859,
+        "fwd5": -3.65
+      },
+      "rank_ic": {
+        "fwd2": 0.228,
+        "fwd3": 0.3261,
+        "fwd5": 0.3345
+      },
+      "top2_codes": [
+        "603127.SH",
+        "300760.SZ"
+      ],
+      "top2_names": [
+        "昭衍新药",
+        "迈瑞医疗"
+      ],
+      "top5_count": 5
+    },
+    {
+      "trade_date": "20261014",
+      "is_hybrid_oos": false,
+      "bear": null,
+      "rot_mode": "SOFT",
+      "bull_rs_rerank": false,
+      "top1_code": "002264.SZ",
+      "top1_name": "新华都",
+      "top1_score": 104.8,
+      "top1_status": "ok",
+      "top1_buyable": true,
+      "top1_unbuyable_reason": null,
+      "top1_open_gap_pct": -3.205,
+      "top1": {
+        "fwd2": 4.56,
+        "fwd3": -2.484,
+        "fwd5": -2.76
+      },
+      "top2_ew": {
+        "fwd2": 2.498,
+        "fwd3": -0.104,
+        "fwd5": -0.466
+      },
+      "top5_ew": {
+        "fwd2": 1.385,
+        "fwd3": 0.804,
+        "fwd5": -0.305
+      },
+      "pool_ew": {
+        "fwd2": 0.502,
+        "fwd3": -1.107,
+        "fwd5": 2.108
+      },
+      "csi1000_c2c": {
+        "fwd2": -3.233,
+        "fwd3": -2.996,
+        "fwd5": -1.809
+      },
+      "rank_ic": {
+        "fwd2": 0.5524,
+        "fwd3": 0.5149,
+        "fwd5": 0.0258
+      },
+      "top2_codes": [
+        "002264.SZ",
+        "002317.SZ"
+      ],
+      "top2_names": [
+        "新华都",
+        "众生药业"
+      ],
+      "top5_count": 5
+    },
+    {
+      "trade_date": "20261015",
+      "is_hybrid_oos": false,
+      "bear": null,
+      "rot_mode": "FALLBACK",
+      "bull_rs_rerank": false,
+      "top1_code": "300760.SZ",
+      "top1_name": "迈瑞医疗",
+      "top1_score": 89.8,
+      "top1_status": "ok",
+      "top1_buyable": true,
+      "top1_unbuyable_reason": null,
+      "top1_open_gap_pct": -0.299,
+      "top1": {
+        "fwd2": 1.878,
+        "fwd3": 0.87,
+        "fwd5": 3.433
+      },
+      "top2_ew": {
+        "fwd2": -0.624,
+        "fwd3": -1.949,
+        "fwd5": -2.924
+      },
+      "top5_ew": {
+        "fwd2": -1.627,
+        "fwd3": -1.547,
+        "fwd5": -3.789
+      },
+      "pool_ew": {
+        "fwd2": -2.354,
+        "fwd3": -0.875,
+        "fwd5": -1.649
+      },
+      "csi1000_c2c": {
+        "fwd2": 0.294,
+        "fwd3": 1.321,
+        "fwd5": -1.503
+      },
+      "rank_ic": {
+        "fwd2": 0.3742,
+        "fwd3": 0.287,
+        "fwd5": 0.3195
+      },
+      "top2_codes": [
+        "300760.SZ",
+        "002264.SZ"
+      ],
+      "top2_names": [
+        "迈瑞医疗",
+        "新华都"
+      ],
+      "top5_count": 5
+    },
+    {
+      "trade_date": "20261016",
+      "is_hybrid_oos": false,
+      "bear": null,
+      "rot_mode": "SOFT",
+      "bull_rs_rerank": false,
+      "top1_code": "000975.SZ",
+      "top1_name": "山金国际",
+      "top1_score": 96.9,
+      "top1_status": "ok",
+      "top1_buyable": true,
+      "top1_unbuyable_reason": null,
+      "top1_open_gap_pct": -1.137,
+      "top1": {
+        "fwd2": -0.286,
+        "fwd3": -0.08,
+        "fwd5": -5.088
+      },
+      "top2_ew": {
+        "fwd2": 0.323,
+        "fwd3": 1.376,
+        "fwd5": 0.073
+      },
+      "top5_ew": {
+        "fwd2": -0.059,
+        "fwd3": 0.683,
+        "fwd5": -4.346
+      },
+      "pool_ew": {
+        "fwd2": 1.6,
+        "fwd3": 3.378,
+        "fwd5": -1.827
+      },
+      "csi1000_c2c": {
+        "fwd2": 1.271,
+        "fwd3": 1.471,
+        "fwd5": 0.787
+      },
+      "rank_ic": {
+        "fwd2": -0.0184,
+        "fwd3": -0.1697,
+        "fwd5": 0.0958
+      },
+      "top2_codes": [
+        "000975.SZ",
+        "300760.SZ"
+      ],
+      "top2_names": [
+        "山金国际",
+        "迈瑞医疗"
+      ],
+      "top5_count": 5
+    },
+    {
+      "trade_date": "20261019",
+      "is_hybrid_oos": false,
+      "bear": null,
+      "rot_mode": "SOFT",
+      "bull_rs_rerank": false,
+      "top1_code": "300760.SZ",
+      "top1_name": "迈瑞医疗",
+      "top1_score": 115.4,
+      "top1_status": "ok",
+      "top1_buyable": true,
+      "top1_unbuyable_reason": null,
+      "top1_open_gap_pct": -0.501,
+      "top1": {
+        "fwd2": 2.641,
+        "fwd3": 3.302,
+        "fwd5": 9.35
+      },
+      "top2_ew": {
+        "fwd2": 0.976,
+        "fwd3": -0.101,
+        "fwd5": 3.151
+      },
+      "top5_ew": {
+        "fwd2": -1.648,
+        "fwd3": -4.697,
+        "fwd5": -6.452
+      },
+      "pool_ew": {
+        "fwd2": 3.377,
+        "fwd3": 0.724,
+        "fwd5": 0.808
+      },
+      "csi1000_c2c": {
+        "fwd2": 1.224,
+        "fwd3": -1.792,
+        "fwd5": -1.008
+      },
+      "rank_ic": {
+        "fwd2": -0.1695,
+        "fwd3": -0.0855,
+        "fwd5": 0.0819
+      },
+      "top2_codes": [
+        "300760.SZ",
+        "002317.SZ"
+      ],
+      "top2_names": [
+        "迈瑞医疗",
+        "众生药业"
+      ],
+      "top5_count": 5
+    },
+    {
+      "trade_date": "20261020",
+      "is_hybrid_oos": false,
+      "bear": null,
+      "rot_mode": "SOFT",
+      "bull_rs_rerank": false,
+      "top1_code": "300760.SZ",
+      "top1_name": "迈瑞医疗",
+      "top1_score": 123.8,
+      "top1_status": "ok",
+      "top1_buyable": true,
+      "top1_unbuyable_reason": null,
+      "top1_open_gap_pct": 0.082,
+      "top1": {
+        "fwd2": 1.363,
+        "fwd3": 3.066,
+        "fwd5": 6.499
+      },
+      "top2_ew": {
+        "fwd2": -2.405,
+        "fwd3": -3.844,
+        "fwd5": -2.161
+      },
+      "top5_ew": {
+        "fwd2": -1.396,
+        "fwd3": -1.971,
+        "fwd5": -1.08
+      },
+      "pool_ew": {
+        "fwd2": -2.049,
+        "fwd3": -4.715,
+        "fwd5": -2.889
+      },
+      "csi1000_c2c": {
+        "fwd2": -2.788,
+        "fwd3": -0.478,
+        "fwd5": -5.02
+      },
+      "rank_ic": {
+        "fwd2": 0.1079,
+        "fwd3": 0.1631,
+        "fwd5": 0.2009
+      },
+      "top2_codes": [
+        "300760.SZ",
+        "603127.SH"
+      ],
+      "top2_names": [
+        "迈瑞医疗",
+        "昭衍新药"
+      ],
+      "top5_count": 5
+    },
+    {
+      "trade_date": "20261021",
+      "is_hybrid_oos": false,
+      "bear": null,
+      "rot_mode": "THEME",
+      "bull_rs_rerank": false,
+      "top1_code": "001201.SZ",
+      "top1_name": "东瑞股份",
+      "top1_score": 61.4,
+      "top1_status": "ok",
+      "top1_buyable": true,
+      "top1_unbuyable_reason": null,
+      "top1_open_gap_pct": 0.063,
+      "top1": {
+        "fwd2": -3.358,
+        "fwd3": -5.547,
+        "fwd5": -7.473
+      },
+      "top2_ew": {
+        "fwd2": -1.834,
+        "fwd3": -2.948,
+        "fwd5": -4.435
+      },
+      "top5_ew": {
+        "fwd2": -4.263,
+        "fwd3": -2.734,
+        "fwd5": -4.31
+      },
+      "pool_ew": {
+        "fwd2": -4.695,
+        "fwd3": -2.018,
+        "fwd5": -3.083
+      },
+      "csi1000_c2c": {
+        "fwd2": -0.674,
+        "fwd3": -2.205,
+        "fwd5": -2.982
+      },
+      "rank_ic": {
+        "fwd2": 0.2568,
+        "fwd3": 0.1833,
+        "fwd5": 0.1508
+      },
+      "top2_codes": [
+        "001201.SZ",
+        "605296.SH"
+      ],
+      "top2_names": [
+        "东瑞股份",
+        "神农集团"
+      ],
+      "top5_count": 5
+    },
+    {
+      "trade_date": "20261022",
+      "is_hybrid_oos": false,
+      "bear": null,
+      "rot_mode": "FALLBACK",
+      "bull_rs_rerank": false,
+      "top1_code": "300760.SZ",
+      "top1_name": "迈瑞医疗",
+      "top1_score": 93.8,
+      "top1_status": "ok",
+      "top1_buyable": true,
+      "top1_unbuyable_reason": null,
+      "top1_open_gap_pct": 0.0,
+      "top1": {
+        "fwd2": 6.569,
+        "fwd3": 5.776,
+        "fwd5": 4.166
+      },
+      "top2_ew": {
+        "fwd2": 6.374,
+        "fwd3": 11.377,
+        "fwd5": 8.281
+      },
+      "top5_ew": {
+        "fwd2": 6.715,
+        "fwd3": 4.091,
+        "fwd5": -3.333
+      },
+      "pool_ew": {
+        "fwd2": 3.651,
+        "fwd3": 2.775,
+        "fwd5": 1.389
+      },
+      "csi1000_c2c": {
+        "fwd2": 0.798,
+        "fwd3": -2.297,
+        "fwd5": -3.033
+      },
+      "rank_ic": {
+        "fwd2": 0.2379,
+        "fwd3": 0.0977,
+        "fwd5": 0.048
+      },
+      "top2_codes": [
+        "300760.SZ",
+        "600558.SH"
+      ],
+      "top2_names": [
+        "迈瑞医疗",
+        "大西洋"
+      ],
+      "top5_count": 5
+    },
+    {
+      "trade_date": "20261023",
+      "is_hybrid_oos": false,
+      "bear": null,
+      "rot_mode": "THEME",
+      "bull_rs_rerank": false,
+      "top1_code": "688017.SH",
+      "top1_name": "绿的谐波",
+      "top1_score": 74.8,
+      "top1_status": "ok",
+      "top1_buyable": true,
+      "top1_unbuyable_reason": null,
+      "top1_open_gap_pct": -1.897,
+      "top1": {
+        "fwd2": 0.292,
+        "fwd3": 2.621,
+        "fwd5": -3.543
+      },
+      "top2_ew": {
+        "fwd2": 0.241,
+        "fwd3": 2.84,
+        "fwd5": -4.639
+      },
+      "top5_ew": {
+        "fwd2": 1.349,
+        "fwd3": 0.588,
+        "fwd5": -4.441
+      },
+      "pool_ew": {
+        "fwd2": -1.103,
+        "fwd3": -1.371,
+        "fwd5": -5.801
+      },
+      "csi1000_c2c": {
+        "fwd2": -4.564,
+        "fwd3": -2.323,
+        "fwd5": -8.513
+      },
+      "rank_ic": {
+        "fwd2": 0.1948,
+        "fwd3": 0.2091,
+        "fwd5": 0.2271
+      },
+      "top2_codes": [
+        "688017.SH",
+        "002979.SZ"
+      ],
+      "top2_names": [
+        "绿的谐波",
+        "雷赛智能"
+      ],
+      "top5_count": 5
+    },
+    {
+      "trade_date": "20261026",
+      "is_hybrid_oos": false,
+      "bear": null,
+      "rot_mode": "SOFT",
+      "bull_rs_rerank": false,
+      "top1_code": "300760.SZ",
+      "top1_name": "迈瑞医疗",
+      "top1_score": 115.1,
+      "top1_status": "ok",
+      "top1_buyable": true,
+      "top1_unbuyable_reason": null,
+      "top1_open_gap_pct": -0.996,
+      "top1": {
+        "fwd2": -3.661,
+        "fwd3": -2.047,
+        "fwd5": 0.267
+      },
+      "top2_ew": {
+        "fwd2": -3.425,
+        "fwd3": -4.079,
+        "fwd5": -2.989
+      },
+      "top5_ew": {
+        "fwd2": -0.383,
+        "fwd3": -0.844,
+        "fwd5": -3.263
+      },
+      "pool_ew": {
+        "fwd2": -1.354,
+        "fwd3": -2.442,
+        "fwd5": -5.96
+      },
+      "csi1000_c2c": {
+        "fwd2": -0.794,
+        "fwd3": -3.8,
+        "fwd5": -4.546
+      },
+      "rank_ic": {
+        "fwd2": 0.2284,
+        "fwd3": 0.2535,
+        "fwd5": 0.4206
+      },
+      "top2_codes": [
+        "300760.SZ",
+        "688050.SH"
+      ],
+      "top2_names": [
+        "迈瑞医疗",
+        "爱博医疗"
+      ],
+      "top5_count": 5
+    },
+    {
+      "trade_date": "20261027",
+      "is_hybrid_oos": false,
+      "bear": null,
+      "rot_mode": "FALLBACK",
+      "bull_rs_rerank": false,
+      "top1_code": "300760.SZ",
+      "top1_name": "迈瑞医疗",
+      "top1_score": 89.3,
+      "top1_status": "ok",
+      "top1_buyable": true,
+      "top1_unbuyable_reason": null,
+      "top1_open_gap_pct": -0.45,
+      "top1": {
+        "fwd2": 0.67,
+        "fwd3": 2.01,
+        "fwd5": 4.292
+      },
+      "top2_ew": {
+        "fwd2": 7.698,
+        "fwd3": 8.191,
+        "fwd5": 3.871
+      },
+      "top5_ew": {
+        "fwd2": 0.886,
+        "fwd3": 0.476,
+        "fwd5": 0.551
+      },
+      "pool_ew": {
+        "fwd2": 0.098,
+        "fwd3": -3.386,
+        "fwd5": -3.104
+      },
+      "csi1000_c2c": {
+        "fwd2": -0.753,
+        "fwd3": -4.138,
+        "fwd5": -3.204
+      },
+      "rank_ic": {
+        "fwd2": -0.0792,
+        "fwd3": 0.2154,
+        "fwd5": 0.3022
+      },
+      "top2_codes": [
+        "300760.SZ",
+        "301529.SZ"
+      ],
+      "top2_names": [
+        "迈瑞医疗",
+        "福赛科技"
+      ],
+      "top5_count": 5
+    },
+    {
+      "trade_date": "20261028",
+      "is_hybrid_oos": false,
+      "bear": null,
+      "rot_mode": "THEME",
+      "bull_rs_rerank": false,
+      "top1_code": "688322.SH",
+      "top1_name": "奥比中光",
+      "top1_score": 83.7,
+      "top1_status": "ok",
+      "top1_buyable": true,
+      "top1_unbuyable_reason": null,
+      "top1_open_gap_pct": -2.258,
+      "top1": {
+        "fwd2": -1.828,
+        "fwd3": -4.936,
+        "fwd5": 1.107
+      },
+      "top2_ew": {
+        "fwd2": -5.873,
+        "fwd3": -6.798,
+        "fwd5": -6.784
+      },
+      "top5_ew": {
+        "fwd2": -2.109,
+        "fwd3": -3.566,
+        "fwd5": -5.75
+      },
+      "pool_ew": {
+        "fwd2": -4.736,
+        "fwd3": -4.88,
+        "fwd5": -3.234
+      },
+      "csi1000_c2c": {
+        "fwd2": -6.337,
+        "fwd3": -3.782,
+        "fwd5": -1.008
+      },
+      "rank_ic": {
+        "fwd2": 0.4575,
+        "fwd3": 0.3823,
+        "fwd5": 0.3402
+      },
+      "top2_codes": [
+        "688322.SH",
+        "300454.SZ"
+      ],
+      "top2_names": [
+        "奥比中光",
+        "深信服"
+      ],
+      "top5_count": 5
+    },
+    {
+      "trade_date": "20261029",
+      "is_hybrid_oos": false,
+      "bear": null,
+      "rot_mode": "FALLBACK",
+      "bull_rs_rerank": false,
+      "top1_code": "301529.SZ",
+      "top1_name": "福赛科技",
+      "top1_score": 90.6,
+      "top1_status": "ok",
+      "top1_buyable": true,
+      "top1_unbuyable_reason": null,
+      "top1_open_gap_pct": -2.391,
+      "top1": {
+        "fwd2": -4.59,
+        "fwd3": -7.614,
+        "fwd5": -4.857
+      },
+      "top2_ew": {
+        "fwd2": -0.182,
+        "fwd3": -1.066,
+        "fwd5": -0.17
+      },
+      "top5_ew": {
+        "fwd2": 0.176,
+        "fwd3": 2.016,
+        "fwd5": 4.251
+      },
+      "pool_ew": {
+        "fwd2": 0.518,
+        "fwd3": 0.854,
+        "fwd5": 8.376
+      },
+      "csi1000_c2c": {
+        "fwd2": -0.775,
+        "fwd3": -2.47,
+        "fwd5": 4.254
+      },
+      "rank_ic": {
+        "fwd2": 0.0278,
+        "fwd3": 0.27,
+        "fwd5": 0.0679
+      },
+      "top2_codes": [
+        "301529.SZ",
+        "300760.SZ"
+      ],
+      "top2_names": [
+        "福赛科技",
+        "迈瑞医疗"
+      ],
+      "top5_count": 5
+    },
+    {
+      "trade_date": "20261030",
+      "is_hybrid_oos": false,
+      "bear": null,
+      "rot_mode": "FALLBACK",
+      "bull_rs_rerank": false,
+      "top1_code": "603198.SH",
+      "top1_name": "迎驾贡酒",
+      "top1_score": 99.5,
+      "top1_status": "ok",
+      "top1_buyable": true,
+      "top1_unbuyable_reason": null,
+      "top1_open_gap_pct": 1.484,
+      "top1": {
+        "fwd2": 3.289,
+        "fwd3": 1.632,
+        "fwd5": -0.068
+      },
+      "top2_ew": {
+        "fwd2": 5.205,
+        "fwd3": 2.994,
+        "fwd5": 3.565
+      },
+      "top5_ew": {
+        "fwd2": 3.66,
+        "fwd3": 3.062,
+        "fwd5": 2.578
+      },
+      "pool_ew": {
+        "fwd2": 1.542,
+        "fwd3": 2.935,
+        "fwd5": 7.485
+      },
+      "csi1000_c2c": {
+        "fwd2": 0.974,
+        "fwd3": 5.69,
+        "fwd5": 5.585
+      },
+      "rank_ic": {
+        "fwd2": -0.224,
+        "fwd3": -0.148,
+        "fwd5": -0.148
+      },
+      "top2_codes": [
+        "603198.SH",
+        "000596.SZ"
+      ],
+      "top2_names": [
+        "迎驾贡酒",
+        "古井贡酒"
+      ],
+      "top5_count": 5
+    },
+    {
+      "trade_date": "20261102",
+      "is_hybrid_oos": false,
+      "bear": null,
+      "rot_mode": "SOFT",
+      "bull_rs_rerank": false,
+      "top1_code": "002545.SZ",
+      "top1_name": "东方铁塔",
+      "top1_score": 96.7,
+      "top1_status": "ok",
+      "top1_buyable": true,
+      "top1_unbuyable_reason": null,
+      "top1_open_gap_pct": 0.0,
+      "top1": {
+        "fwd2": 0.819,
+        "fwd3": 5.687,
+        "fwd5": 5.242
+      },
+      "top2_ew": {
+        "fwd2": 0.994,
+        "fwd3": 3.25,
+        "fwd5": 0.64
+      },
+      "top5_ew": {
+        "fwd2": 0.955,
+        "fwd3": 4.919,
+        "fwd5": 3.526
+      },
+      "pool_ew": {
+        "fwd2": 0.582,
+        "fwd3": 6.769,
+        "fwd5": 6.799
+      },
+      "csi1000_c2c": {
+        "fwd2": 2.883,
+        "fwd3": 5.068,
+        "fwd5": 2.692
+      },
+      "rank_ic": {
+        "fwd2": 0.2971,
+        "fwd3": 0.0572,
+        "fwd5": 0.0745
+      },
+      "top2_codes": [
+        "002545.SZ",
+        "000338.SZ"
+      ],
+      "top2_names": [
+        "东方铁塔",
+        "潍柴动力"
+      ],
+      "top5_count": 5
+    },
+    {
+      "trade_date": "20261103",
+      "is_hybrid_oos": false,
+      "bear": null,
+      "rot_mode": "FALLBACK",
+      "bull_rs_rerank": false,
+      "top1_code": "002734.SZ",
+      "top1_name": "利民股份",
+      "top1_score": 80.3,
+      "top1_status": "ok",
+      "top1_buyable": true,
+      "top1_unbuyable_reason": null,
+      "top1_open_gap_pct": 0.0,
+      "top1": {
+        "fwd2": 4.898,
+        "fwd3": 1.448,
+        "fwd5": 0.989
+      },
+      "top2_ew": {
+        "fwd2": 7.497,
+        "fwd3": 3.386,
+        "fwd5": 3.333
+      },
+      "top5_ew": {
+        "fwd2": 8.374,
+        "fwd3": 4.404,
+        "fwd5": 4.278
+      },
+      "pool_ew": {
+        "fwd2": 9.233,
+        "fwd3": 7.413,
+        "fwd5": 10.861
+      },
+      "csi1000_c2c": {
+        "fwd2": 6.894,
+        "fwd3": 4.567,
+        "fwd5": 5.756
+      },
+      "rank_ic": {
+        "fwd2": 0.0164,
+        "fwd3": 0.2282,
+        "fwd5": -0.0655
+      },
+      "top2_codes": [
+        "002734.SZ",
+        "301150.SZ"
+      ],
+      "top2_names": [
+        "利民股份",
+        "中一科技"
+      ],
+      "top5_count": 5
+    },
+    {
+      "trade_date": "20261104",
+      "is_hybrid_oos": false,
+      "bear": null,
+      "rot_mode": "SOFT",
+      "bull_rs_rerank": false,
+      "top1_code": "603115.SH",
+      "top1_name": "海星股份",
+      "top1_score": 96.6,
+      "top1_status": "ok",
+      "top1_buyable": true,
+      "top1_unbuyable_reason": null,
+      "top1_open_gap_pct": -0.777,
+      "top1": {
+        "fwd2": -1.76,
+        "fwd3": -0.565,
+        "fwd5": 4.64
+      },
+      "top2_ew": {
+        "fwd2": -0.205,
+        "fwd3": 0.706,
+        "fwd5": 4.302
+      },
+      "top5_ew": {
+        "fwd2": 2.638,
+        "fwd3": 5.023,
+        "fwd5": 6.201
+      },
+      "pool_ew": {
+        "fwd2": 2.204,
+        "fwd3": 3.888,
+        "fwd5": 5.754
+      },
+      "csi1000_c2c": {
+        "fwd2": -0.099,
+        "fwd3": -0.185,
+        "fwd5": 2.422
+      },
+      "rank_ic": {
+        "fwd2": -0.0033,
+        "fwd3": -0.0955,
+        "fwd5": -0.1013
+      },
+      "top2_codes": [
+        "603115.SH",
+        "001378.SZ"
+      ],
+      "top2_names": [
+        "海星股份",
+        "德冠新材"
+      ],
+      "top5_count": 5
+    },
+    {
+      "trade_date": "20261105",
+      "is_hybrid_oos": false,
+      "bear": null,
+      "rot_mode": "SOFT",
+      "bull_rs_rerank": false,
+      "top1_code": "605376.SH",
+      "top1_name": "博迁新材",
+      "top1_score": 101.1,
+      "top1_status": "ok",
+      "top1_buyable": true,
+      "top1_unbuyable_reason": null,
+      "top1_open_gap_pct": -5.399,
+      "top1": {
+        "fwd2": 1.662,
+        "fwd3": 3.548,
+        "fwd5": 10.252
+      },
+      "top2_ew": {
+        "fwd2": 1.923,
+        "fwd3": 2.123,
+        "fwd5": 4.386
+      },
+      "top5_ew": {
+        "fwd2": 1.942,
+        "fwd3": 2.58,
+        "fwd5": 5.849
+      },
+      "pool_ew": {
+        "fwd2": 3.672,
+        "fwd3": 5.242,
+        "fwd5": 7.162
+      },
+      "csi1000_c2c": {
+        "fwd2": -2.262,
+        "fwd3": -1.064,
+        "fwd5": -1.689
+      },
+      "rank_ic": {
+        "fwd2": -0.1276,
+        "fwd3": -0.1775,
+        "fwd5": -0.2857
+      },
+      "top2_codes": [
+        "605376.SH",
+        "002545.SZ"
+      ],
+      "top2_names": [
+        "博迁新材",
+        "东方铁塔"
+      ],
+      "top5_count": 5
+    },
+    {
+      "trade_date": "20261106",
+      "is_hybrid_oos": false,
+      "bear": null,
+      "rot_mode": "FALLBACK",
+      "bull_rs_rerank": false,
+      "top1_code": "688628.SH",
+      "top1_name": "优利德",
+      "top1_score": 80.6,
+      "top1_status": "ok",
+      "top1_buyable": true,
+      "top1_unbuyable_reason": null,
+      "top1_open_gap_pct": 2.091,
+      "top1": {
+        "fwd2": 3.27,
+        "fwd3": 6.268,
+        "fwd5": -1.898
+      },
+      "top2_ew": {
+        "fwd2": 2.43,
+        "fwd3": 5.722,
+        "fwd5": 0.509
+      },
+      "top5_ew": {
+        "fwd2": 2.98,
+        "fwd3": 6.297,
+        "fwd5": 0.406
+      },
+      "pool_ew": {
+        "fwd2": 2.231,
+        "fwd3": 2.538,
+        "fwd5": 1.214
+      },
+      "csi1000_c2c": {
+        "fwd2": 1.138,
+        "fwd3": 2.524,
+        "fwd5": -2.276
+      },
+      "rank_ic": {
+        "fwd2": -0.3037,
+        "fwd3": -0.4001,
+        "fwd5": -0.3507
+      },
+      "top2_codes": [
+        "688628.SH",
+        "301200.SZ"
+      ],
+      "top2_names": [
+        "优利德",
+        "大族数控"
+      ],
+      "top5_count": 5
+    },
+    {
+      "trade_date": "20261109",
+      "is_hybrid_oos": false,
+      "bear": null,
+      "rot_mode": "SOFT",
+      "bull_rs_rerank": false,
+      "top1_code": "001378.SZ",
+      "top1_name": "德冠新材",
+      "top1_score": 105.2,
+      "top1_status": "ok",
+      "top1_buyable": true,
+      "top1_unbuyable_reason": null,
+      "top1_open_gap_pct": 0.652,
+      "top1": {
+        "fwd2": 2.862,
+        "fwd3": 3.044,
+        "fwd5": -2.03
+      },
+      "top2_ew": {
+        "fwd2": 0.451,
+        "fwd3": -0.249,
+        "fwd5": -5.241
+      },
+      "top5_ew": {
+        "fwd2": 1.472,
+        "fwd3": 2.246,
+        "fwd5": -9.858
+      },
+      "pool_ew": {
+        "fwd2": 1.044,
+        "fwd3": 2.531,
+        "fwd5": -4.627
+      },
+      "csi1000_c2c": {
+        "fwd2": 2.613,
+        "fwd3": 0.586,
+        "fwd5": -5.156
+      },
+      "rank_ic": {
+        "fwd2": -0.0626,
+        "fwd3": -0.2072,
+        "fwd5": -0.0396
+      },
+      "top2_codes": [
+        "001378.SZ",
+        "002545.SZ"
+      ],
+      "top2_names": [
+        "德冠新材",
+        "东方铁塔"
+      ],
+      "top5_count": 5
+    },
+    {
+      "trade_date": "20261110",
+      "is_hybrid_oos": false,
+      "bear": null,
+      "rot_mode": "SOFT",
+      "bull_rs_rerank": false,
+      "top1_code": "301200.SZ",
+      "top1_name": "大族数控",
+      "top1_score": 103.0,
+      "top1_status": "ok",
+      "top1_buyable": true,
+      "top1_unbuyable_reason": null,
+      "top1_open_gap_pct": -0.185,
+      "top1": {
+        "fwd2": 9.064,
+        "fwd3": 1.806,
+        "fwd5": -12.323
+      },
+      "top2_ew": {
+        "fwd2": 9.332,
+        "fwd3": 1.605,
+        "fwd5": -12.064
+      },
+      "top5_ew": {
+        "fwd2": 11.267,
+        "fwd3": 3.354,
+        "fwd5": -8.146
+      },
+      "pool_ew": {
+        "fwd2": 2.281,
+        "fwd3": -0.498,
+        "fwd5": -7.084
+      },
+      "csi1000_c2c": {
+        "fwd2": -0.631,
+        "fwd3": -3.376,
+        "fwd5": -7.401
+      },
+      "rank_ic": {
+        "fwd2": 0.6447,
+        "fwd3": 0.4184,
+        "fwd5": -0.1777
+      },
+      "top2_codes": [
+        "301200.SZ",
+        "603629.SH"
+      ],
+      "top2_names": [
+        "大族数控",
+        "利通电子"
+      ],
+      "top5_count": 5
+    },
+    {
+      "trade_date": "20261111",
+      "is_hybrid_oos": false,
+      "bear": null,
+      "rot_mode": "SOFT",
+      "bull_rs_rerank": false,
+      "top1_code": "603629.SH",
+      "top1_name": "利通电子",
+      "top1_score": 103.4,
+      "top1_status": "ok",
+      "top1_buyable": true,
+      "top1_unbuyable_reason": null,
+      "top1_open_gap_pct": 0.592,
+      "top1": {
+        "fwd2": -5.158,
+        "fwd3": -14.856,
+        "fwd5": -14.025
+      },
+      "top2_ew": {
+        "fwd2": -5.203,
+        "fwd3": -14.639,
+        "fwd5": -15.377
+      },
+      "top5_ew": {
+        "fwd2": -6.679,
+        "fwd3": -15.915,
+        "fwd5": -19.291
+      },
+      "pool_ew": {
+        "fwd2": -1.98,
+        "fwd3": -6.202,
+        "fwd5": -9.555
+      },
+      "csi1000_c2c": {
+        "fwd2": -4.682,
+        "fwd3": -7.571,
+        "fwd5": -9.247
+      },
+      "rank_ic": {
+        "fwd2": -0.2889,
+        "fwd3": -0.4282,
+        "fwd5": -0.3464
+      },
+      "top2_codes": [
+        "603629.SH",
+        "301200.SZ"
+      ],
+      "top2_names": [
+        "利通电子",
+        "大族数控"
+      ],
+      "top5_count": 5
+    },
+    {
+      "trade_date": "20261112",
+      "is_hybrid_oos": false,
+      "bear": null,
+      "rot_mode": "FALLBACK",
+      "bull_rs_rerank": false,
+      "top1_code": "601101.SH",
+      "top1_name": "昊华能源",
+      "top1_score": 80.1,
+      "top1_status": "ok",
+      "top1_buyable": true,
+      "top1_unbuyable_reason": null,
+      "top1_open_gap_pct": -0.088,
+      "top1": {
+        "fwd2": 2.355,
+        "fwd3": -1.271,
+        "fwd5": -4.66
+      },
+      "top2_ew": {
+        "fwd2": -1.923,
+        "fwd3": -3.957,
+        "fwd5": -4.872
+      },
+      "top5_ew": {
+        "fwd2": -7.679,
+        "fwd3": -9.966,
+        "fwd5": -10.194
+      },
+      "pool_ew": {
+        "fwd2": -5.446,
+        "fwd3": -7.659,
+        "fwd5": -10.342
+      },
+      "csi1000_c2c": {
+        "fwd2": -5.709,
+        "fwd3": -6.813,
+        "fwd5": -9.161
+      },
+      "rank_ic": {
+        "fwd2": -0.2795,
+        "fwd3": -0.2495,
+        "fwd5": -0.1394
+      },
+      "top2_codes": [
+        "601101.SH",
+        "000338.SZ"
+      ],
+      "top2_names": [
+        "昊华能源",
+        "潍柴动力"
+      ],
+      "top5_count": 5
+    },
+    {
+      "trade_date": "20261113",
+      "is_hybrid_oos": false,
+      "bear": null,
+      "rot_mode": "FALLBACK",
+      "bull_rs_rerank": false,
+      "top1_code": "000338.SZ",
+      "top1_name": "潍柴动力",
+      "top1_score": 80.8,
+      "top1_status": "ok",
+      "top1_buyable": true,
+      "top1_unbuyable_reason": null,
+      "top1_open_gap_pct": 0.0,
+      "top1": {
+        "fwd2": -1.216,
+        "fwd3": 0.311,
+        "fwd5": -2.541
+      },
+      "top2_ew": {
+        "fwd2": -4.641,
+        "fwd3": -4.835,
+        "fwd5": -8.286
+      },
+      "top5_ew": {
+        "fwd2": -5.986,
+        "fwd3": -5.668,
+        "fwd5": -9.595
+      },
+      "pool_ew": {
+        "fwd2": -4.165,
+        "fwd3": -5.45,
+        "fwd5": -10.063
+      },
+      "csi1000_c2c": {
+        "fwd2": -4.166,
+        "fwd3": -4.789,
+        "fwd5": -11.147
+      },
+      "rank_ic": {
+        "fwd2": -0.1387,
+        "fwd3": -0.1404,
+        "fwd5": -0.0997
+      },
+      "top2_codes": [
+        "000338.SZ",
+        "688628.SH"
+      ],
+      "top2_names": [
+        "潍柴动力",
+        "优利德"
+      ],
+      "top5_count": 5
+    },
+    {
+      "trade_date": "20261116",
+      "is_hybrid_oos": false,
+      "bear": null,
+      "rot_mode": "FALLBACK",
+      "bull_rs_rerank": false,
+      "top1_code": "000338.SZ",
+      "top1_name": "潍柴动力",
+      "top1_score": 82.1,
+      "top1_status": "ok",
+      "top1_buyable": true,
+      "top1_unbuyable_reason": null,
+      "top1_open_gap_pct": -0.92,
+      "top1": {
+        "fwd2": 2.721,
+        "fwd3": 2.849,
+        "fwd5": 0.58
+      },
+      "top2_ew": {
+        "fwd2": 0.77,
+        "fwd3": -0.005,
+        "fwd5": -7.39
+      },
+      "top5_ew": {
+        "fwd2": 0.824,
+        "fwd3": -0.263,
+        "fwd5": -4.52
+      },
+      "pool_ew": {
+        "fwd2": -1.497,
+        "fwd3": -3.044,
+        "fwd5": -6.46
+      },
+      "csi1000_c2c": {
+        "fwd2": -1.814,
+        "fwd3": -3.662,
+        "fwd5": -5.715
+      },
+      "rank_ic": {
+        "fwd2": 0.2876,
+        "fwd3": 0.2423,
+        "fwd5": 0.1085
+      },
+      "top2_codes": [
+        "000338.SZ",
+        "301127.SZ"
+      ],
+      "top2_names": [
+        "潍柴动力",
+        "武汉天源"
+      ],
+      "top5_count": 5
+    },
+    {
+      "trade_date": "20261117",
+      "is_hybrid_oos": false,
+      "bear": null,
+      "rot_mode": "FALLBACK",
+      "bull_rs_rerank": false,
+      "top1_code": "000722.SZ",
+      "top1_name": "湖南发展",
+      "top1_score": 82.6,
+      "top1_status": "ok",
+      "top1_buyable": true,
+      "top1_unbuyable_reason": null,
+      "top1_open_gap_pct": -0.175,
+      "top1": {
+        "fwd2": -1.627,
+        "fwd3": -6.1,
+        "fwd5": -3.11
+      },
+      "top2_ew": {
+        "fwd2": -2.26,
+        "fwd3": -6.421,
+        "fwd5": -4.904
+      },
+      "top5_ew": {
+        "fwd2": -3.279,
+        "fwd3": -7.707,
+        "fwd5": -6.49
+      },
+      "pool_ew": {
+        "fwd2": -2.319,
+        "fwd3": -5.623,
+        "fwd5": -0.077
+      },
+      "csi1000_c2c": {
+        "fwd2": -2.519,
+        "fwd3": -7.284,
+        "fwd5": -4.816
+      },
+      "rank_ic": {
+        "fwd2": -0.0587,
+        "fwd3": -0.0996,
+        "fwd5": -0.5073
+      },
+      "top2_codes": [
+        "000722.SZ",
+        "002349.SZ"
+      ],
+      "top2_names": [
+        "湖南发展",
+        "精华制药"
+      ],
+      "top5_count": 5
+    },
+    {
+      "trade_date": "20261119",
+      "is_hybrid_oos": false,
+      "bear": null,
+      "rot_mode": "FALLBACK",
+      "bull_rs_rerank": false,
+      "top1_code": "000019.SZ",
+      "top1_name": "深粮控股",
+      "top1_score": 83.8,
+      "top1_status": "ok",
+      "top1_buyable": true,
+      "top1_unbuyable_reason": null,
+      "top1_open_gap_pct": -0.865,
+      "top1": {
+        "fwd2": -1.669,
+        "fwd3": -0.601,
+        "fwd5": -2.252
+      },
+      "top2_ew": {
+        "fwd2": 0.117,
+        "fwd3": 1.909,
+        "fwd5": -1.093
+      },
+      "top5_ew": {
+        "fwd2": -0.895,
+        "fwd3": 1.394,
+        "fwd5": -2.157
+      },
+      "pool_ew": {
+        "fwd2": -0.274,
+        "fwd3": 5.701,
+        "fwd5": 0.341
+      },
+      "csi1000_c2c": {
+        "fwd2": -2.131,
+        "fwd3": -2.355,
+        "fwd5": -6.854
+      },
+      "rank_ic": {
+        "fwd2": -0.0402,
+        "fwd3": -0.5524,
+        "fwd5": 0.0063
+      },
+      "top2_codes": [
+        "000019.SZ",
+        "002545.SZ"
+      ],
+      "top2_names": [
+        "深粮控股",
+        "东方铁塔"
+      ],
+      "top5_count": 5
+    },
+    {
+      "trade_date": "20261120",
+      "is_hybrid_oos": false,
+      "bear": null,
+      "rot_mode": "FALLBACK",
+      "bull_rs_rerank": false,
+      "top1_code": "000019.SZ",
+      "top1_name": "深粮控股",
+      "top1_score": 82.9,
+      "top1_status": "ok",
+      "top1_buyable": true,
+      "top1_unbuyable_reason": null,
+      "top1_open_gap_pct": -1.235,
+      "top1": {
+        "fwd2": 1.707,
+        "fwd3": 0.823,
+        "fwd5": 0.294
+      },
+      "top2_ew": {
+        "fwd2": 1.574,
+        "fwd3": 0.099,
+        "fwd5": 0.305
+      },
+      "top5_ew": {
+        "fwd2": 3.919,
+        "fwd3": 1.17,
+        "fwd5": 2.522
+      },
+      "pool_ew": {
+        "fwd2": 9.708,
+        "fwd3": 5.772,
+        "fwd5": 9.305
+      },
+      "csi1000_c2c": {
+        "fwd2": 2.662,
+        "fwd3": -1.896,
+        "fwd5": 5.918
+      },
+      "rank_ic": {
+        "fwd2": -0.6248,
+        "fwd3": -0.3065,
+        "fwd5": -0.4162
+      },
+      "top2_codes": [
+        "000019.SZ",
+        "000703.SZ"
+      ],
+      "top2_names": [
+        "深粮控股",
+        "恒逸石化"
+      ],
+      "top5_count": 5
+    },
+    {
+      "trade_date": "20261123",
+      "is_hybrid_oos": false,
+      "bear": null,
+      "rot_mode": "SOFT",
+      "bull_rs_rerank": false,
+      "top1_code": "002436.SZ",
+      "top1_name": "兴森科技",
+      "top1_score": 107.0,
+      "top1_status": "ok",
+      "top1_buyable": true,
+      "top1_unbuyable_reason": null,
+      "top1_open_gap_pct": 6.426,
+      "top1": {
+        "fwd2": -9.808,
+        "fwd3": -9.617,
+        "fwd5": 8.99
+      },
+      "top2_ew": {
+        "fwd2": -11.514,
+        "fwd3": -11.675,
+        "fwd5": 11.175
+      },
+      "top5_ew": {
+        "fwd2": -9.803,
+        "fwd3": -10.712,
+        "fwd5": 4.892
+      },
+      "pool_ew": {
+        "fwd2": -3.223,
+        "fwd3": -4.743,
+        "fwd5": 8.632
+      },
+      "csi1000_c2c": {
+        "fwd2": -4.659,
+        "fwd3": -4.826,
+        "fwd5": 7.788
+      },
+      "rank_ic": {
+        "fwd2": -0.2905,
+        "fwd3": -0.2542,
+        "fwd5": 0.0871
+      },
+      "top2_codes": [
+        "002436.SZ",
+        "688498.SH"
+      ],
+      "top2_names": [
+        "兴森科技",
+        "源杰科技"
+      ],
+      "top5_count": 5
+    },
+    {
+      "trade_date": "20261124",
+      "is_hybrid_oos": false,
+      "bear": null,
+      "rot_mode": "SOFT",
+      "bull_rs_rerank": false,
+      "top1_code": "688498.SH",
+      "top1_name": "源杰科技",
+      "top1_score": 105.0,
+      "top1_status": "ok",
+      "top1_buyable": true,
+      "top1_unbuyable_reason": null,
+      "top1_open_gap_pct": -5.223,
+      "top1": {
+        "fwd2": 3.279,
+        "fwd3": 14.888,
+        "fwd5": 44.623
+      },
+      "top2_ew": {
+        "fwd2": 0.301,
+        "fwd3": 8.969,
+        "fwd5": 29.288
+      },
+      "top5_ew": {
+        "fwd2": 0.677,
+        "fwd3": 7.632,
+        "fwd5": 23.538
+      },
+      "pool_ew": {
+        "fwd2": -2.152,
+        "fwd3": 2.781,
+        "fwd5": 13.689
+      },
+      "csi1000_c2c": {
+        "fwd2": -4.607,
+        "fwd3": 3.171,
+        "fwd5": 6.836
+      },
+      "rank_ic": {
+        "fwd2": 0.1878,
+        "fwd3": 0.246,
+        "fwd5": 0.3017
+      },
+      "top2_codes": [
+        "688498.SH",
+        "300373.SZ"
+      ],
+      "top2_names": [
+        "源杰科技",
+        "扬杰科技"
+      ],
+      "top5_count": 5
+    },
+    {
+      "trade_date": "20261125",
+      "is_hybrid_oos": false,
+      "bear": null,
+      "rot_mode": "FALLBACK",
+      "bull_rs_rerank": false,
+      "top1_code": "000019.SZ",
+      "top1_name": "深粮控股",
+      "top1_score": 83.3,
+      "top1_status": "ok",
+      "top1_buyable": true,
+      "top1_unbuyable_reason": null,
+      "top1_open_gap_pct": 0.542,
+      "top1": {
+        "fwd2": 0.834,
+        "fwd3": 2.789,
+        "fwd5": 2.557
+      },
+      "top2_ew": {
+        "fwd2": 2.738,
+        "fwd3": 8.627,
+        "fwd5": 11.313
+      },
+      "top5_ew": {
+        "fwd2": 4.206,
+        "fwd3": 10.462,
+        "fwd5": 13.158
+      },
+      "pool_ew": {
+        "fwd2": 4.555,
+        "fwd3": 13.726,
+        "fwd5": 17.119
+      },
+      "csi1000_c2c": {
+        "fwd2": 7.964,
+        "fwd3": 13.055,
+        "fwd5": 13.356
+      },
+      "rank_ic": {
+        "fwd2": -0.0746,
+        "fwd3": -0.2873,
+        "fwd5": -0.2868
+      },
+      "top2_codes": [
+        "000019.SZ",
+        "002080.SZ"
+      ],
+      "top2_names": [
+        "深粮控股",
+        "中材科技"
+      ],
+      "top5_count": 5
+    },
+    {
+      "trade_date": "20261126",
+      "is_hybrid_oos": false,
+      "bear": null,
+      "rot_mode": "SOFT",
+      "bull_rs_rerank": false,
+      "top1_code": "600113.SH",
+      "top1_name": "浙江东日",
+      "top1_score": 88.5,
+      "top1_status": "ok",
+      "top1_buyable": true,
+      "top1_unbuyable_reason": null,
+      "top1_open_gap_pct": -0.336,
+      "top1": {
+        "fwd2": 11.263,
+        "fwd3": 9.324,
+        "fwd5": 8.647
+      },
+      "top2_ew": {
+        "fwd2": 8.101,
+        "fwd3": 7.556,
+        "fwd5": 7.723
+      },
+      "top5_ew": {
+        "fwd2": 11.299,
+        "fwd3": 11.356,
+        "fwd5": 10.753
+      },
+      "pool_ew": {
+        "fwd2": 13.821,
+        "fwd3": 15.9,
+        "fwd5": 18.134
+      },
+      "csi1000_c2c": {
+        "fwd2": 13.254,
+        "fwd3": 11.996,
+        "fwd5": 14.172
+      },
+      "rank_ic": {
+        "fwd2": -0.2524,
+        "fwd3": -0.3999,
+        "fwd5": -0.3604
+      },
+      "top2_codes": [
+        "600113.SH",
+        "603406.SH"
+      ],
+      "top2_names": [
+        "浙江东日",
+        "天富龙"
+      ],
+      "top5_count": 5
+    },
+    {
+      "trade_date": "20261127",
+      "is_hybrid_oos": false,
+      "bear": null,
+      "rot_mode": "SOFT",
+      "bull_rs_rerank": false,
+      "top1_code": "002080.SZ",
+      "top1_name": "中材科技",
+      "top1_score": 110.7,
+      "top1_status": "ok",
+      "top1_buyable": true,
+      "top1_unbuyable_reason": null,
+      "top1_open_gap_pct": 0.091,
+      "top1": {
+        "fwd2": 8.417,
+        "fwd3": 9.912,
+        "fwd5": 7.198
+      },
+      "top2_ew": {
+        "fwd2": 10.375,
+        "fwd3": 11.637,
+        "fwd5": 8.425
+      },
+      "top5_ew": {
+        "fwd2": 8.047,
+        "fwd3": 9.053,
+        "fwd5": 6.212
+      },
+      "pool_ew": {
+        "fwd2": 5.265,
+        "fwd3": 6.37,
+        "fwd5": 5.946
+      },
+      "csi1000_c2c": {
+        "fwd2": 3.552,
+        "fwd3": 4.994,
+        "fwd5": 1.456
+      },
+      "rank_ic": {
+        "fwd2": 0.503,
+        "fwd3": 0.5976,
+        "fwd5": 0.5761
+      },
+      "top2_codes": [
+        "002080.SZ",
+        "000636.SZ"
+      ],
+      "top2_names": [
+        "中材科技",
+        "风华高科"
+      ],
+      "top5_count": 5
+    },
+    {
+      "trade_date": "20261130",
+      "is_hybrid_oos": false,
+      "bear": null,
+      "rot_mode": "SOFT",
+      "bull_rs_rerank": false,
+      "top1_code": "688813.SH",
+      "top1_name": "泰金新能",
+      "top1_score": 120.1,
+      "top1_status": "ok",
+      "top1_buyable": true,
+      "top1_unbuyable_reason": null,
+      "top1_open_gap_pct": -2.166,
+      "top1": {
+        "fwd2": 2.361,
+        "fwd3": 3.309,
+        "fwd5": -7.621
+      },
+      "top2_ew": {
+        "fwd2": 1.589,
+        "fwd3": 1.485,
+        "fwd5": -8.215
+      },
+      "top5_ew": {
+        "fwd2": 2.574,
+        "fwd3": 4.987,
+        "fwd5": -3.711
+      },
+      "pool_ew": {
+        "fwd2": 1.311,
+        "fwd3": 2.081,
+        "fwd5": -3.114
+      },
+      "csi1000_c2c": {
+        "fwd2": 0.266,
+        "fwd3": 0.811,
+        "fwd5": -4.545
+      },
+      "rank_ic": {
+        "fwd2": 0.2557,
+        "fwd3": 0.3264,
+        "fwd5": -0.2948
+      },
+      "top2_codes": [
+        "688813.SH",
+        "001309.SZ"
+      ],
+      "top2_names": [
+        "泰金新能",
+        "德明利"
+      ],
+      "top5_count": 5
+    },
+    {
+      "trade_date": "20261201",
+      "is_hybrid_oos": false,
+      "bear": null,
+      "rot_mode": "FALLBACK",
+      "bull_rs_rerank": false,
+      "top1_code": "603979.SH",
+      "top1_name": "金诚信",
+      "top1_score": 78.9,
+      "top1_status": "ok",
+      "top1_buyable": true,
+      "top1_unbuyable_reason": null,
+      "top1_open_gap_pct": -0.186,
+      "top1": {
+        "fwd2": 0.163,
+        "fwd3": -3.75,
+        "fwd5": -3.338
+      },
+      "top2_ew": {
+        "fwd2": 0.623,
+        "fwd3": -2.413,
+        "fwd5": -4.566
+      },
+      "top5_ew": {
+        "fwd2": 1.722,
+        "fwd3": -1.703,
+        "fwd5": -6.809
+      },
+      "pool_ew": {
+        "fwd2": 2.188,
+        "fwd3": 1.035,
+        "fwd5": -2.073
+      },
+      "csi1000_c2c": {
+        "fwd2": 1.942,
+        "fwd3": -2.025,
+        "fwd5": -0.329
+      },
+      "rank_ic": {
+        "fwd2": 0.1351,
+        "fwd3": 0.1604,
+        "fwd5": -0.2589
+      },
+      "top2_codes": [
+        "603979.SH",
+        "002290.SZ"
+      ],
+      "top2_names": [
+        "金诚信",
+        "禾盛新材"
+      ],
+      "top5_count": 5
+    },
+    {
+      "trade_date": "20261202",
+      "is_hybrid_oos": false,
+      "bear": null,
+      "rot_mode": "SOFT",
+      "bull_rs_rerank": false,
+      "top1_code": "688813.SH",
+      "top1_name": "泰金新能",
+      "top1_score": 107.5,
+      "top1_status": "ok",
+      "top1_buyable": true,
+      "top1_unbuyable_reason": null,
+      "top1_open_gap_pct": -1.146,
+      "top1": {
+        "fwd2": -1.296,
+        "fwd3": -8.946,
+        "fwd5": -11.004
+      },
+      "top2_ew": {
+        "fwd2": -2.026,
+        "fwd3": -9.162,
+        "fwd5": -10.896
+      },
+      "top5_ew": {
+        "fwd2": -2.044,
+        "fwd3": -7.964,
+        "fwd5": -8.115
+      },
+      "pool_ew": {
+        "fwd2": -0.423,
+        "fwd3": -4.353,
+        "fwd5": -2.507
+      },
+      "csi1000_c2c": {
+        "fwd2": -3.37,
+        "fwd3": -4.799,
+        "fwd5": -2.639
+      },
+      "rank_ic": {
+        "fwd2": 0.1657,
+        "fwd3": -0.3646,
+        "fwd5": -0.4601
+      },
+      "top2_codes": [
+        "688813.SH",
+        "603115.SH"
+      ],
+      "top2_names": [
+        "泰金新能",
+        "海星股份"
+      ],
+      "top5_count": 5
+    },
+    {
+      "trade_date": "20261203",
+      "is_hybrid_oos": false,
+      "bear": null,
+      "rot_mode": "SOFT",
+      "bull_rs_rerank": false,
+      "top1_code": "002647.SZ",
+      "top1_name": "仁东控股",
+      "top1_score": 104.2,
+      "top1_status": "ok",
+      "top1_buyable": true,
+      "top1_unbuyable_reason": null,
+      "top1_open_gap_pct": 0.743,
+      "top1": {
+        "fwd2": -9.377,
+        "fwd3": -9.782,
+        "fwd5": -9.695
+      },
+      "top2_ew": {
+        "fwd2": -9.165,
+        "fwd3": -8.427,
+        "fwd5": -7.364
+      },
+      "top5_ew": {
+        "fwd2": -8.086,
+        "fwd3": -5.485,
+        "fwd5": -4.086
+      },
+      "pool_ew": {
+        "fwd2": -5.677,
+        "fwd3": -4.857,
+        "fwd5": -2.764
+      },
+      "csi1000_c2c": {
+        "fwd2": -5.313,
+        "fwd3": -2.228,
+        "fwd5": -2.022
+      },
+      "rank_ic": {
+        "fwd2": -0.2618,
+        "fwd3": -0.4371,
+        "fwd5": -0.4291
+      },
+      "top2_codes": [
+        "002647.SZ",
+        "002734.SZ"
+      ],
+      "top2_names": [
+        "仁东控股",
+        "利民股份"
+      ],
+      "top5_count": 5
+    },
+    {
+      "trade_date": "20261204",
+      "is_hybrid_oos": false,
+      "bear": null,
+      "rot_mode": "FALLBACK",
+      "bull_rs_rerank": false,
+      "top1_code": "000019.SZ",
+      "top1_name": "深粮控股",
+      "top1_score": 76.5,
+      "top1_status": "ok",
+      "top1_buyable": true,
+      "top1_unbuyable_reason": null,
+      "top1_open_gap_pct": -0.714,
+      "top1": {
+        "fwd2": 3.714,
+        "fwd3": 1.948,
+        "fwd5": 4.827
+      },
+      "top2_ew": {
+        "fwd2": 3.103,
+        "fwd3": 2.451,
+        "fwd5": 4.79
+      },
+      "top5_ew": {
+        "fwd2": 2.739,
+        "fwd3": 2.738,
+        "fwd5": 4.254
+      },
+      "pool_ew": {
+        "fwd2": 1.203,
+        "fwd3": 2.109,
+        "fwd5": 2.186
+      },
+      "csi1000_c2c": {
+        "fwd2": 1.731,
+        "fwd3": 0.757,
+        "fwd5": 1.086
+      },
+      "rank_ic": {
+        "fwd2": -0.0819,
+        "fwd3": 0.059,
+        "fwd5": 0.0929
+      },
+      "top2_codes": [
+        "000019.SZ",
+        "001378.SZ"
+      ],
+      "top2_names": [
+        "深粮控股",
+        "德冠新材"
+      ],
+      "top5_count": 5
+    },
+    {
+      "trade_date": "20261207",
+      "is_hybrid_oos": false,
+      "bear": null,
+      "rot_mode": "FALLBACK",
+      "bull_rs_rerank": false,
+      "top1_code": "000019.SZ",
+      "top1_name": "深粮控股",
+      "top1_score": 85.4,
+      "top1_status": "ok",
+      "top1_buyable": true,
+      "top1_unbuyable_reason": null,
+      "top1_open_gap_pct": 0.0,
+      "top1": {
+        "fwd2": -0.556,
+        "fwd3": -0.367,
+        "fwd5": 3.439
+      },
+      "top2_ew": {
+        "fwd2": 0.854,
+        "fwd3": 1.437,
+        "fwd5": 3.825
+      },
+      "top5_ew": {
+        "fwd2": 2.873,
+        "fwd3": 3.956,
+        "fwd5": 7.494
+      },
+      "pool_ew": {
+        "fwd2": 2.82,
+        "fwd3": 4.387,
+        "fwd5": 4.609
+      },
+      "csi1000_c2c": {
+        "fwd2": 2.269,
+        "fwd3": 3.476,
+        "fwd5": 3.236
+      },
+      "rank_ic": {
+        "fwd2": 0.0472,
+        "fwd3": 0.0022,
+        "fwd5": 0.2827
+      },
+      "top2_codes": [
+        "000019.SZ",
+        "603406.SH"
+      ],
+      "top2_names": [
+        "深粮控股",
+        "天富龙"
+      ],
+      "top5_count": 5
+    },
+    {
+      "trade_date": "20261208",
+      "is_hybrid_oos": false,
+      "bear": null,
+      "rot_mode": "SOFT",
+      "bull_rs_rerank": false,
+      "top1_code": "603124.SH",
+      "top1_name": "江南新材",
+      "top1_score": 96.4,
+      "top1_status": "ok",
+      "top1_buyable": true,
+      "top1_unbuyable_reason": null,
+      "top1_open_gap_pct": -1.19,
+      "top1": {
+        "fwd2": 1.292,
+        "fwd3": -1.471,
+        "fwd5": 1.222
+      },
+      "top2_ew": {
+        "fwd2": -0.056,
+        "fwd3": -0.142,
+        "fwd5": 1.441
+      },
+      "top5_ew": {
+        "fwd2": 0.604,
+        "fwd3": 0.424,
+        "fwd5": 0.952
+      },
+      "pool_ew": {
+        "fwd2": 1.455,
+        "fwd3": -0.032,
+        "fwd5": 0.824
+      },
+      "csi1000_c2c": {
+        "fwd2": 0.211,
+        "fwd3": -0.634,
+        "fwd5": 0.333
+      },
+      "rank_ic": {
+        "fwd2": -0.0589,
+        "fwd3": 0.255,
+        "fwd5": 0.1899
+      },
+      "top2_codes": [
+        "603124.SH",
+        "000019.SZ"
+      ],
+      "top2_names": [
+        "江南新材",
+        "深粮控股"
+      ],
+      "top5_count": 5
+    },
+    {
+      "trade_date": "20261209",
+      "is_hybrid_oos": false,
+      "bear": null,
+      "rot_mode": "FALLBACK",
+      "bull_rs_rerank": false,
+      "top1_code": "000019.SZ",
+      "top1_name": "深粮控股",
+      "top1_score": 87.2,
+      "top1_status": "ok",
+      "top1_buyable": true,
+      "top1_unbuyable_reason": null,
+      "top1_open_gap_pct": 0.177,
+      "top1": {
+        "fwd2": 3.158,
+        "fwd3": 4.355,
+        "fwd5": 2.159
+      },
+      "top2_ew": {
+        "fwd2": 1.901,
+        "fwd3": 3.288,
+        "fwd5": 2.074
+      },
+      "top5_ew": {
+        "fwd2": 1.646,
+        "fwd3": 3.27,
+        "fwd5": 1.152
+      },
+      "pool_ew": {
+        "fwd2": -0.49,
+        "fwd3": 1.2,
+        "fwd5": 0.236
+      },
+      "csi1000_c2c": {
+        "fwd2": 0.327,
+        "fwd3": 0.945,
+        "fwd5": 1.253
+      },
+      "rank_ic": {
+        "fwd2": 0.3979,
+        "fwd3": 0.2975,
+        "fwd5": 0.1692
+      },
+      "top2_codes": [
+        "000019.SZ",
+        "000703.SZ"
+      ],
+      "top2_names": [
+        "深粮控股",
+        "恒逸石化"
+      ],
+      "top5_count": 5
+    },
+    {
+      "trade_date": "20261210",
+      "is_hybrid_oos": false,
+      "bear": null,
+      "rot_mode": "SOFT",
+      "bull_rs_rerank": false,
+      "top1_code": "600664.SH",
+      "top1_name": "哈药股份",
+      "top1_score": 108.9,
+      "top1_status": "ok",
+      "top1_buyable": true,
+      "top1_unbuyable_reason": null,
+      "top1_open_gap_pct": -2.405,
+      "top1": {
+        "fwd2": 6.903,
+        "fwd3": 4.884,
+        "fwd5": 0.784
+      },
+      "top2_ew": {
+        "fwd2": 5.629,
+        "fwd3": 4.261,
+        "fwd5": 1.308
+      },
+      "top5_ew": {
+        "fwd2": 4.635,
+        "fwd3": 3.487,
+        "fwd5": 2.165
+      },
+      "pool_ew": {
+        "fwd2": 2.763,
+        "fwd3": 1.943,
+        "fwd5": 2.839
+      },
+      "csi1000_c2c": {
+        "fwd2": -0.232,
+        "fwd3": 0.121,
+        "fwd5": 0.245
+      },
+      "rank_ic": {
+        "fwd2": 0.1452,
+        "fwd3": 0.1272,
+        "fwd5": -0.2856
+      },
+      "top2_codes": [
+        "600664.SH",
+        "000019.SZ"
+      ],
+      "top2_names": [
+        "哈药股份",
+        "深粮控股"
+      ],
+      "top5_count": 5
+    },
+    {
+      "trade_date": "20261211",
+      "is_hybrid_oos": false,
+      "bear": null,
+      "rot_mode": "SOFT",
+      "bull_rs_rerank": false,
+      "top1_code": "600693.SH",
+      "top1_name": "东百集团",
+      "top1_score": 125.7,
+      "top1_status": "ok",
+      "top1_buyable": true,
+      "top1_unbuyable_reason": null,
+      "top1_open_gap_pct": -2.137,
+      "top1": {
+        "fwd2": 0.84,
+        "fwd3": -7.684,
+        "fwd5": -5.346
+      },
+      "top2_ew": {
+        "fwd2": -1.642,
+        "fwd3": -4.803,
+        "fwd5": -4.417
+      },
+      "top5_ew": {
+        "fwd2": -1.011,
+        "fwd3": -3.054,
+        "fwd5": -4.004
+      },
+      "pool_ew": {
+        "fwd2": -0.955,
+        "fwd3": -0.999,
+        "fwd5": -0.875
+      },
+      "csi1000_c2c": {
+        "fwd2": 0.973,
+        "fwd3": 0.923,
+        "fwd5": -0.094
+      },
+      "rank_ic": {
+        "fwd2": 0.1493,
+        "fwd3": -0.1892,
+        "fwd5": -0.3148
+      },
+      "top2_codes": [
+        "600693.SH",
+        "600354.SH"
+      ],
+      "top2_names": [
+        "东百集团",
+        "敦煌种业"
+      ],
+      "top5_count": 5
+    },
+    {
+      "trade_date": "20261214",
+      "is_hybrid_oos": false,
+      "bear": true,
+      "rot_mode": "SOFT",
+      "bull_rs_rerank": false,
+      "top1_code": "002046.SZ",
+      "top1_name": "国机精工",
+      "top1_score": 88.9,
+      "top1_status": "ok",
+      "top1_buyable": true,
+      "top1_unbuyable_reason": null,
+      "top1_open_gap_pct": 0.577,
+      "top1": {
+        "fwd2": -2.64,
+        "fwd3": -2.259,
+        "fwd5": -4.27
+      },
+      "top2_ew": {
+        "fwd2": -1.754,
+        "fwd3": -1.431,
+        "fwd5": -1.277
+      },
+      "top5_ew": {
+        "fwd2": -0.107,
+        "fwd3": 0.807,
+        "fwd5": 1.421
+      },
+      "pool_ew": {
+        "fwd2": 0.153,
+        "fwd3": 1.079,
+        "fwd5": 0.964
+      },
+      "csi1000_c2c": {
+        "fwd2": 0.304,
+        "fwd3": 0.478,
+        "fwd5": 1.381
+      },
+      "rank_ic": {
+        "fwd2": -0.0975,
+        "fwd3": -0.1667,
+        "fwd5": 0.0543
+      },
+      "top2_codes": [
+        "002046.SZ",
+        "300765.SZ"
+      ],
+      "top2_names": [
+        "国机精工",
+        "石药创新"
+      ],
+      "top5_count": 5
+    },
+    {
+      "trade_date": "20261215",
+      "is_hybrid_oos": false,
+      "bear": true,
+      "rot_mode": "SOFT",
+      "bull_rs_rerank": false,
+      "top1_code": "301666.SZ",
+      "top1_name": "大普微-UW",
+      "top1_score": 87.9,
+      "top1_status": "ok",
+      "top1_buyable": true,
+      "top1_unbuyable_reason": null,
+      "top1_open_gap_pct": -2.245,
+      "top1": {
+        "fwd2": 1.021,
+        "fwd3": -0.902,
+        "fwd5": -5.576
+      },
+      "top2_ew": {
+        "fwd2": 5.831,
+        "fwd3": 4.324,
+        "fwd5": -1.111
+      },
+      "top5_ew": {
+        "fwd2": 5.476,
+        "fwd3": 4.13,
+        "fwd5": -0.799
+      },
+      "pool_ew": {
+        "fwd2": 1.792,
+        "fwd3": 1.014,
+        "fwd5": 1.201
+      },
+      "csi1000_c2c": {
+        "fwd2": 0.123,
+        "fwd3": -1.056,
+        "fwd5": -1.016
+      },
+      "rank_ic": {
+        "fwd2": -0.0218,
+        "fwd3": -0.0813,
+        "fwd5": -0.1239
+      },
+      "top2_codes": [
+        "301666.SZ",
+        "300394.SZ"
+      ],
+      "top2_names": [
+        "大普微-UW",
+        "天孚通信"
+      ],
+      "top5_count": 5
+    },
+    {
+      "trade_date": "20261216",
+      "is_hybrid_oos": false,
+      "bear": true,
+      "rot_mode": "THEME",
+      "bull_rs_rerank": false,
+      "top1_code": "300394.SZ",
+      "top1_name": "天孚通信",
+      "top1_score": 100.5,
+      "top1_status": "ok",
+      "top1_buyable": true,
+      "top1_unbuyable_reason": null,
+      "top1_open_gap_pct": 1.537,
+      "top1": {
+        "fwd2": -1.18,
+        "fwd3": -2.487,
+        "fwd5": -12.667
+      },
+      "top2_ew": {
+        "fwd2": -0.078,
+        "fwd3": -1.819,
+        "fwd5": -13.836
+      },
+      "top5_ew": {
+        "fwd2": -1.077,
+        "fwd3": -2.913,
+        "fwd5": -13.988
+      },
+      "pool_ew": {
+        "fwd2": -0.349,
+        "fwd3": 0.374,
+        "fwd5": -2.242
+      },
+      "csi1000_c2c": {
+        "fwd2": -1.007,
+        "fwd3": 1.073,
+        "fwd5": -3.201
+      },
+      "rank_ic": {
+        "fwd2": -0.2701,
+        "fwd3": -0.383,
+        "fwd5": -0.4617
+      },
+      "top2_codes": [
+        "300394.SZ",
+        "300308.SZ"
+      ],
+      "top2_names": [
+        "天孚通信",
+        "中际旭创"
+      ],
+      "top5_count": 5
+    },
+    {
+      "trade_date": "20261217",
+      "is_hybrid_oos": false,
+      "bear": true,
+      "rot_mode": "SOFT",
+      "bull_rs_rerank": false,
+      "top1_code": "300308.SZ",
+      "top1_name": "中际旭创",
+      "top1_score": 96.6,
+      "top1_status": "ok",
+      "top1_buyable": true,
+      "top1_unbuyable_reason": null,
+      "top1_open_gap_pct": 2.181,
+      "top1": {
+        "fwd2": -3.902,
+        "fwd3": -9.935,
+        "fwd5": -19.188
+      },
+      "top2_ew": {
+        "fwd2": -3.753,
+        "fwd3": -8.886,
+        "fwd5": -17.927
+      },
+      "top5_ew": {
+        "fwd2": -3.757,
+        "fwd3": -7.911,
+        "fwd5": -15.78
+      },
+      "pool_ew": {
+        "fwd2": -0.305,
+        "fwd3": -0.81,
+        "fwd5": -3.188
+      },
+      "csi1000_c2c": {
+        "fwd2": 0.899,
+        "fwd3": -1.138,
+        "fwd5": -2.239
+      },
+      "rank_ic": {
+        "fwd2": -0.381,
+        "fwd3": -0.3271,
+        "fwd5": -0.3605
+      },
+      "top2_codes": [
+        "300308.SZ",
+        "300394.SZ"
+      ],
+      "top2_names": [
+        "中际旭创",
+        "天孚通信"
+      ],
+      "top5_count": 5
+    },
+    {
+      "trade_date": "20261218",
+      "is_hybrid_oos": false,
+      "bear": true,
+      "rot_mode": "SOFT",
+      "bull_rs_rerank": false,
+      "top1_code": "603127.SH",
+      "top1_name": "昭衍新药",
+      "top1_score": 83.3,
+      "top1_status": "ok",
+      "top1_buyable": true,
+      "top1_unbuyable_reason": null,
+      "top1_open_gap_pct": -0.901,
+      "top1": {
+        "fwd2": 6.823,
+        "fwd3": 4.437,
+        "fwd5": 6.027
+      },
+      "top2_ew": {
+        "fwd2": 4.11,
+        "fwd3": 2.11,
+        "fwd5": 0.143
+      },
+      "top5_ew": {
+        "fwd2": 1.285,
+        "fwd3": -1.401,
+        "fwd5": -3.272
+      },
+      "pool_ew": {
+        "fwd2": 1.16,
+        "fwd3": -1.016,
+        "fwd5": -2.434
+      },
+      "csi1000_c2c": {
+        "fwd2": 0.041,
+        "fwd3": -2.216,
+        "fwd5": -3.257
+      },
+      "rank_ic": {
+        "fwd2": -0.0483,
+        "fwd3": -0.0597,
+        "fwd5": -0.0211
+      },
+      "top2_codes": [
+        "603127.SH",
+        "600227.SH"
+      ],
+      "top2_names": [
+        "昭衍新药",
+        "赤天化"
+      ],
+      "top5_count": 5
+    },
+    {
+      "trade_date": "20261221",
+      "is_hybrid_oos": false,
+      "bear": true,
+      "rot_mode": "SOFT",
+      "bull_rs_rerank": false,
+      "top1_code": "603127.SH",
+      "top1_name": "昭衍新药",
+      "top1_score": 96.1,
+      "top1_status": "ok",
+      "top1_buyable": true,
+      "top1_unbuyable_reason": null,
+      "top1_open_gap_pct": 0.566,
+      "top1": {
+        "fwd2": -4.408,
+        "fwd3": -2.163,
+        "fwd5": -7.179
+      },
+      "top2_ew": {
+        "fwd2": -3.809,
+        "fwd3": -3.162,
+        "fwd5": -3.318
+      },
+      "top5_ew": {
+        "fwd2": -5.922,
+        "fwd3": -6.686,
+        "fwd5": -8.382
+      },
+      "pool_ew": {
+        "fwd2": -3.537,
+        "fwd3": -3.856,
+        "fwd5": -6.493
+      },
+      "csi1000_c2c": {
+        "fwd2": -4.228,
+        "fwd3": -3.11,
+        "fwd5": -5.772
+      },
+      "rank_ic": {
+        "fwd2": 0.0932,
+        "fwd3": 0.163,
+        "fwd5": 0.1267
+      },
+      "top2_codes": [
+        "603127.SH",
+        "688353.SH"
+      ],
+      "top2_names": [
+        "昭衍新药",
+        "华盛锂电"
+      ],
+      "top5_count": 5
+    },
+    {
+      "trade_date": "20261222",
+      "is_hybrid_oos": false,
+      "bear": true,
+      "rot_mode": "FALLBACK",
+      "bull_rs_rerank": false,
+      "top1_code": "603127.SH",
+      "top1_name": "昭衍新药",
+      "top1_score": 70.3,
+      "top1_status": "ok",
+      "top1_buyable": true,
+      "top1_unbuyable_reason": null,
+      "top1_open_gap_pct": 0.305,
+      "top1": {
+        "fwd2": 1.13,
+        "fwd3": 0.312,
+        "fwd5": -2.251
+      },
+      "top2_ew": {
+        "fwd2": -0.197,
+        "fwd3": -0.225,
+        "fwd5": -1.597
+      },
+      "top5_ew": {
+        "fwd2": -1.611,
+        "fwd3": -2.169,
+        "fwd5": -4.011
+      },
+      "pool_ew": {
+        "fwd2": -0.735,
+        "fwd3": -1.911,
+        "fwd5": -2.453
+      },
+      "csi1000_c2c": {
+        "fwd2": -1.114,
+        "fwd3": -3.297,
+        "fwd5": -3.244
+      },
+      "rank_ic": {
+        "fwd2": 0.0629,
+        "fwd3": 0.1758,
+        "fwd5": 0.0459
+      },
+      "top2_codes": [
+        "603127.SH",
+        "688353.SH"
+      ],
+      "top2_names": [
+        "昭衍新药",
+        "华盛锂电"
+      ],
+      "top5_count": 5
+    },
+    {
+      "trade_date": "20261223",
+      "is_hybrid_oos": false,
+      "bear": true,
+      "rot_mode": "FALLBACK",
+      "bull_rs_rerank": false,
+      "top1_code": "603127.SH",
+      "top1_name": "昭衍新药",
+      "top1_score": 71.8,
+      "top1_status": "ok",
+      "top1_buyable": true,
+      "top1_unbuyable_reason": null,
+      "top1_open_gap_pct": 1.115,
+      "top1": {
+        "fwd2": 1.676,
+        "fwd3": -2.751,
+        "fwd5": null
+      },
+      "top2_ew": {
+        "fwd2": 1.415,
+        "fwd3": -4.918,
+        "fwd5": null
+      },
+      "top5_ew": {
+        "fwd2": -0.666,
+        "fwd3": -3.726,
+        "fwd5": null
+      },
+      "pool_ew": {
+        "fwd2": -0.681,
+        "fwd3": -2.222,
+        "fwd5": null
+      },
+      "csi1000_c2c": {
+        "fwd2": -1.065,
+        "fwd3": -1.612,
+        "fwd5": null
+      },
+      "rank_ic": {
+        "fwd2": 0.3872,
+        "fwd3": 0.2318,
+        "fwd5": null
+      },
+      "top2_codes": [
+        "603127.SH",
+        "600693.SH"
+      ],
+      "top2_names": [
+        "昭衍新药",
+        "东百集团"
+      ],
+      "top5_count": 5
+    },
+    {
+      "trade_date": "20261224",
+      "is_hybrid_oos": false,
+      "bear": true,
+      "rot_mode": "SOFT",
+      "bull_rs_rerank": false,
+      "top1_code": "301190.SZ",
+      "top1_name": "善水科技",
+      "top1_score": 88.8,
+      "top1_status": "ok",
+      "top1_buyable": true,
+      "top1_unbuyable_reason": null,
+      "top1_open_gap_pct": -0.899,
+      "top1": {
+        "fwd2": 7.224,
+        "fwd3": 22.177,
+        "fwd5": null
+      },
+      "top2_ew": {
+        "fwd2": 2.141,
+        "fwd3": 9.592,
+        "fwd5": null
+      },
+      "top5_ew": {
+        "fwd2": -2.63,
+        "fwd3": 0.266,
+        "fwd5": null
+      },
+      "pool_ew": {
+        "fwd2": -2.989,
+        "fwd3": -1.985,
+        "fwd5": null
+      },
+      "csi1000_c2c": {
+        "fwd2": -2.748,
+        "fwd3": -2.154,
+        "fwd5": null
+      },
+      "rank_ic": {
+        "fwd2": -0.1757,
+        "fwd3": -0.2466,
+        "fwd5": null
+      },
+      "top2_codes": [
+        "301190.SZ",
+        "688331.SH"
+      ],
+      "top2_names": [
+        "善水科技",
+        "荣昌生物"
+      ],
+      "top5_count": 5
+    },
+    {
+      "trade_date": "20261225",
+      "is_hybrid_oos": false,
+      "bear": true,
+      "rot_mode": "FALLBACK",
+      "bull_rs_rerank": false,
+      "top1_code": "688353.SH",
+      "top1_name": "华盛锂电",
+      "top1_score": 70.6,
+      "top1_status": "ok",
+      "top1_buyable": true,
+      "top1_unbuyable_reason": null,
+      "top1_open_gap_pct": -0.854,
+      "top1": {
+        "fwd2": -0.055,
+        "fwd3": null,
+        "fwd5": null
+      },
+      "top2_ew": {
+        "fwd2": 15.15,
+        "fwd3": null,
+        "fwd5": null
+      },
+      "top5_ew": {
+        "fwd2": 7.303,
+        "fwd3": null,
+        "fwd5": null
+      },
+      "pool_ew": {
+        "fwd2": 2.108,
+        "fwd3": null,
+        "fwd5": null
+      },
+      "csi1000_c2c": {
+        "fwd2": 0.055,
+        "fwd3": null,
+        "fwd5": null
+      },
+      "rank_ic": {
+        "fwd2": -0.2852,
+        "fwd3": null,
+        "fwd5": null
+      },
+      "top2_codes": [
+        "688353.SH",
+        "301190.SZ"
+      ],
+      "top2_names": [
+        "华盛锂电",
+        "善水科技"
+      ],
+      "top5_count": 5
+    },
+    {
+      "trade_date": "20261228",
+      "is_hybrid_oos": true,
+      "bear": true,
+      "rot_mode": "THEME",
+      "bull_rs_rerank": false,
+      "top1_code": "300308.SZ",
+      "top1_name": "中际旭创",
+      "top1_score": 53.7,
+      "top1_status": "ok",
+      "top1_buyable": true,
+      "top1_unbuyable_reason": null,
+      "top1_open_gap_pct": 2.0,
+      "top1": {
+        "fwd2": null,
+        "fwd3": null,
+        "fwd5": null
+      },
+      "top2_ew": {
+        "fwd2": null,
+        "fwd3": null,
+        "fwd5": null
+      },
+      "top5_ew": {
+        "fwd2": null,
+        "fwd3": null,
+        "fwd5": null
+      },
+      "pool_ew": {
+        "fwd2": null,
+        "fwd3": null,
+        "fwd5": null
+      },
+      "csi1000_c2c": {
+        "fwd2": null,
+        "fwd3": null,
+        "fwd5": null
+      },
+      "rank_ic": {
+        "fwd2": null,
+        "fwd3": null,
+        "fwd5": null
+      },
+      "top2_codes": [
+        "300308.SZ",
+        "300394.SZ"
+      ],
+      "top2_names": [
+        "中际旭创",
+        "天孚通信"
+      ],
+      "top5_count": 5
+    },
+    {
+      "trade_date": "20261229",
+      "is_hybrid_oos": true,
+      "bear": true,
+      "rot_mode": "SOFT",
+      "bull_rs_rerank": false,
+      "top1_code": "002436.SZ",
+      "top1_name": "兴森科技",
+      "top1_score": 77.5,
+      "top1_status": "pending",
+      "top1_buyable": null,
+      "top1_unbuyable_reason": null,
+      "top1_open_gap_pct": null,
+      "top1": {
+        "fwd2": null,
+        "fwd3": null,
+        "fwd5": null
+      },
+      "top2_ew": {
+        "fwd2": null,
+        "fwd3": null,
+        "fwd5": null
+      },
+      "top5_ew": {
+        "fwd2": null,
+        "fwd3": null,
+        "fwd5": null
+      },
+      "pool_ew": {
+        "fwd2": null,
+        "fwd3": null,
+        "fwd5": null
+      },
+      "csi1000_c2c": {
+        "fwd2": null,
+        "fwd3": null,
+        "fwd5": null
+      },
+      "rank_ic": {
+        "fwd2": null,
+        "fwd3": null,
+        "fwd5": null
+      },
+      "top2_codes": [
+        "002436.SZ",
+        "600186.SH"
+      ],
+      "top2_names": [
+        "兴森科技",
+        "莲花控股"
+      ],
+      "top5_count": 5
+    }
+  ]
+}
