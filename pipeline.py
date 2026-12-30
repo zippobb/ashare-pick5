@@ -567,6 +567,65 @@ def cluster_of(theme, sector):
     return ''
 
 
+# 2026-12-30 选项1：74 主线族 -> 13 产业链上限确定性映射（退役关键字 C 表；仅在细分族数据缺失时 fail-open 回退 cluster_of）
+FAM_TO_CAP = {
+    '光通信': '光通信', '通信设备': '光通信', '通信运营': '光通信', '线缆': '光通信',
+    'PCB': 'PCB覆铜板', '电子布': 'PCB覆铜板', '玻璃基板': 'PCB覆铜板',
+    '算力运营': '算力IDC', '算力整机': '算力IDC', '连接器': '算力IDC', '散热温控': '算力IDC', '电源设备': '算力IDC',
+    '国产算力': '半导体', '存储': '半导体', '半导体设备': '半导体', '半导体材料': '半导体',
+    '晶圆制造与封测': '半导体', '功率半导体': '半导体', '芯片设计其他': '半导体',
+    '光学': '消费电子光学', '消费电子': '消费电子光学', '显示与面板': '消费电子光学',
+    'MLCC': '消费电子光学', '仪器仪表': '消费电子光学', '计算机设备': '消费电子光学', '膜材料': '消费电子光学',
+    '磁性材料': '资源周期',
+    '汽车': '汽车',
+    '机器人': '机器人军工', '自动化': '机器人军工', '工业母机': '机器人军工', '工业': '机器人军工', '重型装备': '机器人军工',
+    '军工': '机器人军工', '航空': '机器人军工', '船舶': '机器人军工', '航天': '机器人军工',
+    '锂电': '新能源电力', '电力': '新能源电力', '光伏': '新能源电力', '风电': '新能源电力', '水电': '新能源电力', '核电': '新能源电力',
+    'AI应用': '软件传媒', '传媒': '软件传媒', '电商': '软件传媒',
+    '医药': '医药',
+    '化工': '资源周期', '塑料': '资源周期', '民爆': '资源周期', '煤炭': '资源周期',
+    '特钢': '资源周期', '石油': '资源周期', '肥料': '资源周期', '金属': '资源周期', '黄金': '资源周期',
+    '包装': '消费', '家居': '消费', '教育': '消费', '旅游': '消费', '消费': '消费',
+    '电器': '消费', '畜牧': '消费', '纺织': '消费', '造纸': '消费',
+    '证券': '金融地产', '金融科技': '金融地产', '银行': '金融地产', '非银金融': '金融地产',
+    '地产': '金融地产', '装修': '金融地产', '基建': '公用基建', '环境': '公用基建', '航运': '资源周期',
+}
+
+# 2026-12-30 选项1：A 表细分族 -> B 表活跃轮动题材桥接（仅维护 theme/subfamily_map.json 一张主表）
+# 注：通用兜底桶（如 消费·其他/传媒·其他/文娱消费·其他/其他化学制品）不列入，保留其细分行业 B 表轮动归属。
+SUBFAMILY_TO_ROT = {
+    'PCB与覆铜板': '印制电路板',
+    '光模块与光器件': '光通信模块',
+    '光模块设备': '光通信模块',
+    'IDC与算力租赁': '算力租赁',
+    '华为等国产生态': '算力概念',
+    'AI芯片与GPU': 'AI芯片',
+    '端侧芯片': '数字芯片设计',
+    '晶圆代工': '集成电路制造',
+    '光学': '光学元件',
+    '电源与UPS': '其他电源设备',
+    '航天·其他': '商业航天',
+    '机器人·其他': '机器人',
+    '金刚石超硬材料': '培育钻石',
+    '种业': '种子',
+    '新零售': '百货',
+    '文娱消费-影视动漫制作': '影视动漫制作',
+    '财税IT': 'IT服务',
+    '通用软件': 'IT服务',
+    '金融IT': '垂直应用软件',
+    '风能': '风电零部件',
+    '肥料': '氮肥',
+}
+
+
+def cluster_cap_of(sf_family, has_sf_map, theme, sector):
+    if sf_family and sf_family in FAM_TO_CAP:
+        return FAM_TO_CAP[sf_family]
+    if has_sf_map:
+        return ''
+    return cluster_of(theme, sector)
+
+
 def pick_top5(rows, cap=2):
     """按分数取 5 只，同一产业链最多 cap 只；被挤掉的记 cluster_cap 供页面展示。"""
     picks, cnt, capped = [], {}, []
@@ -809,6 +868,87 @@ SUB_STRENGTH = load_json_opt(SUBFAMILY_STRENGTH_JSON)
 SUB_STOCK = (SUB_STRENGTH.get('stock_to_subfamily') or {}) if SUB_STRENGTH else {}
 # SF_MAX 见下方 P2.1 权重块（2026-11-04 提到 15）
 SF_NEUTRAL = 0.5       # 无归属时的中性分位
+
+
+def build_sub_strength_index(sub_strength):
+    out = {}
+    for r in ((sub_strength or {}).get('subfamilies') or []):
+        fam, sub = r.get('family'), r.get('sub')
+        if fam and sub:
+            out[(fam, sub)] = r
+    return out
+
+
+def load_subfamily_map():
+    for p in (os.path.join(BASE, 'theme', 'subfamily_map.json'),
+              'theme/subfamily_map.json',
+              SUBFAMILY_MAP_JSON):
+        if p and os.path.exists(p):
+            try:
+                raw = json.load(open(p, encoding='utf-8'))
+                idx = {}
+                for s in (raw.get('subfamilies') or []):
+                    fam, sub, dr = s.get('family'), s.get('sub'), s.get('direction')
+                    for c in (s.get('stocks') or []):
+                        idx[c] = {'sub': sub, 'family': fam, 'direction': dr}
+                if idx:
+                    return raw, idx
+            except Exception as e:
+                log('细分族真值表读取失败 %s: %s' % (p, e))
+    return {}, {}
+
+
+SUB_STRENGTH_BY_KEY = build_sub_strength_index(SUB_STRENGTH)
+SUB_MAP_RAW, SUB_MAP_IDX = load_subfamily_map()
+
+
+def resolve_subfamily_record(code, bare):
+    """优先使用 SSOT subfamily_map.json 定归属，再按 (family, sub) 匹配当日强度。"""
+    if SUB_MAP_IDX:
+        _sm = SUB_MAP_IDX.get(code)
+        if not _sm:
+            return {}
+        _sr = SUB_STRENGTH_BY_KEY.get((_sm['family'], _sm['sub']))
+        if _sr:
+            return {
+                'sub': _sm['sub'],
+                'family': _sm['family'],
+                'direction': _sm['direction'],
+                'sub_ret5': _sr.get('ret5'),
+                'sub_pct': _sr.get('pct') if _sr.get('pct') is not None else SF_NEUTRAL,
+                'sub_rank': _sr.get('rank'),
+            }
+        _fb = SUB_STOCK.get(code) or SUB_STOCK.get(bare) or {}
+        return {
+            'sub': _sm['sub'],
+            'family': _sm['family'],
+            'direction': _sm['direction'],
+            'sub_ret5': _fb.get('sub_ret5'),
+            'sub_pct': _fb.get('sub_pct'),
+            'sub_rank': _fb.get('sub_rank'),
+        }
+    return SUB_STOCK.get(code) or SUB_STOCK.get(bare) or {}
+
+
+def resolve_rot_theme(ov_theme, sfd, effc, fallback_theme, rot):
+    """选项1统一轮动归属：override(无条件锁死防幽灵回退) > A表细分族桥接 > 旧B表兜底。"""
+    _t2c = (rot or {}).get('theme_to_cluster') or {}
+    _cls = (rot or {}).get('clusters') or {}
+    _ths = (rot or {}).get('themes') or {}
+
+    def _in_rot(t):
+        return bool(t and (t in _t2c or t in _cls or t in _ths))
+
+    _ov_rt = norm_theme_name(ov_theme) if ov_theme else ''
+    if _ov_rt:
+        return _ov_rt
+    _sf_sub = (sfd or {}).get('sub') or ''
+    if _sf_sub in SUBFAMILY_TO_ROT:
+        return SUBFAMILY_TO_ROT[_sf_sub]
+    if _sf_sub and (not _sf_sub.endswith('·其他')) and _in_rot(_sf_sub):
+        return _sf_sub
+    return (effc.get('theme_rot') or effc.get('industry_l3')
+            or effc.get('primary_eff') or fallback_theme or '')
 
 
 # ── 主力资金流（2026-11-04 接入池内腿，手册 §6.20 / §6.21）──
@@ -1264,16 +1404,9 @@ def score(cands, tx, listing, fin, kf, min_amt=0, ovr=None, kl=None,
                 pen += bear_pen
         # ── 规则6：题材轮动字段（只写字段，不改分数；改分在 theme_priority）──
         _effc = EFF_THEME.get(code) or EFF_THEME.get(bare) or {}
-        # 兜底顺序：2026-12-29 若人工修正表显式指定了 theme 且命中活跃轮动库，则优先驱动轮动；
-        # 否则沿用 ops/theme_rotation.py 一致顺序（theme_rot > industry_l3 > primary_eff > theme）。
-        _ov_rt = norm_theme_name(ov.get('theme')) if ov.get('theme') else ''
-        if _ov_rt and (_ov_rt in (ROT.get('theme_to_cluster') or {})
-                       or _ov_rt in (ROT.get('clusters') or {})
-                       or _ov_rt in (ROT.get('themes') or {})):
-            _rt = _ov_rt
-        else:
-            _rt = (_effc.get('theme_rot') or _effc.get('industry_l3')
-                   or _effc.get('primary_eff') or theme or '')
+        # 2026-12-30 选项1：先解析唯一真值源细分族 _sfd，再统一驱动 rot_theme / sf_boost / cluster_cap
+        _sfd = resolve_subfamily_record(code, bare)
+        _rt = resolve_rot_theme(ov.get('theme'), _sfd, _effc, theme, ROT)
         _rd = (ROT.get('themes') or {}).get(_rt) or {}
         rot_theme = _rt
         # 2026-10-26：保留原始题材用于解释；轮动指标优先使用高相关题材集群。
@@ -1306,7 +1439,6 @@ def score(cands, tx, listing, fin, kf, min_amt=0, ovr=None, kl=None,
             stage_flag = '题材末端·连涨%d天（本轮 +%.1f%%）' % (
                 rot_streak or 0, rot_run_gain or 0.0)
         # ── 细分族强度加分（2026-10-31）：0~10 分，满分 100→110 ──
-        _sfd = SUB_STOCK.get(code) or SUB_STOCK.get(bare) or {}
         if _sfd and _sfd.get('sub_pct') is not None:
             sf_boost = round(SF_MAX * float(_sfd['sub_pct']), 1)
         else:
@@ -1357,7 +1489,7 @@ def score(cands, tx, listing, fin, kf, min_amt=0, ovr=None, kl=None,
             'crowd_pen': cpen, 'crowd_tag': ctag,
             'bear_pen': bear_pen, 'bear_tag': bear_tag,
             'bear_mode': bool(regime and regime.get('bear')),
-            'cluster': cluster_of(theme, c.get('sector')), 'capped_by': '',
+            'cluster': cluster_cap_of(_sfd.get('family'), bool(SUB_MAP_IDX or SUB_STOCK), theme, c.get('sector')), 'capped_by': '',
             'sector': c.get('sector'), 'secrank': c.get('sector_rank'),
             'setup': c.get('setup_type'),
             'quant_rank': c.get('quant_rank'), 'quant_score': round(c.get('quant_score') or 0, 2),
@@ -1734,8 +1866,14 @@ def main():
     ELASTICITY.clear()
     ELASTICITY.update(_el)
     log('弹性分 %d 条，候选门槛 %.0f' % (len(ELASTICITY), ELAST_MIN))
-    global ROT
+    global ROT, SUB_STRENGTH, SUB_STOCK, SUB_STRENGTH_BY_KEY, SUB_MAP_RAW, SUB_MAP_IDX
     ROT = load_theme_rotation()
+    SUB_STRENGTH = load_json_opt(SUBFAMILY_STRENGTH_JSON)
+    SUB_STOCK = (SUB_STRENGTH.get('stock_to_subfamily') or {}) if SUB_STRENGTH else {}
+    SUB_STRENGTH_BY_KEY = build_sub_strength_index(SUB_STRENGTH)
+    SUB_MAP_RAW, SUB_MAP_IDX = load_subfamily_map()
+    log('细分族真值表 %d 只 | 强度快照 %s（%d 族）' % (
+        len(SUB_MAP_IDX), SUB_STRENGTH.get('trade_date') or '缺失', len(SUB_STRENGTH_BY_KEY)))
     log('题材轮动快照 %s（%d 个题材）' % (ROT.get('trade_date') or '缺失', len(ROT.get('themes') or {})))
     regime = load_market_regime(want)
     bear_feat = load_bear_features(want)
@@ -1849,7 +1987,7 @@ def main():
             'icepoint_scan': load_json_opt(ICEPOINT_SCAN_JSON),
             'subfamily_strength': load_json_opt(SUBFAMILY_STRENGTH_JSON),
             'direction_strength': load_json_opt(DIRECTION_STRENGTH_JSON),
-            'subfamily_map': load_json_opt(SUBFAMILY_MAP_JSON),
+            'subfamily_map': SUB_MAP_RAW or load_json_opt(SUBFAMILY_MAP_JSON),
             'topping': sorted(
                 [dict(v, theme=t) for t, v in (ROT.get('themes') or {}).items()
                  if v.get('topping_risky')],

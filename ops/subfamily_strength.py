@@ -31,7 +31,11 @@ import pandas as pd
 
 SCAN = '/opt/stock-automation/scanner'
 HIST = SCAN + '/data/history_daily'
-SUB_JSON = SCAN + '/config/subfamily_map.json'
+_SSOT_SUB = '/opt/ashare-pick5/theme/subfamily_map.json'
+_REL_SUB = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'theme', 'subfamily_map.json')
+SUB_JSON = (_SSOT_SUB if os.path.isfile(_SSOT_SUB)
+            else (_REL_SUB if os.path.isfile(_REL_SUB)
+                  else SCAN + '/config/subfamily_map.json'))
 DIR_JSON = SCAN + '/config/direction_map.json'
 OUT_JSON = SCAN + '/config/subfamily_strength_latest.json'
 TOKEN = '/opt/bt/.token'
