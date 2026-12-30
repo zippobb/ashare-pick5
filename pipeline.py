@@ -1033,6 +1033,22 @@ def load_bear_features(want):
     return out
 
 
+# ── Phase 3B B6 纯展示警示：近 3 日龙虎榜机构净卖（严禁参与打分/扣分/排序）──
+LHB_INST_JSON = '/opt/stock-automation/scanner/data/lhb_inst_latest.json'
+
+
+def load_lhb_inst(want):
+    """返回 {ts_code: {status, net_wan, days, n_days}}；缺失或日期不符 → {}。"""
+    try:
+        with open(LHB_INST_JSON, encoding='utf-8') as f:
+            d = json.load(f)
+    except Exception:
+        return {}
+    if str(d.get('trade_date')) != str(want):
+        return {}
+    return d.get('rows') or {}
+
+
 
 def mf_ratios(bare, mv_yi):
     """主力净流入强度（%）：mf1 = 当日净额/总市值；mf5 = 近5日净额/总市值。"""
@@ -1130,7 +1146,7 @@ def load_theme_override(cfg):
 
 
 def score(cands, tx, listing, fin, kf, min_amt=0, ovr=None, kl=None,
-          regime=None, bear_feat=None):
+          regime=None, bear_feat=None, lhb_inst=None):
     # ── 规则8-B：新增票没有 scanner 的 technical_score / atr14，用同批次中位数填充，
     # 避免"缺数据=0分"被系统性压制 ──
     _tv = sorted(float((x[6] or {}).get('technical_score') or 0)
@@ -1489,6 +1505,9 @@ def score(cands, tx, listing, fin, kf, min_amt=0, ovr=None, kl=None,
             'crowd_pen': cpen, 'crowd_tag': ctag,
             'bear_pen': bear_pen, 'bear_tag': bear_tag,
             'bear_mode': bool(regime and regime.get('bear')),
+            'lhb_inst3_sell': bool(((lhb_inst or {}).get(code) or {}).get('status') == 'sell'),
+            'lhb_inst3_net_wan': ((lhb_inst or {}).get(code) or {}).get('net_wan'),
+            'lhb_inst3_days': ((lhb_inst or {}).get(code) or {}).get('days') or [],
             'cluster': cluster_cap_of(_sfd.get('family'), bool(SUB_MAP_IDX or SUB_STOCK), theme, c.get('sector')), 'capped_by': '',
             'sector': c.get('sector'), 'secrank': c.get('sector_rank'),
             'setup': c.get('setup_type'),
@@ -1877,6 +1896,10 @@ def main():
     log('题材轮动快照 %s（%d 个题材）' % (ROT.get('trade_date') or '缺失', len(ROT.get('themes') or {})))
     regime = load_market_regime(want)
     bear_feat = load_bear_features(want)
+    lhb_inst = load_lhb_inst(want)
+    if lhb_inst:
+        _n_lhb_sell = sum(1 for v in lhb_inst.values() if (v or {}).get('status') == 'sell')
+        log('龙虎榜机构快照（B6纯展示）：%d 只（近3日净卖 %d）' % (len(lhb_inst), _n_lhb_sell))
     if regime:
         log('牛熊开关：中证1000 收 %s vs MA120 %s → %s模式（特征表 %d 只）' % (
             regime.get('close'), regime.get('ma120'),
@@ -1884,7 +1907,7 @@ def main():
     else:
         log('牛熊开关快照缺失或日期不符，本次不启用熊市规则（fail open）')
     rows, dropped = score(cands, tx, listing, fin, kf, cfg.get('min_amount_yi', 0), ovr, kl,
-                          regime=regime, bear_feat=bear_feat)
+                          regime=regime, bear_feat=bear_feat, lhb_inst=lhb_inst)
     log('打分完成 候选%d 剔除%d' % (len(rows), len(dropped)))
     _bh = [r for r in rows if r.get('bear_pen')]
     if _bh:
@@ -1946,6 +1969,10 @@ def main():
         log('牛市 Top5 内 rs 重排生效（%s → %s）：%s' % (
             _orig_top1, picks[0]['name'],
             ', '.join('%s(rs=%s)' % (r['name'], ('%+.2f' % r['rs3']) if r['rs3'] is not None else 'NA') for r in picks)))
+    _lhb_hits = [r for r in picks if r.get('lhb_inst3_sell')]
+    if _lhb_hits:
+        log('龙虎榜机构净卖警示（B6纯展示，Top5命中）：%s' % ', '.join(
+            '%s(%s万)' % (r['name'], r.get('lhb_inst3_net_wan')) for r in _lhb_hits))
     market = {
         'trade_date': want,
         'previous_trade_date': bundle.get('previous_trade_date'),

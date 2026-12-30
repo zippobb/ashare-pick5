@@ -45,6 +45,8 @@ SHOW_PICK_FALSIFY = False
 SHOW_FOOT = False
 # 2026-12-29：方向 4 真样本外（OOS · HYBRID）实盘追踪台账（纯展示 B6，默认折叠，无数据静默隐藏）。
 SHOW_OOS_LEDGER = True
+# 2026-12-30：Phase 3B B6 展示红标（近 3 日龙虎榜机构净卖，纯展示不改打分/排序）。
+SHOW_LHB_INST_TAG = True
 
 # 主线判定上下文，由 render() 填充：{'n_themes':int,'confirmed':set,'emerging':set}
 _ML_CTX = {'n_themes': 0, 'confirmed': set(), 'emerging': set()}
@@ -491,6 +493,18 @@ def render_snap(env, regime=None):
     return '<h2>一、市场快照</h2>\n<div class="snap">%s</div>' % ''.join(boxes)
 
 
+def _fmt_lhb_amt(net_wan):
+    if net_wan is None:
+        return ''
+    try:
+        v = abs(float(net_wan))
+    except (TypeError, ValueError):
+        return ''
+    if v >= 1e4:
+        return '%.2f 亿元' % (v / 1e4)
+    return '%.0f 万元' % v
+
+
 def pick_tags(r, extra):
     _sf_name = subfamily_of(r.get('code'))
     t = ['<span class="tag">%s</span>' % (esc(_sf_name) if _sf_name
@@ -524,6 +538,15 @@ def pick_tags(r, extra):
     if r.get('bear_pen'):
         t.append('<span class="tag w">熊市扣分 −%d（%s）</span>'
                  % (int(round(float(r['bear_pen']))), esc(r.get('bear_tag') or '')))
+    if SHOW_LHB_INST_TAG and r.get('lhb_inst3_sell'):
+        _amt = _fmt_lhb_amt(r.get('lhb_inst3_net_wan'))
+        _days = r.get('lhb_inst3_days') or []
+        _d_txt = ('上榜日：%s；' % '、'.join(str(x) for x in _days)) if _days else ''
+        _a_txt = ('累计净卖出 %s；' % _amt) if _amt else ''
+        _tip = ('近 3 个交易日龙虎榜「机构专用」席位%s%s'
+                'Phase 3B 双池回测：78池 Top1 fwd2 +0.08%%/p05 −10.38%%，192池 −1.03%%/p05 −15.33%%；'
+                '纯展示警示，不改打分与排序（铁律 B6）' % (_a_txt, _d_txt))
+        t.append('<span class="tag lhb-sell" title="%s">⚠ 近3日龙虎榜机构净卖</span>' % esc(_tip))
     if r.get('rot_stage') == '首涨':
         t.append('<span class="tag b" title="题材等权日收益首日转正">题材首涨</span>')
     if r.get('stage_flag'):
@@ -636,6 +659,23 @@ def weak_top1_banner(r):
             % (fnum(m5_f, 2), fnum(mf5_f, 3), fnum(dma_f, 2))
         )
     return ''
+
+
+def lhb_inst_banner(r):
+    """2026-12-30: Phase 3B B6 纯展示红字警示条（仅 Top1 命中时渲染，不改打分/排序，严守 B5/B6）。"""
+    if not (SHOW_LHB_INST_TAG and r.get('lhb_inst3_sell')):
+        return ''
+    _amt = _fmt_lhb_amt(r.get('lhb_inst3_net_wan'))
+    _days = r.get('lhb_inst3_days') or []
+    _amt_txt = (' %s' % _amt) if _amt else ''
+    _days_txt = ('（上榜日：%s）' % '、'.join(esc(str(x)) for x in _days)) if _days else ''
+    return (
+        '<div class="lhb-banner">'
+        '<b>⚠ 近 3 日龙虎榜机构净卖警示：</b>近 3 个交易日「机构专用」席位累计净卖出%s%s；'
+        'Phase 3B 双池回测提示此类 Top1 左尾风险显著偏大（78 池 p05 −10.38%% / 192 池 p05 −15.33%%），'
+        '仅作展示警示，不改打分与排序。</div>'
+        % (esc(_amt_txt), _days_txt)
+    )
 
 
 def top1_exec_tags(r):
@@ -777,9 +817,10 @@ def render_pick(r, i, narr, bull_rs=False):
     _exec = top1_exec_bar(r) if (i == 1 and SHOW_TOP1_EXEC_TAGS) else ''
     _sec = sec if SHOW_PICK_LOGIC else ''
     _weak = weak_top1_banner(r) if i == 1 else ''
+    _lhb_warn = lhb_inst_banner(r) if i == 1 else ''
     _fals = fals if SHOW_PICK_FALSIFY else ''
-    body = ('<div class="pick-bd">%s%s%s%s%s%s%s</div>'
-            % (_weak, _detail, _thm, _exec, _sec, op, _fals))
+    body = ('<div class="pick-bd">%s%s%s%s%s%s%s%s</div>'
+            % (_weak, _lhb_warn, _detail, _thm, _exec, _sec, op, _fals))
     return '<div class="pick">%s%s</div>\n' % (hd, body)
 
 

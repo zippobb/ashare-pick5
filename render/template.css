@@ -262,3 +262,9 @@ ul.tight{margin:6px 0 0;padding-left:19px} ul.tight li{margin:3px 0;font-size:13
 .exec .tag{font-size:11px;padding:1px 7px}
 .score-sub{font-size:12px;font-weight:400;color:var(--muted);margin-left:8px}
 .score-sub b{color:var(--ink2);font-weight:600}
+
+/* Phase 3B B6 展示红标：近 3 日龙虎榜机构净卖（纯展示警示，不改打分/排序） */
+.tag.lhb-sell{background:#fef2f2;color:#b91c1c;border-color:#fca5a5;font-weight:700}
+.lhb-banner{background:#fef2f2;border:1px solid #fecaca;border-left:4px solid #dc2626;color:#991b1b;
+  padding:8px 12px;margin:0 0 10px;border-radius:6px;font-size:13px;line-height:1.55}
+.lhb-banner b{color:#7f1d1d}

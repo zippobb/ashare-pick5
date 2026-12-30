@@ -30,6 +30,9 @@ import pandas as pd
 HIST = '/opt/stock-automation/scanner/data/history_daily'
 OUT_REGIME = '/opt/stock-automation/scanner/data/market_regime.json'
 OUT_FEAT = '/opt/stock-automation/scanner/data/bear_features.json'
+OUT_LHB_INST = '/opt/stock-automation/scanner/data/lhb_inst_latest.json'
+LHB_CACHE_DIR = '/opt/stock-automation/scanner/data/v2'
+LHB_WIN_DAYS = 3
 INDEX_CSV = '/opt/stock-automation/scanner/data/index_csi1000.csv'
 TOKEN = '/opt/bt/.token'
 NEED_DAYS = 30          # 20 日窗口 + 14 日 ATR + 2 日 lag，留余量
@@ -261,12 +264,126 @@ def build_features(target):
     return payload
 
 
+def aggregate_lhb_inst(frames_by_dt, target, window_dates):
+    """汇总近 N 个交易日龙虎榜「机构专用」席位净买卖（Phase 3B 口径：单日理由优先 + 去重双边）。
+
+    frames_by_dt: {YYYYMMDD: DataFrame}；window_dates: 升序窗口交易日列表（<= target）。
+    返回纯展示快照 dict（单位：net_buy 原始元 -> net_wan 万元）。
+    """
+    win = [str(d) for d in (window_dates or [])]
+    win_set = set(win)
+    totals = {}
+    days_map = {}
+    for dt in win:
+        df = (frames_by_dt or {}).get(dt)
+        if df is None or getattr(df, 'empty', True):
+            continue
+        if 'ts_code' not in df.columns or 'exalter' not in df.columns:
+            continue
+        g = df.copy()
+        g['ts_code'] = g['ts_code'].fillna('').astype(str).str.strip()
+        g['exalter'] = g['exalter'].fillna('').astype(str)
+        g['reason'] = g['reason'].fillna('').astype(str).str.strip() if 'reason' in g.columns else ''
+        buy = pd.to_numeric(g['buy'], errors='coerce').fillna(0.0) if 'buy' in g.columns else pd.Series(0.0, index=g.index)
+        sell = pd.to_numeric(g['sell'], errors='coerce').fillna(0.0) if 'sell' in g.columns else pd.Series(0.0, index=g.index)
+        diff = buy - sell
+        if 'net_buy' in g.columns:
+            nb = pd.to_numeric(g['net_buy'], errors='coerce')
+            net_buy = diff if nb.isna().all() else nb.fillna(diff)
+        else:
+            net_buy = diff
+        g['_buy'] = buy.round(2)
+        g['_sell'] = sell.round(2)
+        g['_net'] = net_buy.fillna(0.0)
+        g['_net_r'] = g['_net'].round(2)
+        g = g[g['ts_code'] != '']
+        if g.empty:
+            continue
+        for code, grp in g.groupby('ts_code', sort=False):
+            reasons = sorted(set(grp['reason'].tolist()))
+            non_cont = [r for r in reasons if '连续' not in r]
+            chosen = non_cont[0] if non_cont else reasons[0]
+            sub = grp[grp['reason'] == chosen]
+            sub = sub[sub['exalter'].str.contains('机构专用', regex=False)]
+            if sub.empty:
+                continue
+            sub = sub.drop_duplicates(subset=['exalter', '_buy', '_sell', '_net_r'])
+            day_net = float(sub['_net'].sum())
+            totals[code] = totals.get(code, 0.0) + day_net
+            days_map.setdefault(code, set()).add(dt)
+    rows = {}
+    for code, net_yuan in sorted(totals.items()):
+        ds = sorted(days_map.get(code, set()))
+        if not ds or not set(ds).issubset(win_set):
+            continue
+        if net_yuan < 0:
+            status = 'sell'
+        elif net_yuan > 0:
+            status = 'buy'
+        else:
+            status = 'flat'
+        rows[code] = {
+            'status': status,
+            'net_wan': round(net_yuan / 1e4, 1),
+            'days': ds,
+            'n_days': len(ds),
+        }
+    return {
+        'trade_date': str(target),
+        'window_dates': win,
+        'n_stocks': len(rows),
+        'n_sell': sum(1 for v in rows.values() if v['status'] == 'sell'),
+        'rows': rows,
+    }
+
+
+def build_lhb_inst(target):
+    """拉取/缓存近 3 个交易日 tushare top_inst，产出 B6 纯展示机构净卖快照。"""
+    target_s = str(target)
+    files = sorted(glob.glob(HIST + '/daily_*.csv'))
+    dates = [os.path.basename(f)[6:14] for f in files if os.path.basename(f)[6:14] <= target_s]
+    if target_s not in dates:
+        dates.append(target_s)
+        dates.sort()
+    window_dates = dates[-LHB_WIN_DAYS:]
+    os.makedirs(LHB_CACHE_DIR, exist_ok=True)
+    pro = None
+    frames_by_dt = {}
+    for dt in window_dates:
+        cache = os.path.join(LHB_CACHE_DIR, 'top_inst_%s.csv' % dt)
+        if os.path.exists(cache):
+            try:
+                frames_by_dt[dt] = pd.read_csv(cache, dtype={'ts_code': str})
+            except Exception:
+                frames_by_dt[dt] = pd.DataFrame()
+            continue
+        if pro is None:
+            import tushare as ts
+            pro = ts.pro_api(open(TOKEN).read().strip())
+        df = pro.top_inst(trade_date=dt)
+        if df is None:
+            df = pd.DataFrame()
+        frames_by_dt[dt] = df
+        # 当日返回空时不落缓存，方便重跑补抓；历史日允许缓存空表避免重复请求
+        if (not df.empty) or (dt < target_s):
+            df.to_csv(cache, index=False)
+    payload = aggregate_lhb_inst(frames_by_dt, target_s, window_dates)
+    with open(OUT_LHB_INST, 'w', encoding='utf-8') as f:
+        json.dump(payload, f, ensure_ascii=False)
+    return payload
+
+
 def main():
     target = sys.argv[1] if len(sys.argv) > 1 else latest_date()
     regime = build_regime(target)
     print('regime: %s' % json.dumps(regime, ensure_ascii=False))
     feat = build_features(target)
     print('features: %s  %d 只' % (feat['trade_date'], feat['n']))
+    try:
+        lhb = build_lhb_inst(target)
+        print('lhb_inst: %s  %d 只（净卖 %d）' % (lhb['trade_date'], lhb['n_stocks'], lhb['n_sell']))
+    except Exception as e:
+        print('lhb_inst 跳过（fail-open）: %s' % e)
 
 
 if __name__ == '__main__':
