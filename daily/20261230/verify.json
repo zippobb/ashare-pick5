@@ -10,16 +10,17 @@
    "open": 20.43,
    "amount_yi": 3.57,
    "time": "20261230161459",
-   "chg_pct": -1.02,
+   "chg_pct": -1.0184,
    "high": 20.83,
    "low": 20.0,
-   "turnover_pct": 3.98,
+   "turnover_pct": 3.9831,
    "pe_tx": "-317.61",
    "amplitude": "4.03",
    "floatcap_yi": 89.58,
    "totalcap_yi": 89.58,
    "pb": "3.97",
-   "is_st": false
+   "is_st": false,
+   "hist_override": "20261230"
   },
   "listing": {
    "LISTING_DATE": "2017-09-21",
@@ -51,16 +52,17 @@
    "open": 19.25,
    "amount_yi": 2.427,
    "time": "20261230161430",
-   "chg_pct": -4.95,
+   "chg_pct": -4.9485,
    "high": 19.52,
    "low": 18.27,
-   "turnover_pct": 3.82,
+   "turnover_pct": 2.4744,
    "pe_tx": "-8381.28",
    "amplitude": "6.44",
    "floatcap_yi": 62.68,
    "totalcap_yi": 96.72,
    "pb": "3.43",
-   "is_st": false
+   "is_st": false,
+   "hist_override": "20261230"
   },
   "listing": {
    "LISTING_DATE": "2016-03-28",
@@ -92,16 +94,17 @@
    "open": 125.01,
    "amount_yi": 3.858,
    "time": "20261230161441",
-   "chg_pct": -1.62,
+   "chg_pct": -1.6171,
    "high": 126.58,
    "low": 122.16,
-   "turnover_pct": 2.34,
+   "turnover_pct": 1.7026,
    "pe_tx": "15.18",
    "amplitude": "3.52",
    "floatcap_yi": 163.73,
    "totalcap_yi": 225.33,
    "pb": "3.95",
-   "is_st": false
+   "is_st": false,
+   "hist_override": "20261230"
   },
   "listing": {
    "LISTING_DATE": "2025-01-27",
@@ -133,16 +136,17 @@
    "open": 3.47,
    "amount_yi": 1.359,
    "time": "20261230161443",
-   "chg_pct": -1.43,
+   "chg_pct": -1.4327,
    "high": 3.5,
    "low": 3.39,
-   "turnover_pct": 0.53,
+   "turnover_pct": 0.4978,
    "pe_tx": "75.73",
    "amplitude": "3.15",
    "floatcap_yi": 257.15,
    "totalcap_yi": 272.01,
    "pb": "5.72",
-   "is_st": false
+   "is_st": false,
+   "hist_override": "20261230"
   },
   "listing": {
    "LISTING_DATE": "1996-07-01",
@@ -174,16 +178,17 @@
    "open": 3.9,
    "amount_yi": 1.552,
    "time": "20261230161453",
-   "chg_pct": -1.78,
+   "chg_pct": -1.7812,
    "high": 3.92,
    "low": 3.78,
-   "turnover_pct": 3.31,
+   "turnover_pct": 3.3115,
    "pe_tx": "-5.69",
    "amplitude": "3.56",
    "floatcap_yi": 47.03,
    "totalcap_yi": 47.03,
    "pb": "7.00",
-   "is_st": false
+   "is_st": false,
+   "hist_override": "20261230"
   },
   "listing": {
    "LISTING_DATE": "1998-01-07",
@@ -215,16 +220,17 @@
    "open": 42.43,
    "amount_yi": 1.541,
    "time": "20261230161445",
-   "chg_pct": -4.35,
+   "chg_pct": -4.3478,
    "high": 43.3,
    "low": 40.28,
-   "turnover_pct": 4.57,
+   "turnover_pct": 3.5321,
    "pe_tx": "-260.93",
    "amplitude": "7.02",
    "floatcap_yi": 33.5,
    "totalcap_yi": 43.37,
    "pb": "3.14",
-   "is_st": false
+   "is_st": false,
+   "hist_override": "20261230"
   },
   "listing": {
    "LISTING_DATE": "2023-06-15",
@@ -256,16 +262,17 @@
    "open": 27.52,
    "amount_yi": 3.085,
    "time": "20261230161454",
-   "chg_pct": -2.63,
+   "chg_pct": -2.6335,
    "high": 27.76,
    "low": 27.15,
-   "turnover_pct": 1.56,
+   "turnover_pct": 1.5562,
    "pe_tx": "-214.79",
    "amplitude": "2.17",
    "floatcap_yi": 198.15,
    "totalcap_yi": 198.15,
    "pb": "9.37",
-   "is_st": false
+   "is_st": false,
+   "hist_override": "20261230"
   },
   "listing": {
    "LISTING_DATE": "2018-08-06",
@@ -297,16 +304,17 @@
    "open": 53.32,
    "amount_yi": 4.703,
    "time": "20261230161451",
-   "chg_pct": -1.86,
+   "chg_pct": -1.8601,
    "high": 53.95,
    "low": 51.0,
-   "turnover_pct": 1.08,
+   "turnover_pct": 1.0785,
    "pe_tx": "129.22",
    "amplitude": "5.49",
    "floatcap_yi": 437.39,
    "totalcap_yi": 437.39,
    "pb": "7.69",
-   "is_st": false
+   "is_st": false,
+   "hist_override": "20261230"
   },
   "listing": {
    "LISTING_DATE": "2022-01-27",
@@ -338,16 +346,17 @@
    "open": 20.45,
    "amount_yi": 2.966,
    "time": "20261230161445",
-   "chg_pct": -3.92,
+   "chg_pct": -3.9187,
    "high": 20.52,
    "low": 19.36,
-   "turnover_pct": 3.97,
+   "turnover_pct": 3.0716,
    "pe_tx": "78.91",
    "amplitude": "5.61",
    "floatcap_yi": 74.6,
    "totalcap_yi": 96.46,
    "pb": "8.24",
-   "is_st": false
+   "is_st": false,
+   "hist_override": "20261230"
   },
   "listing": {
    "LISTING_DATE": "2011-02-15",
@@ -379,16 +388,17 @@
    "open": 26.72,
    "amount_yi": 0.677,
    "time": "20261230161456",
-   "chg_pct": -3.81,
+   "chg_pct": -3.8099,
    "high": 26.92,
    "low": 25.18,
-   "turnover_pct": 0.65,
+   "turnover_pct": 0.6477,
    "pe_tx": "-1869.19",
    "amplitude": "6.56",
    "floatcap_yi": 103.75,
    "totalcap_yi": 103.75,
    "pb": "6.18",
-   "is_st": false
+   "is_st": false,
+   "hist_override": "20261230"
   },
   "listing": {
    "LISTING_DATE": "2023-06-02",
@@ -420,16 +430,17 @@
    "open": 376.0,
    "amount_yi": 108.168,
    "time": "20261230161445",
-   "chg_pct": -3.68,
+   "chg_pct": -3.6802,
    "high": 378.8,
    "low": 363.99,
-   "turnover_pct": 2.65,
+   "turnover_pct": 2.494,
    "pe_tx": "16.67",
    "amplitude": "3.87",
    "floatcap_yi": 4066.53,
    "totalcap_yi": 4316.83,
    "pb": "4.83",
-   "is_st": false
+   "is_st": false,
+   "hist_override": "20261230"
   },
   "listing": {
    "LISTING_DATE": "2012-04-10",
@@ -461,16 +472,17 @@
    "open": 18.52,
    "amount_yi": 10.459,
    "time": "20261230161430",
-   "chg_pct": 0.43,
+   "chg_pct": 0.4296,
    "high": 19.2,
    "low": 18.21,
-   "turnover_pct": 5.17,
+   "turnover_pct": 4.6901,
    "pe_tx": "30.62",
    "amplitude": "5.32",
    "floatcap_yi": 202.13,
    "totalcap_yi": 222.61,
    "pb": "2.54",
-   "is_st": false
+   "is_st": false,
+   "hist_override": "20261230"
   },
   "listing": {
    "LISTING_DATE": "2010-05-18",
@@ -502,7 +514,7 @@
    "open": 116.58,
    "amount_yi": 7.144,
    "time": "20261230161453",
-   "chg_pct": -0.75,
+   "chg_pct": -0.7541,
    "high": 117.87,
    "low": 112.6,
    "turnover_pct": 1.17,
@@ -511,7 +523,8 @@
    "floatcap_yi": 613.16,
    "totalcap_yi": 613.16,
    "pb": "9.70",
-   "is_st": false
+   "is_st": false,
+   "hist_override": "20261230"
   },
   "listing": {
    "LISTING_DATE": "2023-04-21",
@@ -543,16 +556,17 @@
    "open": 8.33,
    "amount_yi": 6.049,
    "time": "20261230161435",
-   "chg_pct": -3.22,
+   "chg_pct": -3.2181,
    "high": 8.38,
    "low": 7.98,
-   "turnover_pct": 4.14,
+   "turnover_pct": 4.1346,
    "pe_tx": "37.60",
    "amplitude": "4.77",
    "floatcap_yi": 145.45,
    "totalcap_yi": 145.57,
    "pb": "6.89",
-   "is_st": false
+   "is_st": false,
+   "hist_override": "20261230"
   },
   "listing": {
    "LISTING_DATE": "1998-08-25",
@@ -584,16 +598,17 @@
    "open": 2.8,
    "amount_yi": 1.296,
    "time": "20261230161450",
-   "chg_pct": -0.36,
+   "chg_pct": -0.3559,
    "high": 2.83,
    "low": 2.7,
-   "turnover_pct": 3.67,
+   "turnover_pct": 2.7773,
    "pe_tx": "-49.55",
    "amplitude": "4.63",
    "floatcap_yi": 35.77,
    "totalcap_yi": 47.28,
    "pb": "2.06",
-   "is_st": false
+   "is_st": false,
+   "hist_override": "20261230"
   },
   "listing": {
    "LISTING_DATE": "2000-02-21",
@@ -625,16 +640,17 @@
    "open": 9.9,
    "amount_yi": 3.242,
    "time": "20261230161458",
-   "chg_pct": -7.98,
+   "chg_pct": -7.9803,
    "high": 10.02,
    "low": 9.3,
-   "turnover_pct": 5.02,
+   "turnover_pct": 5.0176,
    "pe_tx": "61.93",
    "amplitude": "7.09",
    "floatcap_yi": 62.2,
    "totalcap_yi": 62.2,
    "pb": "3.86",
-   "is_st": false
+   "is_st": false,
+   "hist_override": "20261230"
   },
   "listing": {
    "LISTING_DATE": "2017-09-29",
@@ -666,16 +682,17 @@
    "open": 7.73,
    "amount_yi": 3.736,
    "time": "20261230161500",
-   "chg_pct": -5.63,
+   "chg_pct": -5.6266,
    "high": 7.78,
    "low": 7.31,
-   "turnover_pct": 5.74,
+   "turnover_pct": 5.7302,
    "pe_tx": "70.71",
    "amplitude": "6.01",
    "floatcap_yi": 64.13,
    "totalcap_yi": 64.19,
    "pb": "1.77",
-   "is_st": false
+   "is_st": false,
+   "hist_override": "20261230"
   },
   "listing": {
    "LISTING_DATE": "1993-11-22",
@@ -707,16 +724,17 @@
    "open": 5.85,
    "amount_yi": 7.546,
    "time": "20261230161430",
-   "chg_pct": -6.24,
+   "chg_pct": -6.2395,
    "high": 5.86,
    "low": 5.49,
-   "turnover_pct": 7.0,
+   "turnover_pct": 6.9442,
    "pe_tx": "-48.40",
    "amplitude": "6.24",
    "floatcap_yi": 106.48,
    "totalcap_yi": 107.41,
    "pb": "6.33",
-   "is_st": false
+   "is_st": false,
+   "hist_override": "20261230"
   },
   "listing": {
    "LISTING_DATE": "1996-03-27",
@@ -748,16 +766,17 @@
    "open": 239.97,
    "amount_yi": 4.842,
    "time": "20261230161427",
-   "chg_pct": -2.83,
+   "chg_pct": -2.8266,
    "high": 239.99,
    "low": 230.92,
-   "turnover_pct": 5.89,
+   "turnover_pct": 0.4713,
    "pe_tx": "41.16",
    "amplitude": "3.73",
    "floatcap_yi": 82.42,
    "totalcap_yi": 1030.26,
    "pb": "21.26",
-   "is_st": false
+   "is_st": false,
+   "hist_override": "20261230"
   },
   "listing": {
    "LISTING_DATE": "2026-04-16",
@@ -789,16 +808,17 @@
    "open": 12.51,
    "amount_yi": 0.617,
    "time": "20261230161415",
-   "chg_pct": -0.32,
+   "chg_pct": -0.3182,
    "high": 12.71,
    "low": 12.45,
-   "turnover_pct": 0.87,
+   "turnover_pct": 0.8383,
    "pe_tx": "17.44",
    "amplitude": "2.07",
    "floatcap_yi": 70.76,
    "totalcap_yi": 73.62,
    "pb": "2.25",
-   "is_st": false
+   "is_st": false,
+   "hist_override": "20261230"
   },
   "listing": {
    "LISTING_DATE": "2009-07-10",
@@ -830,16 +850,17 @@
    "open": 152.6,
    "amount_yi": 7.501,
    "time": "20261230161458",
-   "chg_pct": -3.87,
+   "chg_pct": -3.8722,
    "high": 152.6,
    "low": 143.7,
-   "turnover_pct": 2.16,
+   "turnover_pct": 2.1352,
    "pe_tx": "22.94",
    "amplitude": "5.80",
    "floatcap_yi": 346.94,
    "totalcap_yi": 351.7,
    "pb": "6.20",
-   "is_st": false
+   "is_st": false,
+   "hist_override": "20261230"
   },
   "listing": {
    "LISTING_DATE": "2020-08-18",
@@ -871,16 +892,17 @@
    "open": 11.49,
    "amount_yi": 4.741,
    "time": "20261230161437",
-   "chg_pct": -5.07,
+   "chg_pct": -5.0731,
    "high": 11.55,
    "low": 10.9,
-   "turnover_pct": 6.28,
+   "turnover_pct": 6.2773,
    "pe_tx": "120.14",
    "amplitude": "5.59",
    "floatcap_yi": 75.11,
    "totalcap_yi": 75.11,
    "pb": "5.78",
-   "is_st": false
+   "is_st": false,
+   "hist_override": "20261230"
   },
   "listing": {
    "LISTING_DATE": "1996-06-26",
@@ -912,16 +934,17 @@
    "open": 25.05,
    "amount_yi": 3.108,
    "time": "20261230161442",
-   "chg_pct": -1.14,
+   "chg_pct": -1.1435,
    "high": 25.82,
    "low": 24.26,
-   "turnover_pct": 2.78,
+   "turnover_pct": 2.7764,
    "pe_tx": "-1402.19",
    "amplitude": "6.15",
    "floatcap_yi": 112.36,
    "totalcap_yi": 112.36,
    "pb": "6.71",
-   "is_st": false
+   "is_st": false,
+   "hist_override": "20261230"
   },
   "listing": {
    "LISTING_DATE": "2016-08-17",
@@ -953,16 +976,17 @@
    "open": 8.93,
    "amount_yi": 2.798,
    "time": "20261230161500",
-   "chg_pct": -4.55,
+   "chg_pct": -4.5505,
    "high": 8.99,
    "low": 8.5,
-   "turnover_pct": 4.7,
+   "turnover_pct": 4.6611,
    "pe_tx": "54.15",
    "amplitude": "5.44",
    "floatcap_yi": 58.9,
    "totalcap_yi": 59.41,
    "pb": "5.62",
-   "is_st": false
+   "is_st": false,
+   "hist_override": "20261230"
   },
   "listing": {
    "LISTING_DATE": "1994-01-03",
@@ -994,16 +1018,17 @@
    "open": 6.73,
    "amount_yi": 1.456,
    "time": "20261230161450",
-   "chg_pct": -1.78,
+   "chg_pct": -1.7751,
    "high": 6.81,
    "low": 6.53,
-   "turnover_pct": 4.15,
+   "turnover_pct": 4.1453,
    "pe_tx": "27.28",
    "amplitude": "4.14",
    "floatcap_yi": 35.05,
    "totalcap_yi": 35.05,
    "pb": "4.28",
-   "is_st": false
+   "is_st": false,
+   "hist_override": "20261230"
   },
   "listing": {
    "LISTING_DATE": "2004-01-15",
@@ -1024,47 +1049,6 @@
    "report": "2026-09-30"
   }
  },
- "300207": {
-  "name": "欣旺达",
-  "mkt": "sz",
-  "seg": "-",
-  "tx": {
-   "name_tx": "欣旺达",
-   "close": 15.34,
-   "prev_close": 15.15,
-   "open": 15.0,
-   "amount_yi": 8.682,
-   "time": "20261230161445",
-   "chg_pct": 1.25,
-   "high": 15.68,
-   "low": 14.89,
-   "turnover_pct": 3.31,
-   "pe_tx": "106.94",
-   "amplitude": "5.21",
-   "floatcap_yi": 262.82,
-   "totalcap_yi": 283.4,
-   "pb": "1.15",
-   "is_st": false
-  },
-  "listing": {
-   "LISTING_DATE": "2011-04-21",
-   "industry": "电子设备-电子设备制造-电子设备制造"
-  },
-  "fin": {
-   "report": "2026-09-30",
-   "revenue_yi": 634.62,
-   "netprofit_yi": 6.13,
-   "roe": 2.51,
-   "eps": 0.3329,
-   "gross_margin": 14.3317410252
-  },
-  "kf": {
-   "kf_yi": 2.2671,
-   "kf_yoy": -77.65310599202,
-   "roe_kf": null,
-   "report": "2026-09-30"
-  }
- },
  "688025": {
   "name": "杰普特",
   "mkt": "sh",
@@ -1076,16 +1060,17 @@
    "open": 252.14,
    "amount_yi": 8.483,
    "time": "20261230161442",
-   "chg_pct": -4.8,
+   "chg_pct": -4.8027,
    "high": 253.0,
    "low": 236.53,
-   "turnover_pct": 3.69,
+   "turnover_pct": 3.6885,
    "pe_tx": "45.59",
    "amplitude": "6.50",
    "floatcap_yi": 229.28,
    "totalcap_yi": 229.28,
    "pb": "8.06",
-   "is_st": false
+   "is_st": false,
+   "hist_override": "20261230"
   },
   "listing": {
    "LISTING_DATE": "2019-10-31",
@@ -1117,16 +1102,17 @@
    "open": 129.38,
    "amount_yi": 38.816,
    "time": "20261230161457",
-   "chg_pct": -2.21,
+   "chg_pct": -2.2121,
    "high": 132.8,
    "low": 125.68,
-   "turnover_pct": 2.77,
+   "turnover_pct": 2.7643,
    "pe_tx": "53.01",
    "amplitude": "5.43",
    "floatcap_yi": 1393.78,
    "totalcap_yi": 1396.91,
    "pb": "21.72",
-   "is_st": false
+   "is_st": false,
+   "hist_override": "20261230"
   },
   "listing": {
    "LISTING_DATE": "2015-02-17",
@@ -1158,16 +1144,17 @@
    "open": 63.56,
    "amount_yi": 1.255,
    "time": "20261230161437",
-   "chg_pct": -3.26,
+   "chg_pct": -3.2602,
    "high": 63.9,
    "low": 60.63,
-   "turnover_pct": 1.79,
+   "turnover_pct": 1.7893,
    "pe_tx": "-293.59",
    "amplitude": "5.20",
    "floatcap_yi": 68.77,
    "totalcap_yi": 68.77,
    "pb": "5.47",
-   "is_st": false
+   "is_st": false,
+   "hist_override": "20261230"
   },
   "listing": {
    "LISTING_DATE": "2021-12-30",
@@ -1199,16 +1186,17 @@
    "open": 32.02,
    "amount_yi": 1.941,
    "time": "20261230161430",
-   "chg_pct": 1.67,
+   "chg_pct": 1.6672,
    "high": 33.1,
    "low": 31.81,
-   "turnover_pct": 0.42,
+   "turnover_pct": 0.4242,
    "pe_tx": "46.59",
    "amplitude": "3.98",
    "floatcap_yi": 462.53,
    "totalcap_yi": 462.53,
    "pb": "11.90",
-   "is_st": false
+   "is_st": false,
+   "hist_override": "20261230"
   },
   "listing": {
    "LISTING_DATE": "2019-03-22",
@@ -1240,16 +1228,17 @@
    "open": 88.86,
    "amount_yi": 2.659,
    "time": "20261230161458",
-   "chg_pct": -1.75,
+   "chg_pct": -1.7508,
    "high": 89.18,
    "low": 86.82,
-   "turnover_pct": 0.85,
+   "turnover_pct": 0.5365,
    "pe_tx": "7.57",
    "amplitude": "2.65",
    "floatcap_yi": 311.7,
    "totalcap_yi": 494.29,
    "pb": "5.55",
-   "is_st": false
+   "is_st": false,
+   "hist_override": "20261230"
   },
   "listing": {
    "LISTING_DATE": "2022-03-31",
@@ -1281,16 +1270,17 @@
    "open": 26.2,
    "amount_yi": 19.439,
    "time": "20261230161448",
-   "chg_pct": -0.94,
+   "chg_pct": -0.9413,
    "high": 26.55,
    "low": 25.56,
-   "turnover_pct": 4.91,
+   "turnover_pct": 4.3834,
    "pe_tx": "101.12",
    "amplitude": "3.73",
    "floatcap_yi": 399.37,
    "totalcap_yi": 447.18,
    "pb": "8.01",
-   "is_st": false
+   "is_st": false,
+   "hist_override": "20261230"
   },
   "listing": {
    "LISTING_DATE": "2010-06-18",
@@ -1322,16 +1312,17 @@
    "open": 38.89,
    "amount_yi": 0.436,
    "time": "20261230161409",
-   "chg_pct": -3.02,
+   "chg_pct": -3.0188,
    "high": 39.65,
    "low": 37.69,
-   "turnover_pct": 1.65,
+   "turnover_pct": 0.6538,
    "pe_tx": "38.56",
    "amplitude": "4.97",
    "floatcap_yi": 26.36,
    "totalcap_yi": 66.42,
    "pb": "3.65",
-   "is_st": false
+   "is_st": false,
+   "hist_override": "20261230"
   },
   "listing": {
    "LISTING_DATE": "2024-12-11",
@@ -1363,16 +1354,17 @@
    "open": 25.64,
    "amount_yi": 0.636,
    "time": "20261230161450",
-   "chg_pct": -2.89,
+   "chg_pct": -2.8884,
    "high": 25.8,
    "low": 24.24,
-   "turnover_pct": 0.64,
+   "turnover_pct": 0.6371,
    "pe_tx": "70.94",
    "amplitude": "6.09",
    "floatcap_yi": 99.77,
    "totalcap_yi": 99.77,
    "pb": "2.97",
-   "is_st": false
+   "is_st": false,
+   "hist_override": "20261230"
   },
   "listing": {
    "LISTING_DATE": "2019-07-25",
@@ -1404,16 +1396,17 @@
    "open": 31.99,
    "amount_yi": 6.09,
    "time": "20261230161439",
-   "chg_pct": -5.07,
+   "chg_pct": -5.0741,
    "high": 32.29,
    "low": 30.07,
-   "turnover_pct": 10.93,
+   "turnover_pct": 9.2583,
    "pe_tx": "55.98",
    "amplitude": "7.00",
    "floatcap_yi": 54.77,
    "totalcap_yi": 64.65,
    "pb": "3.27",
-   "is_st": false
+   "is_st": false,
+   "hist_override": "20261230"
   },
   "listing": {
    "LISTING_DATE": "2021-12-24",
@@ -1445,16 +1438,17 @@
    "open": 12.88,
    "amount_yi": 2.506,
    "time": "20261230161442",
-   "chg_pct": 1.32,
+   "chg_pct": 1.3168,
    "high": 13.31,
    "low": 12.43,
-   "turnover_pct": 5.21,
+   "turnover_pct": 5.2097,
    "pe_tx": "-27.35",
    "amplitude": "6.82",
    "floatcap_yi": 48.74,
    "totalcap_yi": 48.74,
    "pb": "13.92",
-   "is_st": false
+   "is_st": false,
+   "hist_override": "20261230"
   },
   "listing": {
    "LISTING_DATE": "2016-08-08",
@@ -1486,16 +1480,17 @@
    "open": 11.2,
    "amount_yi": 2.766,
    "time": "20261230161458",
-   "chg_pct": -4.55,
+   "chg_pct": -4.5455,
    "high": 11.39,
    "low": 10.86,
-   "turnover_pct": 8.54,
+   "turnover_pct": 8.5367,
    "pe_tx": "-790.06",
    "amplitude": "4.63",
    "floatcap_yi": 31.95,
    "totalcap_yi": 31.95,
    "pb": "6.19",
-   "is_st": false
+   "is_st": false,
+   "hist_override": "20261230"
   },
   "listing": {
    "LISTING_DATE": "2002-09-16",
@@ -1527,16 +1522,17 @@
    "open": 38.44,
    "amount_yi": 6.884,
    "time": "20261230161452",
-   "chg_pct": -1.39,
+   "chg_pct": -1.3863,
    "high": 38.5,
    "low": 36.52,
-   "turnover_pct": 2.93,
+   "turnover_pct": 2.4517,
    "pe_tx": "24.63",
    "amplitude": "5.18",
    "floatcap_yi": 236.65,
    "totalcap_yi": 282.5,
    "pb": "3.08",
-   "is_st": false
+   "is_st": false,
+   "hist_override": "20261230"
   },
   "listing": {
    "LISTING_DATE": "2017-08-25",
@@ -1568,16 +1564,17 @@
    "open": 102.58,
    "amount_yi": 5.942,
    "time": "20261230161400",
-   "chg_pct": -2.91,
+   "chg_pct": -2.9115,
    "high": 102.96,
    "low": 96.7,
-   "turnover_pct": 5.03,
+   "turnover_pct": 4.942,
    "pe_tx": "67.27",
    "amplitude": "6.14",
    "floatcap_yi": 118.43,
    "totalcap_yi": 120.47,
    "pb": "2.33",
-   "is_st": false
+   "is_st": false,
+   "hist_override": "20261230"
   },
   "listing": {
    "LISTING_DATE": "2021-08-16",
@@ -1609,16 +1606,17 @@
    "open": 15.09,
    "amount_yi": 2.75,
    "time": "20261230161450",
-   "chg_pct": -4.46,
+   "chg_pct": -4.4619,
    "high": 15.47,
    "low": 14.4,
-   "turnover_pct": 4.19,
+   "turnover_pct": 4.1918,
    "pe_tx": "33.15",
    "amplitude": "7.02",
    "floatcap_yi": 64.71,
    "totalcap_yi": 64.71,
    "pb": "1.58",
-   "is_st": false
+   "is_st": false,
+   "hist_override": "20261230"
   },
   "listing": {
    "LISTING_DATE": "2021-08-24",
@@ -1635,6 +1633,48 @@
   "kf": {
    "kf_yi": 2.3156,
    "kf_yoy": 0.111939142343,
+   "roe_kf": null,
+   "report": "2026-09-30"
+  }
+ },
+ "300339": {
+  "name": "润和软件",
+  "mkt": "sz",
+  "seg": "-",
+  "tx": {
+   "name_tx": "润和软件",
+   "close": 32.62,
+   "prev_close": 33.54,
+   "open": 33.2,
+   "amount_yi": 7.895,
+   "time": "20261230161454",
+   "chg_pct": -2.743,
+   "high": 33.59,
+   "low": 32.15,
+   "turnover_pct": 3.0173,
+   "pe_tx": "272.57",
+   "amplitude": "4.29",
+   "floatcap_yi": 253.68,
+   "totalcap_yi": 259.79,
+   "pb": "6.79",
+   "is_st": false,
+   "hist_override": "20261230"
+  },
+  "listing": {
+   "LISTING_DATE": "2012-07-18",
+   "industry": "信息技术-计算机软件-行业应用软件"
+  },
+  "fin": {
+   "report": "2026-09-30",
+   "revenue_yi": 28.61,
+   "netprofit_yi": 0.77,
+   "roe": 2.13,
+   "eps": 0.0974,
+   "gross_margin": 21.9490805489
+  },
+  "kf": {
+   "kf_yi": 0.4083,
+   "kf_yoy": -34.307982327991,
    "roe_kf": null,
    "report": "2026-09-30"
   }
