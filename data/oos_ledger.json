@@ -1,41 +1,41 @@
 {
   "meta": {
-    "generated_at": "2026-12-30T01:05:32+08:00",
-    "latest_hist_date": "20261229",
+    "generated_at": "2026-12-30T18:46:56+08:00",
+    "latest_hist_date": "20261230",
     "start_date": "20261227",
     "archive_start": "20260930",
     "price_basis": "T+1 Open (excl. one-word limit-up) -> T+k VWAP (pct_chg chained adj, pre-cost)",
     "n_pool_codes": 78,
-    "n_records_hybrid": 2,
-    "n_records_archive": 59
+    "n_records_hybrid": 3,
+    "n_records_archive": 60
   },
   "summary": {
     "hybrid_oos": {
       "all": {
-        "n_signals": 2,
-        "n_buyable_top1": 1,
+        "n_signals": 3,
+        "n_buyable_top1": 2,
         "n_one_word_top1": 0,
         "n_suspended_top1": 0,
         "n_pending_top1": 1,
         "horizons": {
           "fwd2": {
-            "n_settled": 0,
-            "n_settled_top2": 0,
-            "n_settled_top5": 0,
-            "n_settled_pool": 0,
-            "n_settled_csi": 0,
-            "top1_abs": null,
-            "top1_ex_pool": null,
-            "top1_ex_csi1000": null,
-            "top2_abs": null,
-            "top2_ex_pool": null,
-            "top5_abs": null,
-            "top5_ex_pool": null,
-            "pool_ew": null,
-            "csi1000_c2c": null,
-            "rank_ic_mean": null,
-            "rank_ic_60d": null,
-            "rank_ic_n": 0
+            "n_settled": 1,
+            "n_settled_top2": 1,
+            "n_settled_top5": 1,
+            "n_settled_pool": 1,
+            "n_settled_csi": 1,
+            "top1_abs": -1.705,
+            "top1_ex_pool": -1.652,
+            "top1_ex_csi1000": -1.394,
+            "top2_abs": -0.548,
+            "top2_ex_pool": -0.495,
+            "top5_abs": -2.926,
+            "top5_ex_pool": -2.873,
+            "pool_ew": -0.053,
+            "csi1000_c2c": -0.311,
+            "rank_ic_mean": 0.0501,
+            "rank_ic_60d": 0.0501,
+            "rank_ic_n": 1
           },
           "fwd3": {
             "n_settled": 0,
@@ -77,40 +77,40 @@
           }
         },
         "risk_fwd2": {
-          "n_settled": 0,
-          "win_rate_abs": null,
-          "win_rate_ex_pool": null,
+          "n_settled": 1,
+          "win_rate_abs": 0.0,
+          "win_rate_ex_pool": 0.0,
           "ge10_count": 0,
-          "ge10_rate": null,
+          "ge10_rate": 0.0,
           "p05": null,
-          "worst": null
+          "worst": -1.705
         }
       },
       "bear": {
-        "n_signals": 2,
-        "n_buyable_top1": 1,
+        "n_signals": 3,
+        "n_buyable_top1": 2,
         "n_one_word_top1": 0,
         "n_suspended_top1": 0,
         "n_pending_top1": 1,
         "horizons": {
           "fwd2": {
-            "n_settled": 0,
-            "n_settled_top2": 0,
-            "n_settled_top5": 0,
-            "n_settled_pool": 0,
-            "n_settled_csi": 0,
-            "top1_abs": null,
-            "top1_ex_pool": null,
-            "top1_ex_csi1000": null,
-            "top2_abs": null,
-            "top2_ex_pool": null,
-            "top5_abs": null,
-            "top5_ex_pool": null,
-            "pool_ew": null,
-            "csi1000_c2c": null,
-            "rank_ic_mean": null,
-            "rank_ic_60d": null,
-            "rank_ic_n": 0
+            "n_settled": 1,
+            "n_settled_top2": 1,
+            "n_settled_top5": 1,
+            "n_settled_pool": 1,
+            "n_settled_csi": 1,
+            "top1_abs": -1.705,
+            "top1_ex_pool": -1.652,
+            "top1_ex_csi1000": -1.394,
+            "top2_abs": -0.548,
+            "top2_ex_pool": -0.495,
+            "top5_abs": -2.926,
+            "top5_ex_pool": -2.873,
+            "pool_ew": -0.053,
+            "csi1000_c2c": -0.311,
+            "rank_ic_mean": 0.0501,
+            "rank_ic_60d": 0.0501,
+            "rank_ic_n": 1
           },
           "fwd3": {
             "n_settled": 0,
@@ -152,13 +152,13 @@
           }
         },
         "risk_fwd2": {
-          "n_settled": 0,
-          "win_rate_abs": null,
-          "win_rate_ex_pool": null,
+          "n_settled": 1,
+          "win_rate_abs": 0.0,
+          "win_rate_ex_pool": 0.0,
           "ge10_count": 0,
-          "ge10_rate": null,
+          "ge10_rate": 0.0,
           "p05": null,
-          "worst": null
+          "worst": -1.705
         }
       },
       "bull": {
@@ -238,77 +238,77 @@
       }
     },
     "archive_all": {
-      "n_signals": 59,
-      "n_buyable_top1": 58,
+      "n_signals": 60,
+      "n_buyable_top1": 59,
       "n_one_word_top1": 0,
       "n_suspended_top1": 0,
       "n_pending_top1": 1,
       "horizons": {
         "fwd2": {
+          "n_settled": 58,
+          "n_settled_top2": 58,
+          "n_settled_top5": 58,
+          "n_settled_pool": 58,
+          "n_settled_csi": 58,
+          "top1_abs": 0.639,
+          "top1_ex_pool": 0.279,
+          "top1_ex_csi1000": 1.155,
+          "top2_abs": 0.589,
+          "top2_ex_pool": 0.229,
+          "top5_abs": 0.211,
+          "top5_ex_pool": -0.148,
+          "pool_ew": 0.359,
+          "csi1000_c2c": -0.516,
+          "rank_ic_mean": 0.0134,
+          "rank_ic_60d": 0.0134,
+          "rank_ic_n": 58
+        },
+        "fwd3": {
           "n_settled": 57,
           "n_settled_top2": 57,
           "n_settled_top5": 57,
           "n_settled_pool": 57,
           "n_settled_csi": 57,
-          "top1_abs": 0.68,
-          "top1_ex_pool": 0.313,
-          "top1_ex_csi1000": 1.199,
-          "top2_abs": 0.609,
-          "top2_ex_pool": 0.242,
-          "top5_abs": 0.266,
-          "top5_ex_pool": -0.1,
-          "pool_ew": 0.367,
-          "csi1000_c2c": -0.52,
-          "rank_ic_mean": 0.0128,
-          "rank_ic_60d": 0.0128,
+          "top1_abs": 0.109,
+          "top1_ex_pool": -0.188,
+          "top1_ex_csi1000": 1.002,
+          "top2_abs": 0.008,
+          "top2_ex_pool": -0.289,
+          "top5_abs": -0.302,
+          "top5_ex_pool": -0.599,
+          "pool_ew": 0.298,
+          "csi1000_c2c": -0.892,
+          "rank_ic_mean": -0.0197,
+          "rank_ic_60d": -0.0197,
           "rank_ic_n": 57
         },
-        "fwd3": {
-          "n_settled": 56,
-          "n_settled_top2": 56,
-          "n_settled_top5": 56,
-          "n_settled_pool": 56,
-          "n_settled_csi": 56,
-          "top1_abs": -0.003,
-          "top1_ex_pool": -0.285,
-          "top1_ex_csi1000": 0.89,
-          "top2_abs": -0.259,
-          "top2_ex_pool": -0.542,
-          "top5_abs": -0.42,
-          "top5_ex_pool": -0.703,
-          "pool_ew": 0.283,
-          "csi1000_c2c": -0.893,
-          "rank_ic_mean": -0.02,
-          "rank_ic_60d": -0.02,
-          "rank_ic_n": 56
-        },
         "fwd5": {
-          "n_settled": 54,
-          "n_settled_top2": 54,
-          "n_settled_top5": 54,
-          "n_settled_pool": 54,
-          "n_settled_csi": 54,
-          "top1_abs": -0.691,
-          "top1_ex_pool": -0.913,
-          "top1_ex_csi1000": 0.653,
-          "top2_abs": -1.239,
-          "top2_ex_pool": -1.461,
-          "top5_abs": -1.898,
-          "top5_ex_pool": -2.119,
-          "pool_ew": 0.222,
-          "csi1000_c2c": -1.344,
-          "rank_ic_mean": -0.0373,
-          "rank_ic_60d": -0.0373,
-          "rank_ic_n": 54
+          "n_settled": 55,
+          "n_settled_top2": 55,
+          "n_settled_top5": 55,
+          "n_settled_pool": 55,
+          "n_settled_csi": 55,
+          "top1_abs": -0.749,
+          "top1_ex_pool": -0.93,
+          "top1_ex_csi1000": 0.606,
+          "top2_abs": -1.343,
+          "top2_ex_pool": -1.523,
+          "top5_abs": -1.961,
+          "top5_ex_pool": -2.141,
+          "pool_ew": 0.181,
+          "csi1000_c2c": -1.355,
+          "rank_ic_mean": -0.0346,
+          "rank_ic_60d": -0.0346,
+          "rank_ic_n": 55
         }
       },
       "risk_fwd2": {
-        "n_settled": 57,
-        "win_rate_abs": 61.4,
-        "win_rate_ex_pool": 52.63,
+        "n_settled": 58,
+        "win_rate_abs": 60.34,
+        "win_rate_ex_pool": 51.72,
         "ge10_count": 1,
-        "ge10_rate": 1.75,
-        "p05": -5.955,
+        "ge10_rate": 1.72,
+        "p05": -5.94,
         "worst": -9.808
       }
     }
@@ -502,7 +502,7 @@
         "fwd5": -4.315
       },
       "pool_ew": {
-        "fwd2": 1.907,
+        "fwd2": 1.906,
         "fwd3": -1.79,
         "fwd5": -3.491
       },
@@ -874,7 +874,7 @@
       },
       "pool_ew": {
         "fwd2": -4.695,
-        "fwd3": -2.018,
+        "fwd3": -2.019,
         "fwd5": -3.083
       },
       "csi1000_c2c": {
@@ -3192,32 +3192,32 @@
       "top1": {
         "fwd2": 1.676,
         "fwd3": -2.751,
-        "fwd5": null
+        "fwd5": -3.895
       },
       "top2_ew": {
         "fwd2": 1.415,
         "fwd3": -4.918,
-        "fwd5": null
+        "fwd5": -6.952
       },
       "top5_ew": {
         "fwd2": -0.666,
         "fwd3": -3.726,
-        "fwd5": null
+        "fwd5": -5.37
       },
       "pool_ew": {
         "fwd2": -0.681,
         "fwd3": -2.222,
-        "fwd5": null
+        "fwd5": -2.037
       },
       "csi1000_c2c": {
         "fwd2": -1.065,
         "fwd3": -1.612,
-        "fwd5": null
+        "fwd5": -1.918
       },
       "rank_ic": {
         "fwd2": 0.3872,
         "fwd3": 0.2318,
-        "fwd5": null
+        "fwd5": 0.1111
       },
       "top2_codes": [
         "603127.SH",
@@ -3297,32 +3297,32 @@
       "top1_open_gap_pct": -0.854,
       "top1": {
         "fwd2": -0.055,
-        "fwd3": null,
+        "fwd3": 6.383,
         "fwd5": null
       },
       "top2_ew": {
         "fwd2": 15.15,
-        "fwd3": null,
+        "fwd3": 14.974,
         "fwd5": null
       },
       "top5_ew": {
         "fwd2": 7.303,
-        "fwd3": null,
+        "fwd3": 6.333,
         "fwd5": null
       },
       "pool_ew": {
         "fwd2": 2.108,
-        "fwd3": null,
+        "fwd3": 1.139,
         "fwd5": null
       },
       "csi1000_c2c": {
         "fwd2": 0.055,
-        "fwd3": null,
+        "fwd3": -0.861,
         "fwd5": null
       },
       "rank_ic": {
         "fwd2": -0.2852,
-        "fwd3": null,
+        "fwd3": -0.006,
         "fwd5": null
       },
       "top2_codes": [
@@ -3349,32 +3349,32 @@
       "top1_unbuyable_reason": null,
       "top1_open_gap_pct": 2.0,
       "top1": {
-        "fwd2": null,
+        "fwd2": -1.705,
         "fwd3": null,
         "fwd5": null
       },
       "top2_ew": {
-        "fwd2": null,
+        "fwd2": -0.548,
         "fwd3": null,
         "fwd5": null
       },
       "top5_ew": {
-        "fwd2": null,
+        "fwd2": -2.926,
         "fwd3": null,
         "fwd5": null
       },
       "pool_ew": {
-        "fwd2": null,
+        "fwd2": -0.053,
         "fwd3": null,
         "fwd5": null
       },
       "csi1000_c2c": {
-        "fwd2": null,
+        "fwd2": -0.311,
         "fwd3": null,
         "fwd5": null
       },
       "rank_ic": {
-        "fwd2": null,
+        "fwd2": 0.0501,
         "fwd3": null,
         "fwd5": null
       },
@@ -3397,10 +3397,10 @@
       "top1_code": "002436.SZ",
       "top1_name": "兴森科技",
       "top1_score": 77.5,
-      "top1_status": "pending",
-      "top1_buyable": null,
+      "top1_status": "ok",
+      "top1_buyable": true,
       "top1_unbuyable_reason": null,
-      "top1_open_gap_pct": null,
+      "top1_open_gap_pct": -1.355,
       "top1": {
         "fwd2": null,
         "fwd3": null,
@@ -3438,6 +3438,59 @@
       "top2_names": [
         "兴森科技",
         "莲花控股"
+      ],
+      "top5_count": 5
+    },
+    {
+      "trade_date": "20261230",
+      "is_hybrid_oos": true,
+      "bear": true,
+      "rot_mode": "FALLBACK",
+      "bull_rs_rerank": false,
+      "top1_code": "301190.SZ",
+      "top1_name": "善水科技",
+      "top1_score": 74.4,
+      "top1_status": "pending",
+      "top1_buyable": null,
+      "top1_unbuyable_reason": null,
+      "top1_open_gap_pct": null,
+      "top1": {
+        "fwd2": null,
+        "fwd3": null,
+        "fwd5": null
+      },
+      "top2_ew": {
+        "fwd2": null,
+        "fwd3": null,
+        "fwd5": null
+      },
+      "top5_ew": {
+        "fwd2": null,
+        "fwd3": null,
+        "fwd5": null
+      },
+      "pool_ew": {
+        "fwd2": null,
+        "fwd3": null,
+        "fwd5": null
+      },
+      "csi1000_c2c": {
+        "fwd2": null,
+        "fwd3": null,
+        "fwd5": null
+      },
+      "rank_ic": {
+        "fwd2": null,
+        "fwd3": null,
+        "fwd5": null
+      },
+      "top2_codes": [
+        "301190.SZ",
+        "301617.SZ"
+      ],
+      "top2_names": [
+        "善水科技",
+        "博苑新材"
       ],
       "top5_count": 5
     }
