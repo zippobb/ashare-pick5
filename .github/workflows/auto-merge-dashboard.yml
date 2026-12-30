@@ -1,0 +1,125 @@
+name: Auto-merge Daily Dashboard PR
+
+on:
+  pull_request:
+    branches:
+      - main
+    types:
+      - opened
+      - synchronize
+      - reopened
+
+permissions:
+  contents: write
+  pull-requests: write
+  pages: write
+
+concurrency:
+  group: auto-merge-dashboard-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  validate-and-merge:
+    if: >-
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.base.ref == 'main' &&
+      startsWith(github.event.pull_request.head.ref, 'dashboard-') &&
+      github.event.pull_request.user.login == github.repository_owner &&
+      !github.event.pull_request.draft
+    runs-on: ubuntu-latest
+    steps:
+      - name: Validate changed files strictly match daily dashboard outputs
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os, re, subprocess, sys
+
+          repo = os.environ["REPO"]
+          pr_num = os.environ["PR_NUMBER"]
+          head_ref = os.environ["HEAD_REF"]
+
+          m_ref = re.fullmatch(r"dashboard-([0-9]{8})(?:-[A-Za-z0-9._-]+)?", head_ref)
+          if not m_ref:
+              sys.exit(f"Rejected head branch name: {head_ref!r}")
+          branch_td = m_ref.group(1)
+
+          pr_meta = json.loads(
+              subprocess.check_output(["gh", "api", f"repos/{repo}/pulls/{pr_num}"]).decode("utf-8")
+          )
+          changed_files = pr_meta.get("changed_files", 0)
+          if not (1 <= changed_files <= 3):
+              sys.exit(f"Rejected changed_files count: {changed_files} (expected 1..3)")
+
+          files = json.loads(
+              subprocess.check_output(
+                  ["gh", "api", f"repos/{repo}/pulls/{pr_num}/files?per_page=100"]
+              ).decode("utf-8")
+          )
+          if len(files) != changed_files:
+              sys.exit(f"File count mismatch: listed={len(files)} vs changed_files={changed_files}")
+
+          allowed_re = re.compile(
+              r"^(index\.html|daily/([0-9]{8})/(narrative|event_driven)\.json)$"
+          )
+          seen_tds = set()
+          for f in files:
+              path = f.get("filename", "")
+              status = f.get("status", "")
+              if status not in ("added", "modified"):
+                  sys.exit(f"Rejected file status {status!r} for {path!r}")
+              m = allowed_re.fullmatch(path)
+              if not m:
+                  sys.exit(f"Rejected unauthorized file path: {path!r}")
+              if m.group(2):
+                  seen_tds.add(m.group(2))
+
+          if seen_tds and seen_tds != {branch_td}:
+              sys.exit(f"Date mismatch: branch={branch_td}, files={sorted(seen_tds)}")
+
+          print("Validated dashboard PR files:", [f["filename"] for f in files])
+          PY
+
+      - name: Squash-merge dashboard PR and delete branch
+        id: merge
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          set -euo pipefail
+          SUBJECT="${PR_TITLE:-dashboard auto-merge}"
+          for attempt in 1 2 3; do
+            if gh pr merge "$PR_NUMBER" -R "$REPO" --squash --delete-branch --subject "$SUBJECT"; then
+              break
+            fi
+            if [ "$attempt" -eq 3 ]; then
+              echo "Failed to merge PR #${PR_NUMBER} after 3 attempts"
+              exit 1
+            fi
+            echo "Merge attempt ${attempt} failed (likely mergeability still computing), retrying in 4s..."
+            sleep 4
+          done
+          MERGE_SHA=$(gh api "repos/${REPO}/pulls/${PR_NUMBER}" --jq '.merge_commit_sha')
+          echo "merge_sha=${MERGE_SHA}" >> "$GITHUB_OUTPUT"
+          echo "Merged PR #${PR_NUMBER} -> ${MERGE_SHA}"
+
+      - name: Ensure GitHub Pages build is triggered
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          MERGE_SHA: ${{ steps.merge.outputs.merge_sha }}
+        run: |
+          set -euo pipefail
+          sleep 3
+          LATEST=$(gh api "repos/${REPO}/pages/builds/latest" --jq '"\(.status) \(.commit)"' 2>/dev/null || echo "")
+          echo "Latest Pages build: ${LATEST}"
+          if ! echo "$LATEST" | grep -qE "^(queued|building|built) ${MERGE_SHA}$"; then
+            echo "Requesting GitHub Pages build explicitly..."
+            gh api -X POST "repos/${REPO}/pages/builds" || true
+          fi
