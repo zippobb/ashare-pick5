@@ -23,6 +23,9 @@ import glob
 import json
 import os
 import sys
+import time
+import urllib.parse
+import urllib.request
 
 import numpy as np
 import pandas as pd
@@ -33,6 +36,8 @@ OUT_FEAT = '/opt/stock-automation/scanner/data/bear_features.json'
 OUT_LHB_INST = '/opt/stock-automation/scanner/data/lhb_inst_latest.json'
 LHB_CACHE_DIR = '/opt/stock-automation/scanner/data/v2'
 LHB_WIN_DAYS = 3
+EM_LHB_URL = 'https://datacenter-web.eastmoney.com/api/data/v1/get'
+EM_LHB_REPORTS = ('RPT_BILLBOARD_DAILYDETAILSBUY', 'RPT_BILLBOARD_DAILYDETAILSSELL')
 INDEX_CSV = '/opt/stock-automation/scanner/data/index_csi1000.csv'
 TOKEN = '/opt/bt/.token'
 NEED_DAYS = 30          # 20 日窗口 + 14 日 ATR + 2 日 lag，留余量
@@ -337,8 +342,79 @@ def aggregate_lhb_inst(frames_by_dt, target, window_dates):
     }
 
 
+def fetch_em_lhb_inst(dt, timeout=15, retries=3):
+    """拉取东方财富公开龙虎榜买卖明细，返回与 tushare top_inst 同构的 DataFrame。
+
+    仅用于 T 日（18:40 CST）Tushare 尚未更新（20:00 CST）时的临时兜底；
+    保留全量行（不预筛机构专用），以便 aggregate_lhb_inst 按同一非「连续」单日理由口径汇总。
+    """
+    dt_s = str(dt)
+    dt_iso = '%s-%s-%s' % (dt_s[:4], dt_s[4:6], dt_s[6:8])
+    headers = {'User-Agent': 'Mozilla/5.0', 'Referer': 'https://data.eastmoney.com/'}
+
+    def _fetch_report(report_name):
+        out = []
+        for page in range(1, 21):
+            qs = urllib.parse.urlencode({
+                'reportName': report_name,
+                'columns': 'SECUCODE,TRADE_DATE,OPERATEDEPT_NAME,EXPLANATION,BUY,SELL,NET',
+                'filter': "(TRADE_DATE='%s')" % dt_iso,
+                'pageNumber': page,
+                'pageSize': 500,
+                'source': 'WEB',
+                'client': 'WEB',
+            })
+            url = EM_LHB_URL + '?' + qs
+            last_err = None
+            raw = None
+            for attempt in range(retries):
+                try:
+                    req = urllib.request.Request(url, headers=headers)
+                    with urllib.request.urlopen(req, timeout=timeout) as resp:
+                        raw = resp.read().decode('utf-8', 'ignore')
+                    last_err = None
+                    break
+                except Exception as e:
+                    last_err = e
+                    time.sleep(0.8 * (attempt + 1))
+            if last_err is not None:
+                raise RuntimeError('EM LHB %s 请求失败 (page=%d): %s' % (report_name, page, last_err))
+            d = json.loads(raw)
+            if d.get('code') == 9201 or (d.get('result') is None and '空' in str(d.get('message') or '')):
+                return []
+            if d.get('success') is False or not isinstance(d.get('result'), dict):
+                raise RuntimeError('EM LHB %s err: code=%s msg=%s' % (report_name, d.get('code'), d.get('message')))
+            res = d['result']
+            rows = res.get('data') or []
+            out.extend(rows)
+            pages = int(res.get('pages') or 1)
+            if page >= pages or not rows:
+                break
+            time.sleep(0.3)
+        return out
+
+    buy_rows = _fetch_report(EM_LHB_REPORTS[0])
+    time.sleep(0.3)
+    sell_rows = _fetch_report(EM_LHB_REPORTS[1])
+    if bool(buy_rows) != bool(sell_rows):
+        raise RuntimeError('EM LHB 单边不完整 (%s): buy=%d sell=%d' % (dt_s, len(buy_rows), len(sell_rows)))
+    if not buy_rows and not sell_rows:
+        return pd.DataFrame()
+    records = []
+    for r in buy_rows + sell_rows:
+        records.append({
+            'ts_code': str(r.get('SECUCODE') or '').strip(),
+            'exalter': str(r.get('OPERATEDEPT_NAME') or '').strip(),
+            'buy': r.get('BUY'),
+            'sell': r.get('SELL'),
+            'net_buy': r.get('NET'),
+            'reason': str(r.get('EXPLANATION') or '').strip(),
+        })
+    return pd.DataFrame(records)
+
+
 def build_lhb_inst(target):
-    """拉取/缓存近 3 个交易日 tushare top_inst，产出 B6 纯展示机构净卖快照。"""
+    """拉取/缓存近 3 个交易日 tushare top_inst（T 日为空时兜底东方财富），产出 B6 纯展示机构净卖快照。"""
     target_s = str(target)
     files = sorted(glob.glob(HIST + '/daily_*.csv'))
     dates = [os.path.basename(f)[6:14] for f in files if os.path.basename(f)[6:14] <= target_s]
@@ -349,6 +425,7 @@ def build_lhb_inst(target):
     os.makedirs(LHB_CACHE_DIR, exist_ok=True)
     pro = None
     frames_by_dt = {}
+    sources = {}
     for dt in window_dates:
         cache = os.path.join(LHB_CACHE_DIR, 'top_inst_%s.csv' % dt)
         if os.path.exists(cache):
@@ -356,18 +433,48 @@ def build_lhb_inst(target):
                 frames_by_dt[dt] = pd.read_csv(cache, dtype={'ts_code': str})
             except Exception:
                 frames_by_dt[dt] = pd.DataFrame()
+            sources[dt] = 'tushare_cache'
             continue
-        if pro is None:
-            import tushare as ts
-            pro = ts.pro_api(open(TOKEN).read().strip())
-        df = pro.top_inst(trade_date=dt)
-        if df is None:
+        ts_err = False
+        df = pd.DataFrame()
+        try:
+            if pro is None:
+                import tushare as ts
+                pro = ts.pro_api(open(TOKEN).read().strip())
+            res = pro.top_inst(trade_date=dt)
+            df = pd.DataFrame() if res is None else res
+        except Exception as e:
+            print('lhb_inst tushare 异常 (%s): %s' % (dt, e))
             df = pd.DataFrame()
-        frames_by_dt[dt] = df
-        # 当日返回空时不落缓存，方便重跑补抓；历史日允许缓存空表避免重复请求
-        if (not df.empty) or (dt < target_s):
-            df.to_csv(cache, index=False)
+            ts_err = True
+        if dt == target_s:
+            if not df.empty:
+                frames_by_dt[dt] = df
+                sources[dt] = 'tushare'
+                df.to_csv(cache, index=False)
+            else:
+                try:
+                    em_df = fetch_em_lhb_inst(dt)
+                    if not em_df.empty:
+                        frames_by_dt[dt] = em_df
+                        sources[dt] = 'eastmoney'
+                        # 不落盘 v2/top_inst_<dt>.csv，次日自动回补 Tushare 官方归档
+                    else:
+                        frames_by_dt[dt] = pd.DataFrame()
+                        sources[dt] = 'empty'
+                except Exception as e:
+                    print('lhb_inst EM T日兜底失败 (%s): %s' % (dt, e))
+                    frames_by_dt[dt] = pd.DataFrame()
+                    sources[dt] = 'em_err'
+        else:
+            frames_by_dt[dt] = df
+            if not ts_err:
+                df.to_csv(cache, index=False)
+                sources[dt] = 'tushare' if not df.empty else 'tushare_empty'
+            else:
+                sources[dt] = 'tushare_err'
     payload = aggregate_lhb_inst(frames_by_dt, target_s, window_dates)
+    payload['sources'] = sources
     with open(OUT_LHB_INST, 'w', encoding='utf-8') as f:
         json.dump(payload, f, ensure_ascii=False)
     return payload
@@ -381,7 +488,7 @@ def main():
     print('features: %s  %d 只' % (feat['trade_date'], feat['n']))
     try:
         lhb = build_lhb_inst(target)
-        print('lhb_inst: %s  %d 只（净卖 %d）' % (lhb['trade_date'], lhb['n_stocks'], lhb['n_sell']))
+        print('lhb_inst: %s  %d 只（净卖 %d） sources=%s' % (lhb['trade_date'], lhb['n_stocks'], lhb['n_sell'], lhb.get('sources')))
     except Exception as e:
         print('lhb_inst 跳过（fail-open）: %s' % e)
 
