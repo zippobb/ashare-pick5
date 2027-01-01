@@ -47,6 +47,8 @@ SHOW_FOOT = False
 SHOW_OOS_LEDGER = True
 # 2026-12-30：Phase 3B B6 展示红标（近 3 日龙虎榜机构净卖，纯展示不改打分/排序）。
 SHOW_LHB_INST_TAG = True
+# 2027-01-01：B6 早期独立强板块 · 池内绿通观察（A 表 259 细分族双轨 T0 雷达，纯展示不改打分/排序）。
+SHOW_EARLY_RADAR = True
 
 # 主线判定上下文，由 render() 填充：{'n_themes':int,'confirmed':set,'emerging':set}
 _ML_CTX = {'n_themes': 0, 'confirmed': set(), 'emerging': set()}
@@ -1015,6 +1017,316 @@ def render_start59(ice, subs_all):
     return '\n'.join(out)
 
 
+def _eval_early_radar_day(mkt1, cur_rows, prev_rows):
+    """单日评估 A 表 259 细分族双轨 T0 早期独立强板块雷达（零板块硬编码）。
+
+    轨 ① 弱市逆势：mkt1<=+0.5%, ret1>=+1.5%, ex1>=+2.5%, up_share>=70%, ret10<=20%
+    轨 ② 冰点骤升：前日 up_share<25% -> 当日 up_share>=70%, ret1>=+2.0%, ex1>=+2.5%, ret10<=20%
+    """
+    hits = []
+    for r in (cur_rows or []):
+        if not isinstance(r, dict) or r.get('insufficient'):
+            continue
+        if (r.get('n_members') or 0) < 5:
+            continue
+        sub = r.get('sub') or ''
+        if not sub:
+            continue
+        r1 = r.get('ret1')
+        up = r.get('up_share')
+        r10 = r.get('ret10')
+        if r1 is None or up is None or r10 is None:
+            continue
+        ex1 = r1 - mkt1
+        pr = (prev_rows or {}).get(sub)
+        prev_up = pr.get('up_share') if isinstance(pr, dict) else None
+        r1_hit = (mkt1 <= 0.5 and r1 >= 1.5 and ex1 >= 2.5 and up >= 70.0 and r10 <= 20.0)
+        r2_hit = (prev_up is not None and prev_up < 25.0 and up >= 70.0
+                  and r1 >= 2.0 and ex1 >= 2.5 and r10 <= 20.0)
+        if not (r1_hit or r2_hit):
+            continue
+        track = '双轨共振' if (r1_hit and r2_hit) else ('弱市逆势' if r1_hit else '冰点骤升')
+        hits.append({
+            'sub': sub,
+            'direction': r.get('direction') or '',
+            'family': r.get('family') or '',
+            'n_members': int(r.get('n_members') or 0),
+            'r1': float(r1),
+            'ex1': float(ex1),
+            'up': float(up),
+            'r10': float(r10),
+            'weight_split': r.get('weight_split') or '',
+            'lu5': r.get('lu5'),
+            'rank': r.get('rank'),
+            'track': track,
+            'prev_up': None if prev_up is None else float(prev_up),
+        })
+    return hits
+
+
+def _sf_rows_map(mkt_obj):
+    sf = ((mkt_obj or {}).get('rotation') or {}).get('subfamily_strength') or {}
+    out = {}
+    for r in (sf.get('subfamilies') or []):
+        if isinstance(r, dict) and not r.get('insufficient') and r.get('sub'):
+            out[r['sub']] = r
+    return out
+
+
+def compute_early_radar(data_dir, td, market, picks, scored, dropped, pool):
+    """计算当日早期独立强板块雷达（含近 10 日亮灯频次与 78 池成员状态，纯展示 fail-open）。"""
+    td_s = str(td)
+    parent = os.path.dirname(os.path.abspath(data_dir.rstrip('/\\')))
+    days = []
+    if os.path.isdir(parent):
+        for name in os.listdir(parent):
+            if len(name) == 8 and name.isdigit() and name <= td_s:
+                if os.path.exists(os.path.join(parent, name, 'market.json')):
+                    days.append(name)
+    days.sort()
+    if td_s not in days:
+        days.append(td_s)
+        days.sort()
+    hist_days = days[-11:]
+
+    loaded = []
+    for dt in hist_days:
+        try:
+            m = market if dt == td_s else load(os.path.join(parent, dt, 'market.json'))
+            if not isinstance(m, dict):
+                continue
+            rot = m.get('rotation') or {}
+            mkt1 = rot.get('market_ret1')
+            rows_map = _sf_rows_map(m)
+            if mkt1 is None or not rows_map:
+                continue
+            loaded.append((dt, float(mkt1), rows_map))
+        except Exception:
+            continue
+
+    hits_10d = {}
+    today_hits = []
+    n_eval = 0
+    start_idx = max(0, len(loaded) - 10)
+    for i in range(start_idx, len(loaded)):
+        dt, mkt1, cur_map = loaded[i]
+        prev_map = loaded[i - 1][2] if i > 0 else {}
+        day_hits = _eval_early_radar_day(mkt1, cur_map.values(), prev_map)
+        n_eval += 1
+        for h in day_hits:
+            hits_10d[h['sub']] = hits_10d.get(h['sub'], 0) + 1
+        if dt == td_s:
+            today_hits = day_hits
+
+    # 若今日 subfamily_strength 缺失，直接返回空结果（不报错）
+    rot_now = (market or {}).get('rotation') or {}
+    mkt1_now = float(rot_now.get('market_ret1') or 0.0)
+    sfs_now = rot_now.get('subfamily_strength') or {}
+    c2s = sfs_now.get('stock_to_subfamily') or {}
+
+    sub_to_pool = {}
+    for raw_code, nm in (pool or {}).items():
+        code = _ts_code(raw_code)
+        v = c2s.get(code) or c2s.get(raw_code)
+        sub = v.get('sub') if isinstance(v, dict) else v
+        if sub:
+            sub_to_pool.setdefault(sub, []).append((code, nm))
+
+    pick_rank = {}
+    for i, r in enumerate(picks or [], 1):
+        c = _ts_code(r.get('code') or r.get('ts_code'))
+        if c:
+            pick_rank[c] = i
+    scored_map = {}
+    for r in (scored or []):
+        c = _ts_code(r.get('code') or r.get('ts_code'))
+        if c:
+            scored_map[c] = r
+    dropped_map = {}
+    for r in (dropped or []):
+        c = _ts_code(r.get('code') or r.get('ts_code'))
+        if c:
+            dropped_map[c] = r
+    snap_map = {}
+    for r in ((market or {}).get('pool_snapshot') or []):
+        if isinstance(r, dict):
+            c = _ts_code(r.get('ts_code') or r.get('code'))
+            if c:
+                snap_map[c] = r
+
+    is_bear = bool(((market or {}).get('regime') or {}).get('bear'))
+    pos60_vals = [r.get('pos60') for r in (scored or []) if r.get('pos60') is not None]
+    pos60_cut = max(pos60_vals) if (is_bear and pos60_vals) else None
+
+    for h in today_hits:
+        h['hits_10d'] = hits_10d.get(h['sub'], 1)
+        members = sub_to_pool.get(h['sub']) or []
+        p_stks = []
+        for code, nm in members:
+            sc_r = scored_map.get(code)
+            sn_r = snap_map.get(code)
+            if code in pick_rank:
+                st, st_cls, pri = 'Top%d' % pick_rank[code], 'tag b', 0
+            elif sc_r is not None:
+                st, st_cls, pri = '已入围', 'tag', 1
+            elif code in dropped_map:
+                st, st_cls, pri = '已剔除', 'tag gy', 3
+            elif is_bear:
+                st, st_cls, pri = '被熊市低位截断', 'tag w', 2
+            else:
+                st, st_cls, pri = '未入前40', 'tag gy', 2
+            chg = sc_r.get('chg') if (sc_r is not None and sc_r.get('chg') is not None) else (
+                sn_r.get('ret1') if sn_r is not None else None)
+            pos60 = sc_r.get('pos60') if (sc_r is not None and sc_r.get('pos60') is not None) else (
+                sn_r.get('pos60') if sn_r is not None else None)
+            p_stks.append({
+                'code': code,
+                'name': nm or (sc_r.get('name') if sc_r else '') or (sn_r.get('name') if sn_r else '') or code[:6],
+                'chg': chg,
+                'pos60': pos60,
+                'status': st,
+                'status_cls': st_cls,
+                '_pri': pri,
+            })
+        p_stks.sort(key=lambda x: (x['_pri'], -(x['chg'] if x['chg'] is not None else -999.0), x['code']))
+        h['pool_stocks'] = p_stks
+
+    all_hits = sorted(today_hits, key=lambda x: (-x['ex1'], x['sub']))
+    pool_hits = [h for h in all_hits if h['pool_stocks']]
+    return {
+        'pool_hits': pool_hits,
+        'all_hits': all_hits,
+        'mkt1': mkt1_now,
+        'is_bear': is_bear,
+        'pos60_cut': pos60_cut,
+        'n_days_hist': n_eval,
+        'n_pool': len(pool or {}),
+    }
+
+
+def _radar_track_html(h, n_days_hist):
+    tr = h.get('track') or ''
+    tcls = 'rad-both' if tr == '双轨共振' else ('rad-r1' if tr == '弱市逆势' else 'rad-r2')
+    tip = '弱市逆势=mkt≤+0.5%、族涨≥+1.5%、超额≥+2.5%、广度≥70%；冰点骤升=前日广度<25%→当日≥70%、族涨≥+2%、超额≥+2.5%；均限 ret10≤20%'
+    if h.get('prev_up') is not None:
+        tip += '（前日广度 %.0f%%）' % h['prev_up']
+    cnt = int(h.get('hits_10d') or 1)
+    rcls = 'rad-rep hot' if cnt >= 2 else 'rad-rep'
+    freq_txt = ('首次亮灯' if cnt <= 1 else ('%d日第%d次' % (n_days_hist, cnt)))
+    return ('<span class="tag %s" title="%s">%s</span> '
+            '<span class="tag %s">%s</span>'
+            % (tcls, esc(tip), esc(tr), rcls, esc(freq_txt)))
+
+
+def _radar_struct_html(h):
+    sp = h.get('weight_split') or '—'
+    lu5 = h.get('lu5')
+    lu_txt = ('5日涨停%s' % lu5) if lu5 is not None else '—'
+    return '%s<br><span class="radar-meta mono">%s</span>' % (esc(sp), esc(lu_txt))
+
+
+def render_early_radar(radar):
+    """B6 纯展示：早期独立强板块 · 池内绿通观察（主表 78 池命中 + 折叠全市场对照）。"""
+    if not radar:
+        return ''
+    pool_hits = radar.get('pool_hits') or []
+    all_hits = radar.get('all_hits') or []
+    n_days_hist = int(radar.get('n_days_hist') or 10)
+    pos60_cut = radar.get('pos60_cut')
+    n_pool = int(radar.get('n_pool') or 78)
+    mkt1 = radar.get('mkt1')
+
+    head = (
+        '<h2>早期独立强板块 · 池内绿通观察</h2>'
+        '<div class="sub" style="margin:0 0 10px">'
+        '基于精校 A 表 259 细分族（成员≥5），用双轨 T0 早期雷达筛选潜在独立强板块：'
+        '<b>弱市逆势</b>（大盘≤+0.5%%、族涨≥+1.5%%、超额≥+2.5%%、广度≥70%%）或'
+        '<b>冰点骤升</b>（前日广度&lt;25%%→当日≥70%%、族涨≥+2%%、超额≥+2.5%%），均限 <b>ret10≤20%%</b> 防末端。'
+        '今日大盘等权 <span class="mono %s">%s</span>｜命中 <b>%d</b> 池内相关 / 全市场 <b>%d</b> 细分族'
+        '（<b>仅作 B6 早期观察与人工逻辑复核，不改主榜打分与排序</b>）。</div>'
+        % (pct_cls(mkt1), pct_txt(mkt1), len(pool_hits), len(all_hits))
+    )
+    out = [head]
+    if pool_hits:
+        tr = []
+        for h in pool_hits:
+            stks_html = []
+            for s in (h.get('pool_stocks') or []):
+                parts = ['<b>%s</b>' % esc(s['name']), char_tag(s['code']),
+                         '<span class="%s">%s</span>' % (s['status_cls'], esc(s['status']))]
+                if s.get('chg') is not None:
+                    parts.append('<span class="mono %s">%s</span>' % (pct_cls(s['chg']), pct_txt(s['chg'], 1)))
+                if s.get('pos60') is not None:
+                    parts.append('<span class="radar-meta mono">pos60=%.0f</span>' % s['pos60'])
+                elif s.get('status') == '被熊市低位截断' and pos60_cut is not None:
+                    parts.append('<span class="radar-meta mono" title="未入围熊市低位前40候选（当前入围最高 pos60=%.1f）">pos60&gt;%.0f</span>'
+                                 % (pos60_cut, pos60_cut))
+                stks_html.append('<span class="radar-stk">%s</span>' % ' '.join(parts))
+            sub_meta = esc(h.get('direction') or h.get('family') or '')
+            if h.get('n_members'):
+                sub_meta = ('%s · %d只' % (sub_meta, h['n_members'])) if sub_meta else ('%d只' % h['n_members'])
+            tr.append(
+                '<tr>'
+                '<td><b>%s</b><br><span class="radar-meta">%s</span></td>'
+                '<td>%s</td>'
+                '<td class="r mono"><span class="%s">%s</span><br><span class="radar-meta">超额 %s</span></td>'
+                '<td class="r mono">%.0f%%<br><span class="radar-meta">%s</span></td>'
+                '<td>%s</td>'
+                '<td><div class="radar-stks">%s</div></td>'
+                '</tr>'
+                % (esc(h['sub']), sub_meta,
+                   _radar_track_html(h, n_days_hist),
+                   pct_cls(h['r1']), pct_txt(h['r1']), pct_txt(h['ex1']),
+                   h['up'], pct_txt(h['r10'], 1),
+                   _radar_struct_html(h),
+                   ''.join(stks_html))
+            )
+        out.append('<div class="sub mob-tip" style="color:#b45309;margin:0 0 4px">← 表格可左右滑动 →</div>')
+        out.append('<div class="tw"><table class="cmp">'
+                   '<tr><th>细分族</th><th>触发 / 10日频次</th><th class="r">当日%% / 超额</th>'
+                   '<th class="r">广度 / 10日%%</th><th>结构 / 5日涨停</th>'
+                   '<th>%d 池标的（含被熊市截断票）</th></tr>%s</table></div>'
+                   % (n_pool, ''.join(tr)))
+    else:
+        empty_tail = ('（全市场共 %d 个细分族命中，可展开下方对照表查看）' % len(all_hits)) if all_hits else '（全市场亦无命中）'
+        out.append('<div class="radar-empty">今日 %d 观察池相关细分族均未触发双轨 T0 早期雷达%s。</div>'
+                   % (n_pool, empty_tail))
+
+    if all_hits:
+        atr = []
+        for h in all_hits:
+            p_stks = h.get('pool_stocks') or []
+            cov_html = ('<span class="tag b">池内 %d 只</span>' % len(p_stks)) if p_stks else '<span class="radar-meta">—</span>'
+            atr.append(
+                '<tr>'
+                '<td><b>%s</b><br><span class="radar-meta">%s</span></td>'
+                '<td class="r mono">%d</td>'
+                '<td>%s</td>'
+                '<td class="r mono"><span class="%s">%s</span><br><span class="radar-meta">超额 %s</span></td>'
+                '<td class="r mono">%.0f%%<br><span class="radar-meta">%s</span></td>'
+                '<td>%s</td>'
+                '<td>%s</td>'
+                '</tr>'
+                % (esc(h['sub']), esc(h.get('direction') or h.get('family') or ''),
+                   h['n_members'],
+                   _radar_track_html(h, n_days_hist),
+                   pct_cls(h['r1']), pct_txt(h['r1']), pct_txt(h['ex1']),
+                   h['up'], pct_txt(h['r10'], 1),
+                   _radar_struct_html(h),
+                   cov_html)
+            )
+        all_tbl = (
+            '<div class="sub mob-tip" style="color:#b45309;margin:0 0 4px">← 表格可左右滑动 →</div>'
+            '<div class="tw"><table class="cmp">'
+            '<tr><th>细分族</th><th class="r">成员</th><th>触发 / 10日频次</th>'
+            '<th class="r">当日%% / 超额</th><th class="r">广度 / 10日%%</th>'
+            '<th>结构 / 5日涨停</th><th>池内覆盖</th></tr>%s</table></div>' % ''.join(atr)
+        )
+        out.append(fold('全市场早期独立强板块对照（%d 个细分族，含非观察池）' % len(all_hits),
+                        all_tbl, 'fold-sec'))
+    return '\n'.join(out)
+
+
 def render_rotation(rot, ice=None):
     """今日题材轮动（精简版）。"""
     if not rot or not rot.get('trade_date'):
@@ -1948,7 +2260,12 @@ def render(data_dir, narrative_path, out_path, oos_path=None):
             pool_top5_blocks.append('<div class="note"><b>操作提示：</b>%s</div>' % narr['summary'])
     body = [render_head(td, market, gen), render_alert(narr),
             render_snap(market.get('env') or {}, market.get('regime'))]
+    _pool = load_pool()
     body.extend(pool_top5_blocks)
+    if SHOW_EARLY_RADAR:
+        body.append(render_early_radar(
+            compute_early_radar(data_dir, td, market, picks, scored, dropped, _pool)
+        ))
     body.extend([
             render_rotation(market.get('rotation') or {}, ice or {}),
             render_events(ev or {}),
@@ -1956,7 +2273,7 @@ def render(data_dir, narrative_path, out_path, oos_path=None):
                  render_universe_scan(uscan or {}), 'fold-sec'),
             fold('三之二、潜在启动题材（全档对照，仅供观察）',
                  render_icepoint(ice or {}), 'fold-sec'),
-            render_pool_hits(market, load_pool()),
+            render_pool_hits(market, _pool),
     ])
     _oos_html = render_oos_ledger(oos)
     if _oos_html:

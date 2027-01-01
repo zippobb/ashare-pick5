@@ -2024,6 +2024,26 @@ def main():
                           'bull_top5_rs_rerank': _bull_rs_reranked,
                           'crowd_rule': '年涨幅+ATR%+贴均线，实验参数未回测'},
     }
+    # ── 2027-01-01：B6 早期雷达辅助快照（fail-open，零改动打分/排序/筛选）──
+    try:
+        _ps_snap = load_pool_screen()
+        _ps_rows = _ps_snap.get('rows') or []
+        if str(_ps_snap.get('trade_date') or '') == str(want) and _ps_rows:
+            market['pool_snapshot'] = [
+                {
+                    'ts_code': _r.get('ts_code'),
+                    'name': _r.get('name'),
+                    'close': _r.get('close'),
+                    'pos60': _r.get('pos60'),
+                    'mom5': _r.get('mom5'),
+                    'ret1': (_r.get('tech') or {}).get('return_1d_pct'),
+                }
+                for _r in _ps_rows if _r.get('ts_code')
+            ]
+        else:
+            market['pool_snapshot'] = []
+    except Exception:
+        market['pool_snapshot'] = []
     # ── 2026-10-26 全市场腿：读取独立扫描器结果，与池内腿并列，互不竞争 ──
     mkt_scan = load_market_scan()
     picks_market = (mkt_scan.get('top5') or [])

@@ -268,3 +268,20 @@ ul.tight{margin:6px 0 0;padding-left:19px} ul.tight li{margin:3px 0;font-size:13
 .lhb-banner{background:#fef2f2;border:1px solid #fecaca;border-left:4px solid #dc2626;color:#991b1b;
   padding:8px 12px;margin:0 0 10px;border-radius:6px;font-size:13px;line-height:1.55}
 .lhb-banner b{color:#7f1d1d}
+
+/* B6 早期独立强板块 · 池内绿通观察（2027-01-01 新增，纯展示不改打分/排序；不用 .note / var(--warnbg)） */
+.radar-empty{background:#f8fafc;border:1px solid var(--line);border-left:4px solid #94a3b8;
+  border-radius:8px;padding:9px 12px;margin:6px 0 10px;font-size:12.5px;color:var(--muted)}
+.tag.rad-r1{background:#eef2ff;color:#3730a3;border-color:#c7d2fe;font-weight:600}
+.tag.rad-r2{background:#fef3c7;color:#92400e;border-color:#fcd34d;font-weight:600}
+.tag.rad-both{background:#ecfdf5;color:#047857;border-color:#6ee7b7;font-weight:700}
+.tag.rad-rep{background:#eff6ff;color:#1d4ed8;border-color:#93c5fd;font-weight:600}
+.tag.rad-rep.hot{background:#ffedd5;color:#c2410c;border-color:#fdba74;font-weight:700}
+.radar-stks{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+.radar-stk{display:inline-flex;flex-wrap:nowrap;align-items:center;gap:4px;white-space:nowrap;font-size:12px}
+.radar-meta{font-size:11px;color:var(--muted)}
+@media(max-width:760px){
+  .radar-stks{gap:4px 6px}
+  .radar-stk{font-size:11.5px;gap:3px}
+}
+
